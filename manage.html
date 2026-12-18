@@ -1,19 +1,42 @@
 <!doctype html>
 <html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; manifest-src 'self'; connect-src 'self' https://api.github.com/graphql">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manage templates | AMP+</title><meta name="theme-color" content="#162950">
 <meta name="robots" content="noindex">
 <link rel="icon" href="web/icon-192.png"><link rel="apple-touch-icon" href="web/icon-180.png">
-<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css?v=2"><link rel="stylesheet" href="web/manage.css">
+<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css?v=2"><link rel="stylesheet" href="web/manage.css?v=3">
 <script defer src="web/catalog.js"></script><script defer src="web/updates.js"></script><script defer src="web/engine.js"></script>
-<script defer src="web/publish.js"></script><script defer src="web/manage.js"></script></head>
+<script defer src="web/phone.js?v=3"></script><script defer src="web/publish.js?v=3"></script><script defer src="web/manage.js?v=3"></script></head>
 <body class="manage">
 <header class="wrap"><a href="index.html"><img src="Images/AMP-Logo.png" alt="Airfield Management Partners Plus"></a><a href="index.html">Back to library</a></header>
 <main>
 <section class="intro"><div class="wrap"><p class="kicker">AMP+ &nbsp; / &nbsp; Publishing</p>
 <h1>Manage <em>templates</em></h1>
-<p>Prepare files on this device. Only people with repository write access can publish on GitHub.</p></div></section>
+<p>Add a file or edit a master. Publish once to update the shared library.</p></div></section>
 <div class="wrap">
+<div id="publisher" hidden>
+<button id="connection" class="text" type="button">Connect phone</button>
+<span>Public · main</span>
+<dialog id="ownerDialog" aria-labelledby="authTitle">
+<div class="phoneHead"><h2 id="authTitle">Connect your phone</h2><button type="button" id="donePhone" class="text">Close</button></div>
+<p id="authState"></p>
+<div id="connectInfo">
+<ol>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/settings/personal-access-tokens/new?name=AMP%2B+phone+publisher&amp;target_name=navyma9988-svg&amp;expires_in=30&amp;contents=write">Create a fine-grained token on GitHub ↗</a></li>
+<li>Under <b>Only select repositories</b>, select <b>amp-plus-resource-library</b> only. Set <b>Contents</b> to <b>Read and write</b>. Leave other permissions at their defaults.</li>
+<li>Choose a short expiry and generate the token. It can change any file in this repository. Paste it only here on <b>navyma9988-svg.github.io</b>.</li>
+</ol>
+<label for="ownerKey">Fine-grained token</label>
+<input type="password" id="ownerKey" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="220">
+<button type="button" class="primary" id="verifyPhone">Verify access</button>
+</div>
+<p id="authMessage" role="status"></p>
+<button type="button" id="confirmPhone" class="primary" hidden>Remember with passkey</button>
+<button type="button" id="disconnect" class="text" hidden>Disconnect</button>
+<p class="muted">GitHub receives the token directly. With a passkey, this browser stores an encrypted copy until you disconnect or clear site data. Renew access when your token expires. <a href="https://github.com/settings/personal-access-tokens" rel="noopener noreferrer" target="_blank">Revoke on GitHub</a></p>
+</dialog>
+</div>
 <nav id="tabs" aria-label="Choose task"><a href="#add" id="add">Add a template</a><a id="revise" href="#update">Update existing</a></nav>
 <p role="status" id="network"></p>
 <section id="picker" hidden>
@@ -35,11 +58,13 @@
 <label class="file"><input type="file" id="source" aria-label="Select file" aria-describedby="formats"></label>
 <p id="checked" role="status"></p>
 <label id="naming" class="caption" for="newTitle">Library title<input type="text" id="newTitle" maxlength="42" placeholder="Airfield inspection memo"></label>
-<button class="primary" id="prepare" disabled>Prepare for GitHub</button>
+<p class="publicNote">Publish adds this file to the public history of <b>navyma9988-svg/amp-plus-resource-library</b> on <b>main</b>.</p>
+<div class="buttons"><button class="primary" id="prepare" disabled>Publish</button><button type="button" id="manual" class="text" disabled>Manual upload</button></div>
 </section>
 <section id="publish" hidden></section>
 <details class="guide"><summary>Publishing and recovery</summary>
-<p>Choose a new template or a specific file to update. Save the prepared file to Files without renaming it. Open GitHub in your browser, sign in, choose that file and commit directly to <b>main</b>. Select several prepared files together to publish a batch. If the app hides Upload files, use the browser’s desktop view.</p>
+<p>Use <b>Connect phone</b> to verify the owner account, then select <b>Remember with passkey</b>. After setup choose the file and tap <b>Publish</b>. Approve the phone’s passkey prompt. You can close this page once GitHub accepts the file.</p>
+<p>If passkey encryption is unavailable, verify access on the page where you will publish. Temporary access lasts up to 15 minutes and ends when you leave that page. For a different option, choose <b>Manual upload</b>, save the named file and select it on GitHub.</p>
 <p>GitHub Pages rebuilds automatically. Allow up to ten minutes. Visitors keep the same link. Private drafts and previously downloaded copies stay unchanged. Only publish files approved for public distribution.</p>
 <p>To restore a previous version, choose Update existing, open its previous versions, download the one you want, then prepare that file as the replacement. Earlier versions stay in the public history.</p>
 <p><a href="https://github.com/navyma9988-svg/amp-plus-resource-library/commits/main/" rel="noopener" target="_blank">Version history</a> &nbsp; <a href="https://github.com/navyma9988-svg/amp-plus-resource-library/actions" rel="noopener" target="_blank">Build status</a> &nbsp; <a href="https://github.com/navyma9988-svg/amp-plus-resource-library/graphs/traffic" rel="noopener" target="_blank">Traffic insights</a></p>

@@ -40,3 +40,33 @@
  #tabs{gap:18px}
  .manage .buttons{gap:14px}
 }
+#publisher{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:17px 0 0}
+#publisher>span{color:var(--muted);font-size:15px}
+#publisher #connection{display:flex;align-items:center;gap:10px}
+#connection::before{content:"";height:18px;width:10px;border:2px solid currentColor;border-radius:3px;background:linear-gradient(currentColor,currentColor) 50% 89%/4px 2px no-repeat}
+#ownerDialog{width:min(520px,94vw);border:none;padding:22px 23px;max-height:90dvh;color:var(--ink);overflow-wrap:anywhere}
+#ownerDialog::backdrop{background:#0d1e42b8}
+.phoneHead{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+#ownerDialog h2{font-size:32px;padding:8px 0}
+#ownerDialog p,#ownerDialog li{font-size:16px;line-height:1.4;margin:10px 0}
+#ownerDialog ol{padding-left:1.2em}
+#ownerDialog .muted{font-size:14px;margin:16px 0 0}
+#ownerDialog .error{color:#962c11}
+#ownerDialog .primary{margin-right:14px}
+#ownerDialog #ownerKey{display:block;width:100%;padding:9px;border:1px solid #778aac;margin-block:6px 12px}
+#ownerDialog label{margin:0;font-weight:700}
+#ownerDialog #authMessage{color:var(--blue)}
+#ownerDialog #authMessage.error{color:#962c11}
+#ownerDialog #authMessage:empty{display:none}
+.publicNote,.layout .publicNote{margin:20px 0 8px;color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.manage #prepare{margin-top:0}
+#publish h2{padding:18px 0 0;font-size:32px}
+#publish p{font-size:16px;margin:8px 0}
+#publish{padding-bottom:16px}
+#masterOptions{margin-block:8px}
+@media(max-width:480px){
+ #publisher{gap:8px}
+ #publisher .text{font-size:16px}
+ #publisher>span{font-size:14px}
+ #ownerDialog{padding:16px 18px}
+}

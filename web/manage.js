@@ -20,7 +20,7 @@
   }
   function report(text,error=false){$('checked').textContent=text;$('checked').classList.toggle('error',error)}
   function reset(){
-    ++generation;ready=false;editable=false;source.value='';prepare.disabled=true;report('');AMPPublish.clear();
+    ++generation;ready=false;editable=false;source.value='';AMPPublish.controls(false);report('');AMPPublish.clear();
   }
   const linkName=f=>decodeURIComponent(f.path.split('/').pop());
   function selectFile() {
@@ -66,10 +66,10 @@
   }
   slots.onchange=selectFile;
   $('needle').oninput=list;
-  title.oninput=()=>{AMPPublish.clear();prepare.disabled=!ready||!title.value.trim()};
+  title.oninput=()=>{AMPPublish.clear();refresh()};
   source.onchange=async()=>{
     const file=source.files[0], epoch=++generation;
-    ready=false;prepare.disabled=true;AMPPublish.clear();report('');
+    ready=false;AMPPublish.controls(false);AMPPublish.clear();report('');
     if(!file)return;
     const ext=updates.extension(file.name);
     if(!updates.allowed.includes(ext)||(item&&item.files[slot].ext!==ext))return report('Choose a supported file in the requested format.',true);
@@ -81,22 +81,30 @@
       api.close();
       if(epoch!==generation)return;
       editable=!!api.fields.length && (!item || item.custom || updates.lookupOriginal(item.id,slot));
-      ready=true;prepare.disabled=!item&&!title.value.trim();
+      ready=true;refresh();
       report(editable?'Ready for browser editing and download.':'Ready for download. Open in the original app to make changes.');
     }catch(e){if(epoch===generation)report(e.message||'Choose a different file.',true)}
   };
-  prepare.onclick=async()=>{
-    const file=source.files[0], epoch=generation;
-    if(!ready||!file)return;
-    prepare.disabled=true;
-    try{
-      await AMPPublish.verify(item,slot);
-      if(epoch!==generation)return;
-      const name=updates.filename(item?item.title:title.value,item?.id,item?slot:0,updates.extension(file.name),editable,item?.updated);
-      AMPPublish.show(file,name,editable,item,slot);
-    }catch(e){report(e.message,true)}
-    finally{if(epoch===generation)prepare.disabled=false}
-  };
+  function refresh(){
+    AMPPublish.controls(ready && (item || !!title.value.trim()));
+  }
+  function publish(manualOnly){
+    const file=source.files[0], epoch=generation, selected=title.value;
+    if(!ready||!file||(!item&&!selected.trim()))return;
+    const name=updates.filename(item?item.title:selected,item?.id,item?slot:0,updates.extension(file.name),editable,item?.updated);
+    const valid=()=>generation===epoch && selected===title.value && file===source.files[0];
+    return AMPPublish.submit({manualOnly,item,slot,valid,file:()=>({blob:file,name}),done:()=>{
+      if(!manualOnly && valid()){
+        ready=false;source.value='';title.value='';report('File accepted. Check the publication status below.');
+      }
+    }});
+  }
+  function start(manualOnly){
+    try{publish(manualOnly)}catch(e){report(e.message,true)}
+  }
+  prepare.onclick=event=>{if(event.isTrusted)start(false)};
+  $('manual').onclick=()=>start(true);
+  document.addEventListener('amp-publish-finished',refresh);
   addEventListener('hashchange',route);
   let started=false;
   updates.watch((items,state)=>{

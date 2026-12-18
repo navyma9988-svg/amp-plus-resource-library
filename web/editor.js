@@ -35,13 +35,14 @@ async function openEditor(){
  get('tip').textContent=isPDF?'Use Latin characters. Filled fields remain editable in a compatible PDF reader.':isWord?'Blank prompt fields keep their labels in Word. Review long answers and page breaks before printing.':'Edit text and table labels here. Change images and chart data in PowerPoint. Check text fit before presenting.';
  get('native').href=AMPUpdates.href(item.files.find(f=>f.path===path));get('native').download=item.title+'.'+kind;
  get('see').href=item.files.find(f=>f.ext==='pdf')?.path||path;
- get('save').textContent=master?'Prepare for GitHub':'Download '+type.toUpperCase();
+ get('save').textContent=master?'Publish':'Download '+type.toUpperCase();
  if(item.custom){
    get('see').hidden=get('enlarge').hidden=true;get('sampleLabel').textContent='';
  }
  if(master){
+   get('masterOptions').hidden=false;
    get('title').textContent='Edit master  /  '+item.theme+'  /  '+kind.toUpperCase();
-   get('instructions').textContent='You are revising the '+file.label.toLowerCase()+'. Other files and sample previews stay unchanged. Only a GitHub commit makes your edits public.';
+   get('instructions').textContent='You are revising the '+file.label.toLowerCase()+'. Publish updates this file for everyone. Other files and sample previews stay unchanged.';
    get('back').href='manage.html#update/'+item.id;get('back').textContent='Manage templates';
    get('tip').textContent=isPDF?'Your entries become the default values in the fillable PDF.':
      'Keep square brackets around prompts visitors should fill in. Remove the brackets to make that text part of the design. Check text fit in '+(isWord?'Word.':'PowerPoint.');
@@ -105,24 +106,40 @@ async function openEditor(){
  refreshDraft();
  let objectUrl=null,sharedFile;
  const fileName=(item.custom?'AMP-'+item.title:'AMP-'+item.key+'-'+item.theme)+'-Copy.'+type;
- function invalidate(){AMPPublish.clear();sharedFile=null;get('send').hidden=true;const link=get('ready');if(link)link.remove()}
+ function invalidate(){if(master)AMPPublish.clear();sharedFile=null;get('send').hidden=true;const link=get('ready');if(link)link.remove()}
+ if(master) {
+   let publishedValues=null;
+   const refresh=()=>AMPPublish.controls(JSON.stringify(values())!==publishedValues);
+   function publish(manualOnly){
+     const changed=values(),snapshot=JSON.stringify(changed);
+     const valid=()=>JSON.stringify(values())===snapshot;
+     const file=async()=>({
+       blob:await api.save(changed),
+       name:AMPUpdates.filename(item.title,item.id,slot,kind,item.edit.includes(path),item.updated)
+     });
+     status(manualOnly?'Preparing your file…':'Checking publication…');
+     AMPPublish.submit({manualOnly,file,item,slot,valid,done:()=>{
+       if(!valid())return;
+       saved=snapshot;
+       if(!manualOnly)publishedValues=snapshot;
+     }}).then(()=>status(AMPPublish.pending?'Check the publication status above.':dirty()?'Your edits are still on this device.':''));
+   }
+   get('save').onclick=event=>{if(event.isTrusted)publish(false)};
+   get('manual').onclick=()=>publish(true);
+   get('fields').addEventListener('input',()=>{invalidate();refresh();status('Unsaved changes')});
+   document.addEventListener('amp-publish-finished',refresh);
+   get('resume').addEventListener('click',refresh);
+   get('draft').disabled=false;refresh();
+   status('Publishing adds this version to the public library.');
+   return;
+ }
  get('fields').addEventListener('input',()=>{invalidate();status('Unsaved changes')});
  get('save').onclick=async()=>{
   const btn=get('save');btn.disabled=true;invalidate();status('Preparing your file…');
   const changed=values();
   try{
-   if(master)await AMPPublish.verify(item,slot);
    const blob=await api.save(changed);
    if(JSON.stringify(values())!==JSON.stringify(changed)){status('You made another change. Download again to include it.');return}
-   if(master){
-     if(blob.size>25*1024*1024)throw Error('This revision exceeds GitHub’s 25 MiB browser upload limit.');
-     const editable=item.edit.includes(path);
-     const name=AMPUpdates.filename(item.title,item.id,slot,kind,editable,item.updated);
-     AMPPublish.show(blob,name,editable,item,slot);
-     get('saveRevision').addEventListener('click',()=>{saved=JSON.stringify(changed)});
-     status('Ready to save. Complete the upload on GitHub to publish.');
-     return;
-   }
    if(objectUrl)URL.revokeObjectURL(objectUrl);
    objectUrl=URL.createObjectURL(blob);
    const anchor=el('a','Open or save again');anchor.href=objectUrl;anchor.download=fileName;anchor.className='text';anchor.id='ready';
@@ -137,6 +154,6 @@ async function openEditor(){
  };
  get('send').onclick=async()=>{if(sharedFile){try{await navigator.share({files:[sharedFile],title:fileName})}catch(err){if(err.name!=='AbortError')status('Share this copy from your Downloads folder.',true)}}};
  get('draft').disabled=get('save').disabled=false;
- status(master?'Save a draft here or prepare a public revision.':'The original template stays unchanged.');
+ status('The original template stays unchanged.');
 }
 openEditor().catch(error=>status(error.message||'The editor could not open this file.',true));
