@@ -110,3 +110,17 @@ footer{flex-wrap:wrap;color:var(--muted);padding-block:24px;gap:16px;font-size:.
  :root{--pad:16px}#quick{font-size:.81rem}.hero:before{background-position:25% center}
  nav{gap:13px}.eye{font-size:9px}header img{width:82px}
 }
+#Latest {padding-bottom:26px}
+#Latest h2{padding-top:14px}
+.listrow,.intro,#name{overflow-wrap:anywhere}
+#sync{color:#903110;padding-block:8px}
+@media(max-width:395px){
+ header nav{gap:12px}header nav svg{display:none}
+ header img{width:82px}
+ header nav a,header nav button{font-size:15px}
+}
+@media(max-width:345px){
+ header nav{gap:9px}header.wrap{gap:8px}
+ header img{width:70px}
+ header nav a,header nav button{font-size:14px}
+}

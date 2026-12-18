@@ -4,7 +4,8 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="web/icon-192.png"><link rel="apple-touch-icon" href="web/icon-180.png">
 <title>AMP+ | Edit a copy</title>
 <meta name="theme-color" content="#162950">
-<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css">
+<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css?v=2">
+<link rel="stylesheet" href="web/manage.css">
 <style>
 main{background:linear-gradient(#eaf4ff,white 345px);padding:38px 0 75px}
 h1{font:400 clamp(37px,5.7vw,88px)/1.07 Newsreader,Georgia,serif;letter-spacing:-.045em;margin:10px 0}
@@ -30,8 +31,17 @@ button:disabled{opacity:.6;cursor:progress}
 #previewBar{margin:12px 0}
 #draftinfo{font-size:15px}
 @media(max-width:760px){main{padding:24px 0 0}.layout{display:block;margin-top:17px}.preview{position:static}.preview img{height:155px;width:auto;max-width:100%;margin:0}.sample{display:flex;gap:18px;align-items:center}.sample a:first-child{max-width:58%}.preview p{font-size:15px}.controls{gap:9px 17px}.controls button,.controls a{font-size:16px}.controls .primary{padding-inline:14px}.muted{font-size:16px}#finish{box-shadow:0 -10px 15px white}header a{font-size:16px}}
+
+#viewer{border:0;max-width:96vw;width:1000px;padding:12px 14px;color:var(--ink)}
+#viewer::backdrop{background:#0e1c3dc9}
+#viewport{overflow:auto;height:72vh;margin-top:10px;background:#e9f1fc;overscroll-behavior:contain}
+#full{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;transform-origin:top left}
+#full.large{transform:scale(2.5)}
+@media(prefers-reduced-motion:no-preference){#viewer[open] #full{transition:transform .2s ease-out}}
+#publish{scroll-margin-bottom:140px}
+#sampleLabel:empty{display:none}
 </style>
-<script defer src="web/catalog.js"></script><script defer src="web/editor.js"></script>
+<script defer src="web/catalog.js"></script><script defer src="web/updates.js"></script><script defer src="web/engine.js"></script><script defer src="web/publish.js"></script><script defer src="web/editor.js?v=2"></script>
 </head><body>
 <header class="wrap"><a href="index.html"><img src="Images/AMP-Logo.png" alt="Airfield Management Partners Plus"></a><a href="index.html" id="back">All templates</a></header>
 <main><div class="wrap">
@@ -39,13 +49,13 @@ button:disabled{opacity:.6;cursor:progress}
 <h1 id="name">Edit a copy</h1>
 <p class="muted" id="instructions">Your changes stay on this device. Download a copy before closing.</p>
 <div class="layout">
-<aside class="preview"><div class="sample"><a id="see"><img id="proof" alt="Original design example"></a><div><p>Original example</p><a id="native">Download template</a></div></div>
-<div id="previewBar" class="toggles"></div>
+<aside class="preview"><div class="sample"><a id="see"><img id="proof" alt="Original design example"></a><div><p><span id="sampleLabel">Original example</span></p><a id="native">Download template</a></div></div>
+<button class="text" type="button" id="enlarge">Enlarge preview</button><div id="previewBar" class="toggles"></div>
 <p id="tip"></p><div class="controls"><button class="text" id="resume" hidden>Load saved draft</button><button class="text" id="forget" hidden>Delete draft</button></div><p id="draftinfo"></p>
 </aside>
 <section id="panel">
 <div id="fields"></div>
-<div id="finish"><div class="controls"><button class="primary" id="save" disabled>Download copy</button><button class="text" id="draft" disabled>Save draft</button><button class="text" id="send" hidden>Share copy</button></div>
+<div id="publish" hidden></div><div id="finish"><div class="controls"><button class="primary" id="save" disabled>Download copy</button><button class="text" id="draft" disabled>Save draft</button><button class="text" id="send" hidden>Share copy</button></div>
 <p id="status" role="status">Opening the template…</p></div></section>
 </div></div></main>
-</body></html>
+<dialog id="viewer" aria-label="Original design preview"><div class="controls"><button id="zoom" class="primary">Zoom in</button><button id="dismiss" class="text">Close</button></div><div id="viewport"><img alt="Original design" id="full"></div></dialog></body></html>

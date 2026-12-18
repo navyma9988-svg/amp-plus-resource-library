@@ -1,0 +1,5 @@
+---
+layout: null
+---
+{% assign uploads = site.static_files | where_exp: "asset", "asset.path contains '/Uploads/'" %}
+{"schema":1,"revision":{{ site.github.build_revision | default: "local" | jsonify }},"files":[{% for asset in uploads %}{{ asset.path | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}

@@ -1,0 +1,4 @@
+# Only published.json uses Liquid. Keep the phone editor and original assets static.
+title: AMP+ Resource Library
+theme: null
+plugins: []

@@ -1,0 +1,42 @@
+.manage .wrap{max-width:1080px}
+.intro{padding-block:36px 35px;background:linear-gradient(100deg,#122952 4%,#1e4174e6 45%,#132f5819),url(../Images/AMP-Aircraft.jpg) center 51%/cover;color:white}
+.intro .kicker{display:flex;align-items:center;gap:14px;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.kicker:before{content:'';width:28px;height:3px;background:var(--orange)}
+.intro h1{font:400 clamp(42px,5.5vw,76px)/1.07 Newsreader,Georgia,serif;letter-spacing:-.045em;margin:22px 0 8px}
+.intro p{max-width:450px;text-wrap:pretty}
+#tabs{gap:28px;margin-top:15px;border-bottom:1px solid var(--line);font-size:clamp(16px,2.3vw,20px)}
+#tabs a{border-bottom:3px solid transparent}
+#tabs [aria-current]{color:var(--blue);border-color:var(--orange)}
+.manage h2,#publish h2{font-size:clamp(32px,4vw,48px);padding-block:22px 9px;overflow-wrap:anywhere}
+#picker,#change{padding-top:22px}
+.manage .finder{max-width:100%;margin-bottom:17px}
+.manage .caption{font-weight:700;display:block;margin:18px 0 10px}
+.manage input[type=text],.manage input[type=file]{display:block;padding:12px 0;width:100%;border-bottom:1px solid var(--line);font-weight:400;overflow:hidden}
+.manage input::file-selector-button{font:inherit;background:#e9f2ff;color:var(--blue);border:0;padding:11px 14px;border-radius:3px;margin-right:12px;cursor:pointer}
+.manage select{font-size:20px;font-weight:600;width:100%;padding-bottom:9px;border-bottom:1px solid var(--line)}
+.manage :disabled{opacity:.5;cursor:default}
+#network:empty,#checked:empty{display:none}
+#network,#checked{margin-top:12px;color:var(--blue)}
+.manage .error,#publish .error,#network.error,#checked.error{color:#a3340b}
+#choices a{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-block:14px;text-decoration:none;overflow-wrap:anywhere;font-weight:700}
+#choices a:after{content:'→';color:var(--blue);font-size:25px}
+#choices small{display:block;font-weight:400;color:var(--muted)}
+#versions a{display:block;padding-block:9px}
+#history{margin-top:12px}
+#prepare{margin-top:14px}
+.guide{margin:32px 0 54px}
+.guide p{margin-bottom:16px}
+.buttons{display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin:18px 0}
+#publish{margin:24px 0;background:#ebf4ff;border-top:3px solid var(--blue);padding:0 clamp(15px,2.5vw,32px) 20px;scroll-margin-top:20px;overflow-wrap:anywhere}
+#publish p{margin:10px 0}
+#publish .filename{font-size:.88rem;color:var(--muted)}
+#publish .primary{border:0}
+#publish .published{color:#055737;font-weight:700}
+#publish button{font-size:16px}
+#checkNow{margin-right:12px}
+@media(max-width:640px){
+ .intro{padding-block:25px;background-image:linear-gradient(90deg,#112951f2,#10254ba8 65%,#0d215178),url(../Images/AMP-Aircraft.jpg);background-position:65% center}
+ .intro h1{margin-top:14px}
+ #tabs{gap:18px}
+ .manage .buttons{gap:14px}
+}

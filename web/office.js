@@ -29,16 +29,17 @@
     return pretty.replace(/\.$/,'');
   }
 
-  window.loadOffice = async function loadOffice(buffer,kind) {
+  window.loadOffice = async function loadOffice(buffer,kind,master=false) {
     kind=String(kind).toLowerCase().replace(/^\./,'');
     if (!['docx','dotx','pptx','potx'].includes(kind)) throw Error('Unsupported Office format');
-    const word=kind.startsWith('d'), mime=types[word?'word':'slide'];
+    const word=kind.startsWith('d'), copyMime=types[word?'word':'slide'];
+    const mime=master && (kind==='dotx'||kind==='potx') ? copyMime.replace(/\.[^.]+$/,'.template') : copyMime;
     const zip=await JSZip.loadAsync(buffer);
     const files=Object.keys(zip.files);
     const entry=zip.file('[Content_Types].xml');
     if (!entry || !zip.file(word?'word/document.xml':'ppt/presentation.xml')) throw Error('Missing Office document data');
     const originalTypes = await entry.async('string');
-    const contentTypes=originalTypes.replace(/application\/vnd\.openxmlformats-officedocument\.(?:wordprocessingml|presentationml)\.template\.main\+xml/g,mime+'.main+xml');
+    const contentTypes=master?originalTypes:originalTypes.replace(/application\/vnd\.openxmlformats-officedocument\.(?:wordprocessingml|presentationml)\.template\.main\+xml/g,mime+'.main+xml');
     if (!contentTypes.includes(mime+'.main+xml')) throw Error('This Office template is not supported');
     const parts=word ? ['word/document.xml', ...files.filter(s=>/^word\/(?:header|footer)\d+\.xml$/.test(s)).sort(natural)] :
       files.filter(s=>/^ppt\/slides\/slide\d+\.xml$/.test(s)).sort(natural);
@@ -51,8 +52,46 @@
     };
     const prompts=new Set();
     let fallback=false;
+    // A master exposes the prompt itself, including its brackets. Other text
+    // stays separated by style run, even when it shares a run with a prompt.
+    function masterRuns(runs,group) {
+      const text=runs.map(run=>run.text).join('');
+      const matches=Array.from(text.matchAll(/\[([^\[\]]+)\]/g));
+      let offset=0, p=0, promptIndex;
+      for(const run of runs){
+        let pos=0;
+        while(pos<run.text.length){
+          const match=matches[p], start=offset+pos;
+          if(match && start>=match.index){
+            const continued=start!==match.index;
+            if(!continued){
+              const label=labelFor(clean(match[1]))||'Prompt';
+              promptIndex=add(group,nice(label),match[0],match[0].length>35 || /^(recipient|message|notes|comments|address)/i.test(label));
+            }
+            const end=match.index+match[0].length;
+            const next=Math.min(run.text.length,end-offset);
+            editToken(run,pos,next,promptIndex);
+            run.edits.at(-1).continued=continued;
+            if(next+offset===end)p++;
+            pos=next;
+          }else{
+            const next=match?Math.min(run.text.length,match.index-offset):run.text.length;
+            const value=run.text.slice(pos,next);
+            if(clean(value) && !(word && /^\s*\/\s*$/.test(value))){
+              const i=add(group,run.label||nice(clean(value)),value,run.multiline||value.length>46);
+              editToken(run,pos,next,i);
+            }
+            pos=next;
+          }
+        }
+        offset+=run.text.length;
+      }
+    }
     function parseWord(file,xml,nodes) {
       const body=file==='word/document.xml';
+      // Exclude cached PAGE and NUMPAGES results. Mask only the search copy
+      // so offsets continue to refer to the original, unmodified XML.
+      if(master)xml=xml.replace(/<w:fldChar\b[^>]*w:fldCharType="begin"[^>]*>[\s\S]*?<w:fldChar\b[^>]*w:fldCharType="end"[^>]*>/g,s=>' '.repeat(s.length));
       let table=0, row=0, last=0, seen=0;
       for(const para of xml.matchAll(/<w:p(?=[\s>])[^>]*?>([\s\S]*?)<\/w:p>/g)){
         const between=xml.slice(last,para.index);
@@ -64,7 +103,9 @@
         if(!runs.length)continue;
         const text=runs.map(r=>r.text).join('');
         const defaultGroup=!body?(file.includes('header')?'Header':'Footer'):row?'Table '+table+' · Row '+row:'Document';
-        if(fallback && body) {
+        if(master){
+          masterRuns(runs,defaultGroup);
+        }else if(fallback && body) {
           for(const run of runs){
             if(!clean(run.text))continue;
             const value=run.text;
@@ -104,10 +145,13 @@
       const group='Slide '+Number(file.match(/slide(\d+)\.xml/)[1]);
       let heads=[];
       let shapeName='', shapeNo=0, runNo=0, row=0, cell=0;
-      const line=/<p:(?:sp|graphicFrame)(?=[\s>])[^>]*>|<p:cNvPr\b[^>]*>|<a:(?:tr|tc)(?=[\s>])[^>]*>|(<a:t(?:\s+[^>]*?)?>)([^<]*)<\/a:t>/g;
+      let paragraph=[];
+      const line=/<p:(?:sp|graphicFrame)(?=[\s>])[^>]*>|<p:cNvPr\b[^>]*>|<a:(?:tr|tc)(?=[\s>])[^>]*>|<\/a:p>|(<a:t(?:\s+[^>]*?)?>)([^<]*)<\/a:t>/g;
       for(const m of xml.matchAll(line)){
         if(!m[1]){
-          if(m[0].startsWith('<p:cNvPr')){
+          if(m[0]==='</a:p>'){
+            if(master){masterRuns(paragraph,group);paragraph=[]}
+          }else if(m[0].startsWith('<p:cNvPr')){
             const full=decode(m[0].match(/\bname="([^"]*)"/)?.[1]||'');
             shapeName=nice(clean(full));runNo=0;row=0;cell=0;heads=[];
           }else if(m[0].startsWith('<a:tr')){row++;cell=0}
@@ -116,12 +160,13 @@
           continue;
         }
         const raw=decode(m[2]);
-        if(!clean(raw))continue;
+        if(!master && !clean(raw))continue;
         const localBefore=xml.slice(Math.max(0,m.index-4500),m.index);
         if(localBefore.lastIndexOf('<a:fld ')>localBefore.lastIndexOf('</a:fld>'))continue;
         const begin=localBefore.search(/<a:r(?=[\s>])[^>]*>(?:(?!<\/a:r>)[\s\S])*$/);
         const style=begin>=0?localBefore.slice(begin):'';
         const node={index:m.index,length:m[0].length,start:m[1],text:raw,style,edits:[]};
+        if(!clean(raw)){paragraph.push(node);nodes.push(node);continue}
         const match=raw.match(/^\s*\[([^\[\]]+)\]\s*$/);
         const base=match?labelFor(clean(match[1])):(shapeName||'Text '+shapeNo);
         runNo++;
@@ -129,15 +174,26 @@
         const label=row
           ? row===1 ? 'Heading · Column '+cell : 'Row '+row+' · '+(heads[cell]||('Column '+cell))
           : base+(runNo>1?' · '+runNo:'');
-        const i=add(group,label,match?'':raw,!!style&&(raw.length>46||/description|body|note|summary|detail/i.test(base)),!!match);
-        editToken(node,0,raw.length,i);
+        const multiline=!!style&&(raw.length>46||/description|body|note|summary|detail/i.test(base));
+        if(master){
+          node.label=label;node.multiline=multiline;
+          paragraph.push(node);
+        }else{
+          const i=add(group,label,match?'':raw,multiline,!!match);
+          editToken(node,0,raw.length,i);
+        }
         nodes.push(node);
       }
+      if(master && paragraph.length)masterRuns(paragraph,group);
     }
     for(const file of parts){
       const xml=await zip.file(file).async('string'), nodes=[];
       if(word){
-        if(!parseWord(file,xml,nodes) && file==='word/document.xml'){
+        // The first and subsequent page footers in AMP+ are identical.
+        // One set of edits keeps both in sync without merging repeated rows.
+        const twin=master && file!=='word/document.xml' && documents.find(d=>d.xml===xml);
+        if(twin){documents.push({file,xml,nodes:twin.nodes});continue}
+        if(!parseWord(file,xml,nodes) && !master && file==='word/document.xml'){
           fallback=true;
           parseWord(file,xml,nodes);
         }

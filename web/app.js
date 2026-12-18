@@ -1,4 +1,6 @@
 'use strict';
+let catalog=window.ampItems;
+const updates=window.AMPUpdates||{href:file=>file.path,watch:()=>{}};
 const by=id=>document.getElementById(id);
 const create=(tag,str,c)=>{let e=document.createElement(tag);if(str!==undefined)e.textContent=str;if(c)e.className=c;return e};
 const a=(label,url,c)=>{let e=create('a',label,c);e.href=url;return e};
@@ -25,14 +27,14 @@ for(const [k,t,,format] of groups){
 }
 const links=(r,parent)=>{
  for(const path of r.edit){
-  let kind=path.split('.').pop();
+  const kind=path.split('.').pop().toLowerCase();
   parent.append(a(r.edit.length>1?(kind==='pdf'?'Fill PDF':'Edit Word'):'Edit a copy','edit.html?id='+r.id+'&kind='+kind,'start'));
  }
  for(const file of r.files){
-  const e=file.ext, label=({docx:'Example DOCX',dotx:'Template DOTX',pptx:'Example PPTX',potx:'Template POTX',txt:file.label,html:r.group==='Email'?'Edit email':r.group==='Library'?'Open study':'Edit photos'})[e]||
+  const e=file.ext, label=r.custom?'Download '+e.toUpperCase():({docx:'Example DOCX',dotx:'Template DOTX',pptx:'Example PPTX',potx:'Template POTX',txt:file.label,html:r.group==='Email'?'Edit email':r.group==='Library'?'Open study':'Edit photos'})[e]||
    ((e==='pdf'&&!/PDF|proof|form/i.test(file.label))?file.label+' PDF':file.label);
-  const f=a(label,file.path,e==='html'?'start':'');f.title=file.path.split('/').pop();
-  if(['dotx','docx','pptx','potx','ttf'].includes(e)) f.download=file.path.split('/').pop();
+  const f=a((file.updated&&!r.custom?'Updated · ':'')+label,updates.href(file),e==='html'?'start':'');f.title=file.path.split('/').pop();
+  if(r.custom || ['dotx','docx','pptx','potx','ttf'].includes(e)) f.download=file.updated?r.title+'.'+e:file.path.split('/').pop();
   if(e==='pdf')f.setAttribute('aria-label',r.title+' · '+label);
   parent.append(f);
  }
@@ -41,29 +43,34 @@ function line(r){
  const el=create('div',undefined,'listrow'),h=create('div'),l=create('div',undefined,'rowbuttons');
  h.append(create('span',r.theme+'  /  '+r.group,'meta'),create('strong',r.title));links(r,l);el.append(h,l);return el;
 }
-for(const [title,items] of [
+function shared() {
+ const wasOpen=[...by('records').children].map(node=>node.open);
+ by('records').replaceChildren();
+ for(const [title,items] of [
  ['Memos and project records',['Executive-Memo','Decision-Record','Meeting-Minutes','Site-Visit','Status-Report','Transmittal','Brief-Form']],
  ['Planning tools and fillable letterhead',['Phasing-Study','Project-Intake','Exhibit-Register','Fillable-Letterhead']],
  ['Photography and logos',['Logo','Logo-Reverse','Aircraft','Tower','Apron','Field-Team','Brand-Folder']],
  ['Design references and typefaces',['Compare','Brand-Guide','Express-Letterhead','Fonts']]
 ]){
  const details=create('details');details.append(create('summary',title));
- for(const key of items){const r=ampItems.find(x=>x.key===key);if(r)details.append(line(r))}
- by('records').append(details)
+ for(const key of items){const r=catalog.find(x=>x.key===key);if(r)details.append(line(r))}
+ details.open=!!wasOpen[by('records').childElementCount];by('records').append(details)
+ }
 }
+shared();
 function display(n){
  const key=select.value;
  box.dataset.mode=key==='libraries'?(n===0?'wide':'phone'):key==='Briefing'?'slide':['Photo-Study','Tabloid-Exhibit'].includes(key)?'tabloid':'letter';
  box.replaceChildren(...directions.map((style,i)=>{
   const fig=create('figure'), l=create('figcaption',undefined,'links'),image=new Image(), heading=create('h3',style);
-  const site=key==='libraries',r=ampItems.find(o=>o.theme===style&&o.key===key);
+  const site=key==='libraries',r=catalog.find(o=>o.theme===style&&o.key===key);
   const proof=site?style+'/SharePoint/index.html':r.files.find(f=>f.ext==='pdf').path;
   const wrap=a('',proof,'frame');image.alt=style+' '+(site?'library':r.title)+' preview';
   image.decoding='async';if(i>0)image.loading='lazy';
   image.src=site?'web/previews/'+style+(n===0?'1440':'390')+'.jpg':r.pages[n];
   wrap.append(image);
   if(site)l.append(a('Open '+style,proof,'start'));else links(r,l);
-  fig.append(heading,wrap,l);return fig;
+  fig.append(heading,wrap);if(r?.updated)fig.append(create('p','Original design preview','muted'));fig.append(l);return fig;
  }));
  [...tools.children].forEach((e,i)=>e.setAttribute('aria-pressed',String(i===n)));
 }
@@ -76,12 +83,14 @@ function change(key){
  display(0);
 }
 const norm=t=>t.toLowerCase().replace(/[×]/g,'x').replace(/11[\sx-]*17|17[\sx-]*11/g,'tabloid').replace(/[^a-z0-9]+/g,' ').trim();
-const index=ampItems.map(r=>norm([r.title,r.group,r.theme,r.key,r.desc,...r.files.flatMap(f=>[f.path,f.label]),r.key.includes('Exhibit')||r.key==='Photo-Study'||r.key==='Exhibit-Register'||r.key==='Phasing-Study'?'11x17 17x11 exhibits tabloid landscape':'',r.key==='Briefing'?'slides power point presentations':'',r.title.match(/memo/i)?'memos memorandum':'',r.group==='Word'?'documents':''].join(' ')));
+const buildIndex=()=>catalog.map(r=>norm([r.title,r.group,r.theme,r.key,r.desc,...r.files.flatMap(f=>[f.path,f.label]),r.key.includes('Exhibit')||r.key==='Photo-Study'||r.key==='Exhibit-Register'||r.key==='Phasing-Study'?'11x17 17x11 exhibits tabloid landscape':'',r.key==='Briefing'?'slides power point presentations':'',r.title.match(/memo/i)?'memos memorandum':'',r.group==='Word'?'documents':''].join(' ')));
+let index=buildIndex();
 function filter(){
  const words=norm(search.value).split(' ').filter(Boolean);
  by('home').hidden=!!words.length;by('lookup').hidden=!words.length;
+ by('Latest').hidden=!!words.length||!by('published').childElementCount;
  if(!words.length)return;
- const results=ampItems.filter((o,i)=>words.every(t=>index[i].includes(t)));
+ const results=catalog.filter((o,i)=>words.every(t=>index[i].includes(t)));
  by('matches').textContent=results.length?(results.length+' matching '+(results.length===1?'resource':'resources')):'No results. Try memo, exhibits or PowerPoint.';
  by('results').replaceChildren(...results.map(line));
 }
@@ -89,8 +98,9 @@ by('clear').onclick=()=>{search.value='';filter();search.focus()};
 search.oninput=filter;
 function go(jump){
  const hash=location.hash.slice(1);search.value='';filter();
- if(hash==='Shared'){by('shared').scrollIntoView();return}
  change(hash);
+ if(hash==='Latest'){by('Latest').scrollIntoView();return}
+ if(hash==='Shared'){by('shared').scrollIntoView();return}
  if(jump&&groups.some(g=>g[0]===hash)) by('collection').scrollIntoView();
 }
 select.onchange=()=>{location.hash=select.value;change(select.value)};
@@ -107,3 +117,23 @@ by('share').onclick=async()=>{
   clearTimeout(timer);timer=setTimeout(()=>by('message').hidden=true,3000);
  }catch(err){if(err.name!=='AbortError')prompt('Copy the library link',url)}
 };
+
+let expanded=false;
+function latest(){
+ const updates=catalog.filter(r=>r.updated).sort((a,b)=>b.updated-a.updated);
+ by('published').replaceChildren(...updates.slice(0,expanded?updates.length:3).map(line));
+ by('moreUpdates').hidden=updates.length<=3;
+ by('moreUpdates').textContent=expanded?'Show fewer':'All updates ('+updates.length+')';
+}
+by('moreUpdates').onclick=()=>{expanded=!expanded;latest()};
+let first=true;
+updates.watch((items,state)=>{
+ by('sync').hidden=!state.error;
+ by('sync').textContent=state.error?'Cannot check for new templates. Showing the last available library.':'';
+ if(items!==catalog && (items.some(x=>x.updated)||catalog.some(x=>x.updated))){
+  catalog=items;index=buildIndex();latest();shared();filter();
+  if(select.value!=='libraries')display(Math.max(0,[...tools.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));
+  if(first&&location.hash==='#Latest')by('Latest').scrollIntoView();
+ }
+ first=false;
+});

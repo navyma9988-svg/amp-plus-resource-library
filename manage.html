@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manage templates | AMP+</title><meta name="theme-color" content="#162950">
+<meta name="robots" content="noindex">
+<link rel="icon" href="web/icon-192.png"><link rel="apple-touch-icon" href="web/icon-180.png">
+<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css?v=2"><link rel="stylesheet" href="web/manage.css">
+<script defer src="web/catalog.js"></script><script defer src="web/updates.js"></script><script defer src="web/engine.js"></script>
+<script defer src="web/publish.js"></script><script defer src="web/manage.js"></script></head>
+<body class="manage">
+<header class="wrap"><a href="index.html"><img src="Images/AMP-Logo.png" alt="Airfield Management Partners Plus"></a><a href="index.html">Back to library</a></header>
+<main>
+<section class="intro"><div class="wrap"><p class="kicker">AMP+ &nbsp; / &nbsp; Publishing</p>
+<h1>Manage <em>templates</em></h1>
+<p>Prepare files on this device. Only people with repository write access can publish on GitHub.</p></div></section>
+<div class="wrap">
+<nav id="tabs" aria-label="Choose task"><a href="#add" id="add">Add a template</a><a id="revise" href="#update">Update existing</a></nav>
+<p role="status" id="network"></p>
+<section id="picker" hidden>
+<label class="finder"><input type="search" id="needle" placeholder="Search by name, format or design" aria-label="Find template"></label>
+<div id="choices"></div>
+</section>
+<section id="change" hidden>
+<a href="#update">← Choose another template</a>
+<h2 id="title"></h2>
+<p class="muted" id="desc"></p>
+<label class="caption" for="slot">File to update</label><select id="slot"></select>
+<div class="buttons"><a class="primary" id="edit">Edit master</a><a id="current">Download current file</a></div>
+<p id="which" class="muted"></p>
+<details id="history" hidden><summary>Previous versions</summary><div id="versions"></div></details>
+</section>
+<section id="upload">
+<h2 id="fileHeading">Choose a file</h2>
+<p class="muted" id="formats">Word, PowerPoint, Excel, PDF, PNG, JPEG or plain text up to 25 MiB. Check for private content and metadata before sharing.</p>
+<label class="file"><input type="file" id="source" aria-label="Select file" aria-describedby="formats"></label>
+<p id="checked" role="status"></p>
+<label id="naming" class="caption" for="newTitle">Library title<input type="text" id="newTitle" maxlength="42" placeholder="Airfield inspection memo"></label>
+<button class="primary" id="prepare" disabled>Prepare for GitHub</button>
+</section>
+<section id="publish" hidden></section>
+<details class="guide"><summary>Publishing and recovery</summary>
+<p>Choose a new template or a specific file to update. Save the prepared file to Files without renaming it. Open GitHub in your browser, sign in, choose that file and commit directly to <b>main</b>. Select several prepared files together to publish a batch. If the app hides Upload files, use the browser’s desktop view.</p>
+<p>GitHub Pages rebuilds automatically. Allow up to ten minutes. Visitors keep the same link. Private drafts and previously downloaded copies stay unchanged. Only publish files approved for public distribution.</p>
+<p>To restore a previous version, choose Update existing, open its previous versions, download the one you want, then prepare that file as the replacement. Earlier versions stay in the public history.</p>
+<p><a href="https://github.com/navyma9988-svg/amp-plus-resource-library/commits/main/" rel="noopener" target="_blank">Version history</a> &nbsp; <a href="https://github.com/navyma9988-svg/amp-plus-resource-library/actions" rel="noopener" target="_blank">Build status</a> &nbsp; <a href="https://github.com/navyma9988-svg/amp-plus-resource-library/graphs/traffic" rel="noopener" target="_blank">Traffic insights</a></p>
+</details>
+</div></main>
+</body></html>
