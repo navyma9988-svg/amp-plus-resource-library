@@ -2,17 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'">
 <meta name="theme-color" content="#162950">
 <meta name="description" content="Find an AMP+ memo, letterhead, presentation or 11 × 17 exhibit. Edit your own copy and keep the original intact.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="web/icon-192.png"><link rel="apple-touch-icon" href="web/icon-180.png">
 <title>AMP+ | Airfield Management Partners Plus</title>
-<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/banner.css"><link rel="stylesheet" href="web/gallery.css?v=2">
-<script defer src="web/catalog.js"></script><script defer src="web/updates.js"></script><script defer src="web/app.js?v=2"></script>
+<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/banner.css"><link rel="stylesheet" href="web/gallery.css?v=4">
+<script defer src="web/catalog.js"></script><script defer src="web/updates.js?v=4"></script><script defer src="web/app.js?v=4"></script>
 </head>
 <body>
 <a href="#collection" class="skip">Skip to templates</a>
 <header class="wrap"><a href="./index.html" aria-label="AMP+ home"><img src="Images/AMP-Logo.png" alt="Airfield Management Partners Plus"></a>
-<nav><a class="wide" href="#libraries">Designs</a><a href="#Memorandum">Templates</a><a href="manage.html" class="manageLink">Manage</a>
+<nav><a class="wide" href="#libraries">Designs</a><a href="#all">Templates</a><a href="manage.html" class="manageLink">Manage</a>
 <button id="share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 15V2M7 7l5-5 5 5M6 10H4v11h16V10h-2"/></svg>Share</button>
 </nav></header>
 <div id="message" role="status" hidden></div>
@@ -20,7 +22,16 @@
 <div class="hero"><div class="wrap"><span class="eye">Airfield Management Partners Plus</span><h1>Design <em>collection</em></h1></div></div>
 <div class="wrap searchline" id="collection">
 <label class="finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" aria-label="Search all templates and files" placeholder="Search templates and files" autocomplete="off"></label>
-<div id="quick" aria-label="Popular formats"><a href="#Memorandum">Memos</a><a href="#Letterhead">Word</a><a href="#Tabloid-Exhibit">11 × 17</a><a href="#Briefing">PowerPoint</a><a href="#Decision">PDFs</a></div>
+<div id="quick" aria-label="Find templates">
+<a href="#Memorandum">Memos</a><a href="#Tabloid-Exhibit">11 × 17</a>
+<button id="filters" aria-controls="refine" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M2 7h5m5 0h10M2 17h10m5 0h5"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="filterLabel">Filters</span></button>
+<button id="saved" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7"><path d="M5 3h14v18l-7-5-7 5z"/></svg>Saved<span id="savedCount"></span></button>
+</div></div>
+<div class="wrap" id="refine" hidden>
+<label>File type<select id="format"><option value="">All formats</option><option>Word</option><option>PowerPoint</option><option>PDF</option><option>11 × 17</option><option>Images</option><option>Excel</option><option>Email</option></select></label>
+<label>Design<select id="design"><option value="">All designs</option><option>Horizon</option><option>Airside</option><option>Signal</option><option>Shared</option></select></label>
+<label id="editableOnly"><input type="checkbox" id="editable"> Edit in browser</label>
+<button id="resetFilters" class="text">Reset filters</button>
 </div>
 <div class="wrap" role="status" id="sync" hidden></div>
 <section class="wrap" id="Latest" hidden><h2>Latest <em>templates</em></h2><div id="published"></div><button class="text" id="moreUpdates" hidden>All updates</button></section>
@@ -29,15 +40,27 @@
 <p class="muted" id="note" aria-live="polite"></p></div><div class="toggles" id="toggles"></div></div>
 <div class="spread"><div class="wrap" id="pieces"></div></div>
 </section>
-<section class="wrap" id="lookup" hidden><div class="section-head"><h2>Search <em>results</em></h2><button class="text" id="clear">Clear search</button></div><p role="status" id="matches"></p><div id="results"></div></section>
+<section class="wrap" id="lookup" hidden><div class="section-head"><h2 id="resultTitle">Search <em>results</em></h2><button class="text" id="clear">Clear all</button></div><p role="status" id="matches"></p><div id="results"></div></section>
 <section class="wrap" id="browse"><h2>All <em>templates</em></h2><div class="index" id="index"></div></section>
 <section class="wrap" id="shared"><h2>Shared <em>files</em></h2><div id="records"></div></section>
 <section class="wrap" id="help"><details><summary>How to use the library</summary>
+<p>Use <b>Filters</b> to narrow the library by file type or design. Tap a template title to preview it and share a link to the latest available version. <b>Save</b> bookmarks the template in this browser. It does not store a copy or your edits.</p>
 <p>Choose a format and a design. Select <b>Edit a copy</b> to change text in your browser, then download the finished file. Your changes stay on your device. Save your work before you close the page.</p>
 <p>Open a DOCX or PPTX in Word or PowerPoint for full layout and chart controls. DOTX and POTX are reusable desktop templates. The 11 × 17 inch exhibits print in landscape orientation. Print at actual size on tabloid paper.</p>
 <p>Use a fillable PDF in the browser editor or in an app that supports PDF forms. For the workshop invitations, import the PDF into Adobe Express and compare the layout with the PNG. The separate photo editors let you replace images and save an edited HTML copy. Photo files may retain location metadata.</p>
 <p>To publish an update, go to <a href="manage.html">Manage</a>. The owner can connect a phone and tap Publish to update the shared library. Open libraries check for published files every 90 seconds. Editors keep the version you started with. Downloaded copies and drafts do not update.</p><p>The site is a resource library. The SharePoint designs are demonstrations. The airport, schedule, costs and contact details are fictional. Replace them before sharing your own documents. Add this page to your phone’s home screen for quick access.</p></details></section>
 </main>
+<dialog id="detail" aria-labelledby="detailTitle">
+<div class="detailBar"><span class="meta" id="detailMeta"></span><button class="dismiss" id="closeDetail" autofocus>Close <span aria-hidden="true">×</span></button></div>
+<div class="detailBody">
+<div class="art" id="art"><img id="sample" alt=""><div class="turns" id="turns" hidden><button id="prevPage" aria-label="Previous preview">←</button><span id="pageNo" aria-live="polite"></span><button id="nextPage" aria-label="Next preview">→</button></div></div>
+<div class="detailCopy">
+<h2 id="detailTitle"></h2>
+<p id="summaryText"></p>
+<div id="detailActions"></div>
+<div id="detailLinks" class="rowbuttons"></div>
+<p id="detailNote" role="status"></p>
+</div></div></dialog>
 <footer class="wrap"><span>Airfield Management Partners Plus</span><a href="#Shared">Shared files</a><a href="manage.html">Manage templates</a><a href="Guide/AMP-Design-Notes.pdf">Design notes</a><a href="AMP-Compare.pdf">Comparison PDF · 17 MB</a></footer>
 <noscript><p class="wrap">Enable JavaScript to browse and edit the templates. <a href="AMP-Compare.pdf">View the comparison PDF</a></p></noscript>
 </body></html>

@@ -75,6 +75,12 @@
       file.version=stamp===1 && /^[0-9a-f]{40}$/i.test(buildRevision) ? buildRevision : '';
       r.updated=stamp;
     }
+    // A rendered proof must only appear with the exact immutable version it represents.
+    const handoff=lookup.get('new-7a9a898526115135');
+    if(handoff?.files[0].path==='Uploads/AMP-Airfield_Shift_Handoff--new-7a9a898526115135.0.1797623051216.e.dotx'){
+      handoff.pages=['web/previews/Shift-Handoff-1797623051216.png'];
+      handoff.desc='Record runway, taxiway and apron conditions, then assign follow-up actions for the next shift.';
+    }
     return records;
   }
   function lookupOriginal(id,slot) {
@@ -96,10 +102,11 @@
       try {
         const url=new URL('published.json',root);
         url.searchParams.set('v',force?Date.now():Math.floor(Date.now()/90000));
-        const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:controller.signal});
+        const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
         if (!response.ok) throw Error('File list unavailable');
         const data=await response.json();
-        if (data.schema!==1 || !Array.isArray(data.files) || !data.files.includes('/Uploads/Readme.txt')) throw Error('Incomplete file list');
+        if (data.schema!==1 || !Array.isArray(data.files) || !data.files.every(path=>typeof path==='string' && path.startsWith('/Uploads/')) ||
+            !data.files.includes('/Uploads/Readme.txt') || !/^[a-f0-9]{40}$/i.test(data.revision)) throw Error('Incomplete file list');
         const state=JSON.stringify(data);
         if (last!==state || error) {
           current=build(data.files,data.revision);

@@ -34,9 +34,9 @@ async function openEditor(){
  document.title='Edit '+item.title+' | AMP+';
  get('tip').textContent=isPDF?'Use Latin characters. Filled fields remain editable in a compatible PDF reader.':isWord?'Blank prompt fields keep their labels in Word. Review long answers and page breaks before printing.':'Edit text and table labels here. Change images and chart data in PowerPoint. Check text fit before presenting.';
  get('native').href=AMPUpdates.href(item.files.find(f=>f.path===path));get('native').download=item.title+'.'+kind;
- get('see').href=item.files.find(f=>f.ext==='pdf')?.path||path;
+ get('see').href=item.files.find(f=>f.ext==='pdf')?.path||item.pages[0]||path;
  get('save').textContent=master?'Publish':'Download '+type.toUpperCase();
- if(item.custom){
+ if(item.custom && item.pages[0]==='web/icon-512.png'){
    get('see').hidden=get('enlarge').hidden=true;get('sampleLabel').textContent='';
  }
  if(master){
@@ -86,7 +86,7 @@ async function openEditor(){
  function refreshDraft(){
   const cache=localDraft();
   get('resume').hidden=get('forget').hidden=!cache;
-  get('draftinfo').textContent=cache?'A draft is saved in this browser. Loading it replaces the current entries.':'Save draft stores your entries in this browser only. Avoid saving on a shared device.';
+  get('draftinfo').textContent=cache?'A draft is saved in this browser. Loading it replaces the current entries.':'Drafts are saved unencrypted in this browser. Use only public sample text on a trusted device.';
  }
  get('draft').onclick=()=>{
   try{
