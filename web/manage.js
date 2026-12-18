@@ -2,7 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id), updates=window.AMPUpdates;
   const source=$('source'), slots=$('slot'), title=$('newTitle'), prepare=$('prepare');
-  let records=updates.current,item=null,slot=0,ready=false,editable=false,generation=0;
+  let records=updates.current,item=null,stagedFor=null,slot=0,ready=false,editable=false,generation=0;
   const eligible=r=>r.files.some(f=>updates.allowed.includes(f.ext));
   function list(){
     const terms=$('needle').value.toLowerCase().split(/\s+/);
@@ -20,12 +20,17 @@
   }
   function report(text,error=false){$('checked').textContent=text;$('checked').classList.toggle('error',error)}
   function reset(){
-    ++generation;ready=false;editable=false;source.value='';AMPPublish.controls(false);report('');AMPPublish.clear();
+    ++generation;ready=false;editable=false;stagedFor=null;source.value='';AMPPublish.controls(false);report('');AMPPublish.clear();
   }
   const linkName=f=>decodeURIComponent(f.path.split('/').pop());
   function selectFile() {
     reset();
+    clearWarning();
     slot=Number(slots.value);
+    renderFile();
+  }
+  function renderFile(){
+    $('current').hidden=false;
     const file=item.files[slot], kind=file.ext, canEdit=item.edit.includes(file.path)||updates.isOffice(kind);
     $('edit').hidden=!canEdit;
     $('edit').href='edit.html?id='+item.id+'&kind='+kind+'&master='+slot;
@@ -42,6 +47,7 @@
     }
   }
   function route() {
+    clearWarning();
     const [action,id]=location.hash.slice(1).split('/');
     const revise=action==='update';
     item=revise?records.find(r=>r.id===id && eligible(r)):null;
@@ -65,10 +71,18 @@
     window.scrollTo(0,0);
   }
   slots.onchange=selectFile;
+  function clearWarning(){
+    if(!updates.failed && !updates.offline){
+      $('network').textContent='';$('network').classList.remove('error');
+    }
+  }
   $('needle').oninput=list;
   title.oninput=()=>{AMPPublish.clear();refresh()};
   source.onchange=async()=>{
     const file=source.files[0], epoch=++generation;
+    if(!item || records.includes(item))clearWarning();
+    // Pin the version the owner chose, even if another version arrives mid-check.
+    stagedFor=item;
     ready=false;AMPPublish.controls(false);AMPPublish.clear();report('');
     if(!file)return;
     const ext=updates.extension(file.name);
@@ -93,7 +107,7 @@
     if(!ready||!file||(!item&&!selected.trim()))return;
     const name=updates.filename(item?item.title:selected,item?.id,item?slot:0,updates.extension(file.name),editable,item?.updated);
     const valid=()=>generation===epoch && selected===title.value && file===source.files[0];
-    return AMPPublish.submit({manualOnly,item,slot,valid,file:()=>({blob:file,name}),done:()=>{
+    return AMPPublish.submit({manualOnly,item:stagedFor,slot,valid,file:()=>({blob:file,name}),done:()=>{
       if(!manualOnly && valid()){
         ready=false;source.value='';title.value='';report('File accepted. Check the publication status below.');
       }
@@ -112,7 +126,28 @@
     $('network').classList.toggle('error',state.error||state.offline);
     $('network').textContent=state.error||state.offline?'Live file list unavailable. Reconnect and refresh before publishing.':'';
     if(!started){started=true;route()}
-    else if(!$('picker').hidden)list();
-    else if(item && !source.files.length && $('publish').hidden)route();
+    else if(!$('picker').hidden){
+      const id=location.hash.split('/')[1];
+      if(!state.error && records.some(r=>r.id===id && eligible(r)))route();
+      else list();
+    }
+    else if(item && !state.error){
+      const latest=records.find(r=>r.id===item.id);
+      if(!latest?.files[slot]){
+        // Retain the selection and its original version for the conflict check.
+        $('network').textContent='This template is no longer listed. Choose another template before publishing.';
+        $('network').classList.add('error');
+        $('current').hidden=$('edit').hidden=true;
+        return;
+      }
+      item=latest;
+      $('title').textContent=item.title;
+      $('desc').textContent=item.theme+' · '+item.desc;
+      renderFile();
+      if(source.files.length && stagedFor && updates.href(stagedFor.files[slot])!==updates.href(item.files[slot])){
+        $('network').textContent='A newer version is available. Check the current file and reselect your replacement.';
+        $('network').classList.add('error');
+      }
+    }
   });
 })();

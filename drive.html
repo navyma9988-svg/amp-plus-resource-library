@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My drive | AMP+ Resource Library</title>
+<link rel="stylesheet" href="web/fonts.css"><link rel="stylesheet" href="web/gallery.css?v=4"><link rel="stylesheet" href="web/drive.css?v=1">
+<script defer src="web/engine.js?v=4"></script><script defer src="web/save-copy.js?v=1"></script><script defer src="web/drive.js?v=1"></script>
+</head>
+<body class="drivePage">
+<a class="skip" href="#open">Skip to files</a>
+<header class="wrap"><a href="index.html" aria-label="AMP+ library"><img src="Images/AMP-Logo.png" alt="Airfield Management Partners Plus"></a><nav><a href="index.html">Library</a><a href="#setup">Drive setup</a></nav></header>
+<main>
+<div class="driveHero"><div class="wrap"><span class="driveCap">Airfield Management Partners Plus</span><h1>My <em>drive</em></h1></div></div>
+<div class="wrap driveMain">
+<section id="open" aria-labelledby="openTitle">
+<div id="intro">
+<h2 id="openTitle">Work on a <em>copy</em></h2>
+<p>Choose a template from Files, a synced drive or a shared folder. Your changes stay in this tab until you save a copy.</p>
+<div class="driveRow">
+<button class="primary" id="chooseFile" type="button">Open a file</button>
+<input hidden type="file" id="driveFile" accept=".docx,.dotx,.pptx,.potx,.pdf" aria-label="Open a template">
+<button class="text" type="button" id="chooseFolder" hidden>Connect folder</button>
+</div>
+<p class="driveFine">Word, PowerPoint or PDF · Up to 25 MiB · Use trusted templates only.</p>
+<p class="driveFine" id="deviceHelp"></p>
+</div>
+<p id="driveState" role="status"></p>
+<section id="folder" hidden aria-label="Selected folder">
+<div class="driveRow"><h3 id="folderName"></h3><button type="button" class="text" id="refreshFolder">Refresh</button><button type="button" class="text" id="disconnect">Disconnect</button></div>
+<div class="driveRow findRow"><label for="fileSearch" class="finder"><input id="fileSearch" type="search" autocomplete="off" spellcheck="false" placeholder="Search this folder" aria-label="Search this folder"></label>
+<select id="fileKind" aria-label="File type"><option value="">All formats</option><option>Word</option><option>PowerPoint</option><option>PDF</option></select></div>
+<p id="listed" role="status" class="driveFine"></p>
+<div id="fileList"></div><button type="button" class="text" id="showMore" hidden>Show more</button>
+</section>
+<section id="sampleFiles" hidden aria-label="Practice templates"><h3>Try a sample</h3><div id="samples"></div></section>
+</section>
+<section id="workspace" hidden aria-labelledby="docName">
+<div class="driveRow"><button type="button" id="closeFile" class="text">← Close file</button><span class="driveCap" id="docKind"></span></div>
+<h2 id="docName" tabindex="-1"></h2>
+<p id="docInfo"></p>
+<div id="driveFields"></div>
+<div class="copyBar"><div class="driveRow"><button type="button" class="primary" id="exportEdit">Save edited copy</button><button type="button" class="text" id="exportOriginal">Copy original</button></div><p role="status" id="editState"></p></div>
+</section>
+<aside id="setup" aria-labelledby="setupTitle">
+<h3 id="setupTitle">Drive setup</h3>
+<p>Use your own account and a folder you have permission to use. AMP+ never needs your password.</p>
+<details><summary>SharePoint &amp; OneDrive</summary><p>In your work account, open the document library. Choose <b>Add shortcut to OneDrive</b> or <b>Sync</b> if your organization allows it. Wait for the folder to appear in File Explorer or Finder, then choose it here. On a phone, choose OneDrive in Files if available.</p></details>
+<details><summary>Google Shared drives</summary><p>In Google Drive for desktop, open <b>Shared drives</b> and choose a team folder. On a phone, enable Drive in your file picker. For a native Google document, export a Word, PowerPoint or PDF copy first.</p></details>
+<details><summary>iPhone, iPad &amp; Android</summary><p>On iPhone or iPad, open Files → Browse → More → Edit and enable your signed-in provider. On Android, look in the file picker menu. If a location is missing, download from its app, then open the file here.</p></details>
+<details><summary>Network folders</summary><p>Connect to the company network or approved VPN. Use a mapped folder in File Explorer or a mounted share in Finder. Only choose the folder you need.</p></details>
+<details><summary>Saving and privacy</summary><p>Choose a new filename in the save dialog. On phones, use Share or Download and move the file in your provider’s app. Check sync and permissions there. Nothing is published to the AMP+ library. No file list or edits are saved by this page after you close it. Your browser and operating system may keep recent locations and site permissions.</p></details>
+<p class="driveFine">Use approved, non-sensitive examples here. For confidential work, use your organization’s managed document tools.</p>
+</aside>
+</div>
+</main>
+<footer class="wrap"><span>Airfield Management Partners Plus</span><a href="index.html">AMP+ library</a></footer>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+</body></html>

@@ -92,6 +92,31 @@
       try { fn(current,{revision,error,offline}); } catch(e) { console.error(e); }
     }
   }
+  // Keep only public catalog metadata in this tab, never file contents or drafts.
+  // A fallback can help visitors find files but cannot authorize a publication.
+  const snapshotKey='amp-list:v1:'+root.pathname;
+  let known;
+  function valid(data){
+    return data?.schema===1 && Array.isArray(data.files) &&
+      data.files.every(path=>typeof path==='string' && path.startsWith('/Uploads/')) &&
+      data.files.includes('/Uploads/Readme.txt') && /^[a-f0-9]{40}$/i.test(data.revision);
+  }
+  function snapshot(){
+    try {
+      const entry=JSON.parse(sessionStorage.getItem(snapshotKey));
+      const age=Date.now()-entry?.saved;
+      if(age>=0 && age<1800000 && valid(entry.data))return entry.data;
+    }catch{} // Storage can be disabled.
+  }
+  async function readList(query,signal){
+    const url=new URL('published.json',root);
+    url.searchParams.set('v',query);
+    const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal});
+    if(!response.ok)throw Error('File list unavailable');
+    const data=await response.json();
+    if(!valid(data))throw Error('Incomplete file list');
+    return data;
+  }
   async function poll(force=false) {
     if (offline) return current;
     if (request) return request;
@@ -100,20 +125,28 @@
       const timeout=setTimeout(()=>controller.abort(),9000);
       let changed=false;
       try {
-        const url=new URL('published.json',root);
-        url.searchParams.set('v',force?Date.now():Math.floor(Date.now()/90000));
-        const response=await fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:controller.signal});
-        if (!response.ok) throw Error('File list unavailable');
-        const data=await response.json();
-        if (data.schema!==1 || !Array.isArray(data.files) || !data.files.every(path=>typeof path==='string' && path.startsWith('/Uploads/')) ||
-            !data.files.includes('/Uploads/Readme.txt') || !/^[a-f0-9]{40}$/i.test(data.revision)) throw Error('Incomplete file list');
+        known ??= snapshot();
+        let data=await readList(force?Date.now():Math.floor(Date.now()/90000),controller.signal);
+        if(known){
+          const incoming=new Set(data.files);
+          if(known.files.some(path=>!incoming.has(path))){
+            // Confirm removals using an independent cache key before dropping links.
+            data=await readList('confirm-'+Date.now(),controller.signal);
+          }
+        }
         const state=JSON.stringify(data);
         if (last!==state || error) {
           current=build(data.files,data.revision);
           revision=data.revision; last=state; changed=true;
         }
+        known=data;
+        try{sessionStorage.setItem(snapshotKey,JSON.stringify({saved:Date.now(),data}))}catch{}
         error=false;
       } catch {
+        if(!last && known){
+          current=build(known.files,known.revision);
+          revision=known.revision;last=JSON.stringify(known);
+        }
         changed=!error;error=true;
       } finally {clearTimeout(timeout)}
       if (changed) emit();

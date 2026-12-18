@@ -238,8 +238,13 @@ function drawDetail(){
  }else by('detailNote').textContent='Download to preview this file in its original app.';
  by('prevPage').onclick=()=>renderPage(-1);by('nextPage').onclick=()=>renderPage(1);
  if(!r.custom&&r.updated)by('detailNote').textContent='The image shows the original design. Downloads use the latest version.';
+ if(updates.failed)by('detailNote').textContent='Update check failed. This file may be an older version.';
  by('detailActions').append(pin(r),action('Copy link',()=>share(r,true)));
  if(navigator.share)by('detailActions').append(action('Share',()=>share(r)));
+ if(window.AMPCopy && r.files.some(f=>AMPCopy.supported(f.ext))){
+  const save=action('Save a copy',()=>AMPCopy.original(r,updates),'text');
+  save.id='driveCopy';by('detailLinks').append(save);
+ }
  links(r,by('detailLinks'));updatePins();
 }
 function showRecord(r,button){
@@ -295,7 +300,11 @@ by('moreUpdates').onclick=()=>{expanded=!expanded;latest()};
 let first=true;
 updates.watch((items,state)=>{
  by('sync').hidden=!state.error;
- by('sync').textContent=state.error?'Cannot check for new templates. Showing the last available library.':'';
+ by('sync').textContent=state.error?'Cannot check for new templates. Showing the last available library. ':'';
+ if(state.error){
+  const retry=action('Retry',async()=>{retry.disabled=true;await updates.poll(true);retry.disabled=false});
+  by('sync').append(retry);
+ }
  if(items!==catalog && (items.some(x=>x.updated)||catalog.some(x=>x.updated))){
   catalog=items;index=buildIndex();latest();shared();filter();updatePins();
   if(select.value!=='libraries')display(Math.max(0,[...tools.children].findIndex(b=>b.getAttribute('aria-pressed')==='true')));
