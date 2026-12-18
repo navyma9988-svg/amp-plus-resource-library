@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>AMP+ · Resource library · Signal</title>
+<link rel="stylesheet" href="../../web/fonts.css">
+<style>
+:root{--ink:#241f50;--deep:#171438;--accent:#f04d23;--red:#c83b17;--peach:#ffb679;--cream:#fff5e8;--page:#fffdf9;--muted:#575172;--line:#d9d2cc;--edge:max(5.35vw,calc((100vw - 1540px)/2));--body:Overpass,Arial,sans-serif;--display:Overpass,Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.25rem}
+body{font:400 16px/1.47 var(--body);background:var(--page);color:var(--ink);margin:0}
+body:has(dialog[open]){overflow:hidden}
+a,button,input,select{font:inherit;color:inherit;border:0;outline-offset:5px;margin:0}
+a,button,select{cursor:pointer}
+a{text-decoration:none}
+button,select,input{padding:0;background:transparent}
+button{text-align:left}
+input{min-width:0;width:100%;border-radius:0}
+button:disabled{cursor:default;opacity:.38}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #1764be;outline-offset:3px}
+svg{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+h1,h2,h3,p,figure{margin:0}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.container{margin-inline:var(--edge)}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{position:fixed;z-index:9;top:7px;left:7px;background:var(--page);padding:12px}
+.row{display:flex;align-items:center}
+.top{background:var(--cream);border-bottom:1px solid #251b521f}
+.top .container{justify-content:space-between;height:clamp(81px,6.3vw,106px);gap:1rem}
+.home{gap:clamp(21px,2.4vw,40px)}
+.home img{width:clamp(110px,8.6vw,149px)}
+.home h1{font-size:clamp(20px,1.55vw,27px);line-height:1.3;font-weight:800;letter-spacing:-.045em;padding:.26em 0 0}
+.home h1::before{content:"";display:inline-block;vertical-align:middle;position:relative;top:-3px;height:1.17em;width:1px;background:#928796;margin-right:clamp(22px,2.4vw,40px)}
+nav,#navList{gap:clamp(27px,3vw,54px)}
+nav button,.textButton{display:inline-flex;align-items:center;gap:9px;font-size:clamp(15px,1.18vw,19px);font-weight:600;white-space:nowrap;padding:12px 0}
+nav button svg{margin-top:-3px}
+nav button:hover,.textButton:hover,.pager button:hover,.clear:hover{color:var(--red)}
+#mobileMenu{display:none}
+.poster{isolation:isolate;position:relative;background:var(--cream);overflow:hidden;display:grid;align-items:center}
+.posterText{grid-area:1/1;max-width:min(40vw,675px);margin-left:var(--edge);padding:clamp(44px,3.8vw,68px) 0 clamp(38px,3.1vw,56px);min-height:min(41vw,755px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.credit,.eyebrow,.metadata{font:800 clamp(11px,.81vw,14px)/1.3 var(--body);text-transform:uppercase;letter-spacing:.14em}
+.eyebrow{display:flex;align-items:center;gap:.92em;line-height:1.4}
+.eyebrow>span{display:inline-block;transform:skewX(-24deg);background:var(--accent);width:6px;height:14px;box-shadow:9px 0 var(--accent),18px 0 var(--accent);margin:0 18px 2px 3px}
+.eyebrow small{font-size:inherit;font-weight:600;letter-spacing:.075em;color:var(--muted)}
+.poster h2{font:800 clamp(88px,10.1vw,184px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.058em;margin:.25em 0 .11em -.041em}
+.poster h2 span{display:block}
+.poster h2 span:last-child{color:var(--accent)}
+.poster p{font-size:clamp(17px,1.36vw,24px);line-height:1.42;max-width:23.6em;min-height:2.84em;letter-spacing:-.015em}
+.storyControls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:clamp(20px,1.9vw,36px);width:min(32.4vw,560px);gap:10px}
+#feature{padding:7px 0 4px;border-bottom:2px solid var(--accent);font-weight:800}
+#feature svg{width:1.26em;height:1.26em;margin-top:-4px}
+.pager{display:flex;gap:5px;align-items:center}
+.pager button,.clear,.close,.step{display:grid;place-items:center;min-width:42px;min-height:44px}
+.pager svg{width:25px;height:25px;stroke-width:1.65}
+.sequence{display:inline-flex;align-items:baseline;font-weight:800;letter-spacing:.035em;white-space:nowrap;font-size:15px;margin-top:4px}
+.sequence .slash{color:var(--red);display:inline-block;margin:0 5px}
+.sequence .max{font-weight:400}
+.art{position:absolute;right:0;top:0;bottom:0;width:60%;z-index:-1;isolation:isolate;pointer-events:none}
+.art .surface,.art::before,.art::after{content:"";position:absolute;inset:0;clip-path:url(#turn)}
+.art::before{background:var(--peach)}
+.art::after{background:var(--accent);left:5%;width:100%;z-index:1}
+.art .surface{left:13%;z-index:2;width:100%;overflow:hidden}
+.art img{position:absolute;left:0;top:0;width:87%;height:100%;object-fit:cover;object-position:83% 50%}
+.art img:nth-child(2){object-position:59% center}
+.art img:nth-child(3){object-position:98% center}
+.art svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;stroke:none}
+.directory{padding:clamp(48px,4.1vw,76px) 0 86px}
+.dirhead{justify-content:space-between;align-items:flex-start;gap:28px;margin-bottom:25px}
+.dirhead h2{font:800 clamp(38px,3.7vw,64px)/1.08 var(--display);letter-spacing:-.062em}
+.search{border-bottom:1.5px solid var(--ink);width:40%;max-width:550px;gap:12px;align-self:center;padding-bottom:4px}
+.search:focus-within{border-color:var(--red);box-shadow:0 1px var(--red)}
+.search input{font-size:17px;height:42px;padding:4px 0 0;outline:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#615b73}
+.search svg{width:22px;height:22px}
+.search .clear svg{height:18px;width:18px}
+.tools{justify-content:space-between;gap:17px;border-bottom:1px solid var(--ink);align-items:flex-end}
+.filters{gap:clamp(18px,2.12vw,42px);flex-wrap:wrap;row-gap:0}
+.filters button{padding:10px 0 13px;font-weight:600;font-size:clamp(15px,1.13vw,19px);color:var(--muted);position:relative}
+.filters button:hover{color:var(--red)}
+.filters [aria-pressed=true]{color:var(--ink);font-weight:800}
+.filters [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:4px;background:var(--accent)}
+#categoryWrap{display:none}
+.selector{display:inline-flex;gap:8px;align-items:center;position:relative;max-width:100%;font-weight:600;flex-shrink:0}
+.selector svg{position:absolute;width:18px;right:0;top:calc(50% - 14px);pointer-events:none}
+select{padding:11px 24px 13px 0;background:var(--page);border-radius:0;appearance:none}
+.status{justify-content:space-between;gap:20px;padding:18px 0 13px}
+#total{font-size:14px;color:var(--muted);font-weight:600}
+.reset{color:var(--red);font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.entry{display:grid;width:100%;grid-template-columns:minmax(25px,.27fr) minmax(70px,.8fr) minmax(160px,2.4fr) 3fr minmax(84px,1.4fr) 36px;column-gap:clamp(16px,2.1vw,42px);align-items:center;padding:21px 0;border-bottom:1px solid var(--line)}
+.entry>*{min-width:0;overflow-wrap:anywhere}.entry:hover{color:var(--red)}
+.number{font-weight:600;font-size:14px;color:var(--red)}
+.thumb{height:84px;display:flex;justify-content:center;align-items:center}
+.thumb img{max-height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #130e341d)}
+.thumb.reversed{background:var(--ink)}
+.entry .caption{font-size:clamp(22px,1.72vw,31px);font-weight:800;letter-spacing:-.04em;line-height:1.14}
+.entry .group{display:block;color:var(--muted);font-size:11px;line-height:1.45;letter-spacing:.12em;text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.description{font-size:16px;color:var(--muted)}
+.extensions{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.02em;text-align:right}
+.entry>svg{width:25px;height:25px;justify-self:end;transition:transform .2s}
+.entry:hover>svg{transform:translate(2px,-2px)}
+#empty{padding:44px 0}
+#empty h3{font-size:26px;letter-spacing:-.03em;margin-bottom:4px}
+footer{background:var(--ink);color:#fff}
+footer .container{display:flex;gap:32px;align-items:center;justify-content:space-between;padding:50px 0}
+footer img{width:135px}
+footer p{font-size:14px;max-width:36em;color:var(--cream)}
+footer .textButton:hover{color:var(--peach)}
+dialog{margin:auto;padding:0;width:min(1120px,96vw);max-width:none;max-height:92vh;max-height:92dvh;background:var(--page);border:0;overscroll-behavior:contain;color:var(--ink)}
+dialog::backdrop{background:rgba(20,14,43,.69)}
+.details{display:grid;grid-template-columns:55% 45%;min-height:min(75vh,780px)}
+.preview{background:var(--cream);display:flex;align-items:center;justify-content:center;min-width:0;padding:57px 32px 62px;position:relative}
+.preview.isReverse{background:var(--ink);color:white}
+#view{display:flex;align-items:center;justify-content:center;width:100%}
+#paper{cursor:zoom-in;max-height:min(64vh,660px);box-shadow:0px 8px 25px #30254619}
+.zoomed #view{display:block;overflow:auto;max-height:65vh}
+.zoomed #paper{width:max(130%,890px);cursor:zoom-out;max-height:none;max-width:none}
+#zoom{position:absolute;bottom:10px;display:flex;align-items:center;gap:8px;font-weight:600;padding:7px}
+#zoom svg{width:18px}
+.info{padding:80px clamp(28px,3vw,49px) 40px;align-self:center}
+.close{position:absolute;right:10px;top:10px;z-index:1;color:var(--ink);background:var(--page)}
+.close:hover,.step:hover{color:var(--red)}
+.info h2{font-size:clamp(34px,3.2vw,54px);line-height:1.02;letter-spacing:-.052em;margin:20px 0 13px}
+.info p{color:var(--muted)}
+.info h3{margin-top:32px;text-transform:uppercase;font-size:12px;letter-spacing:.11em;margin-bottom:12px}
+#files{border-top:1px solid var(--line)}
+.download{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-weight:600;padding:13px 0}
+.download span{min-width:0}
+.download small{display:block;font-weight:400;overflow-wrap:anywhere;margin-top:3px;color:var(--muted)}
+.download:hover{color:var(--red)}
+.browse{margin-top:30px;margin-left:-7px;gap:10px;font-size:14px;color:var(--muted)}
+@media(max-width:1050px){
+ .posterText{min-height:469px;max-width:43vw;padding:37px 0}
+ .poster h2{font-size:10.15vw;margin:.31em 0 .15em}
+ .poster p{max-width:34vw;min-height:4.25em}
+ .storyControls{width:37vw;gap:3px}
+ .pager{gap:0}
+ .pager button{min-width:35px}
+ .eyebrow{font-size:10px;letter-spacing:.105em}
+ .eyebrow small{letter-spacing:.025em}
+ .art{width:57%}
+ .tools{align-items:center;gap:10px}
+ .filters{gap:17px}
+ .entry{grid-template-columns:26px 70px 1.7fr 2.3fr 1.1fr 22px}
+}
+@media(max-width:890px){
+ .top .container{height:75px}
+ .home img{width:105px}
+ .home h1{font-size:18px}
+ nav,#navList{gap:20px}
+ nav button{font-size:14px}
+ nav #searchNav span{display:none}
+ .storyControls{width:41vw}
+ #feature{font-size:14px;gap:7px}
+ .pager svg{width:20px;height:20px}
+ .sequence{font-size:13px}
+ .poster p{max-width:39vw;font-size:16px}
+ .art img{object-position:90% center}
+ .eyebrow small{display:block}
+ .filters{display:none}
+ #categoryWrap{display:flex}
+ .status{border-bottom:1px solid var(--line)}
+ .tools{border-top:1px solid var(--line)}
+ .entry{grid-template-columns:65px 1.5fr minmax(150px,2fr) 25px;row-gap:6px}
+ .entry .number{display:none}
+ .entry .thumb{grid-row:span 2}
+ .entry .description{grid-column:3;grid-row:1/3;font-size:14px}
+ .entry>svg{grid-column:4;grid-row:1/3}
+ .extensions{grid-row:2;grid-column:2;text-align:left}
+ .entry .group{margin-bottom:4px}
+ .details{grid-template-columns:50% 50%}
+}
+@media(max-width:750px){
+ .top{position:relative;z-index:2}
+ .top .container{height:70px}
+ .home h1::before{display:none}
+ .home{gap:16px}
+ .home img{width:98px}
+ nav{gap:12px}
+ #mobileMenu{display:inline-flex;padding:10px 0 10px 8px}
+ #mobileMenu svg,nav #searchNav svg{width:24px;height:24px}
+ nav #searchNav{padding:10px}
+ #navList{position:absolute;display:none;top:100%;left:0;right:0;box-shadow:0 12px 12px #1c164614;background:var(--page);padding:6px var(--edge) 11px}
+ #navList.open{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ #navList button{font-size:16px;justify-content:space-between;border-bottom:1px solid var(--line)}
+ #navList button:last-child{border:0}
+ .poster{grid-template-columns:1fr}
+ .posterText{padding:35px 0 31px;min-height:0;max-width:none;align-items:stretch;position:relative;margin-right:var(--edge)}
+ .poster h2{font-size:min(14.85vw,89px);line-height:.825;margin:25px 0 10px;letter-spacing:-.052em}
+ .poster h2 span{display:inline}
+ .poster h2 span:last-child{margin-left:.13em}
+ .poster p{font-size:16px;max-width:28em;min-height:0}
+ .storyControls{width:100%;margin-top:12px}
+ .pager button{min-width:43px}
+ .pager svg{width:22px;height:22px}
+ .art{position:relative;grid-row:2;width:100%;height:clamp(215px,57vw,353px);overflow:hidden}
+ .art .surface,.art::before,.art::after{clip-path:url(#rise);height:100%;width:100%}
+ .art::after{top:3%;left:0}
+ .art .surface{top:8%;left:0}
+ .art img{width:100%;height:92%;object-position:65% 40%}
+ .art img:nth-child(2){object-position:60% 40%}
+ .art img:nth-child(3){object-position:100% 40%}
+ .art svg{display:none}
+ .directory{padding:37px 0 58px}
+ .dirhead{align-items:stretch;flex-direction:column;gap:14px;margin-bottom:14px}
+ .search{width:100%;max-width:none}
+ .search input{font-size:16px}
+ .search svg{width:20px}
+ .tools{border-top:0;font-size:15px}
+ .status{padding:14px 0 10px}
+ .entry{grid-template-columns:66px 1fr 21px;gap:6px 16px}
+ .entry .thumb{height:72px;grid-row:1/4}
+ .entry .caption{font-size:21px}
+ .entry .description{grid-column:2;grid-row:2}
+ .entry>svg{grid-column:3;grid-row:1/4}
+ .extensions{grid-row:3}
+ footer .container{flex-wrap:wrap;gap:22px;padding:32px 0}
+ footer p{order:3;width:100%}
+ footer img{width:110px}
+ footer .textButton{font-size:14px}
+ .details{display:flex;flex-direction:column}
+ .preview{padding:58px 24px 48px}
+ #paper{max-height:39vh}
+ .zoomed #view{max-height:48vh}
+ .close{position:sticky;top:0;float:right;right:0;margin:0 0 -44px -42px}
+ #zoom{font-size:14px;bottom:4px}
+ .info{padding:26px;width:100%}
+ .info h2{margin-top:13px}
+ .info h3{margin-top:21px}
+ .download{font-size:15px}
+}
+@media(max-width:450px){
+ .home img{width:88px}.home h1{font-size:16px}.home{gap:13px}
+ .poster p{min-height:4.25em}
+ nav{gap:4px}
+ .eyebrow{font-size:9.5px}
+}
+@media(max-width:355px){
+ .home{gap:11px}.home img{width:75px}.home h1{font-size:15px}
+ .top .container{gap:2px;height:61px}
+ nav{gap:0} #mobileMenu{padding-left:4px}
+ .eyebrow{font-size:8.4px}
+ .entry{grid-template-columns:53px 1fr 21px;gap:5px 11px}
+ .sequence{letter-spacing:0}
+ .pager button{min-width:36px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs>
+ <clipPath id="turn" clipPathUnits="objectBoundingBox"><path d="M .23,0 H1 V1 H0 C.23,.85 .06,.33 .23,0 Z"/></clipPath>
+ <clipPath id="rise" clipPathUnits="objectBoundingBox"><path d="M0,.2 C.36,.16 .67,.018 1,0 V1 H0 Z"/></clipPath>
+ <symbol viewBox="0 0 24 24" id="arrow"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+ <symbol viewBox="0 0 24 24" id="arrowdown"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="arrowup"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="previous"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+ <symbol viewBox="0 0 24 24" id="diagonal"><path d="M4 20 20 4M5 4h15v15"/></symbol>
+ <symbol viewBox="0 0 24 24" id="lens"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="menu"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+ <symbol viewBox="0 0 24 24" id="x"><path d="M4 4l16 16m0-16L4 20"/></symbol>
+ <symbol viewBox="0 0 24 24" id="down"><path d="m5 8 7 7 7-7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="download"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+</defs></svg>
+<a class="skip" href="#directory">Skip to files</a>
+<div style="display:flex;justify-content:space-between;align-items:center;color:#17346b;background:#eaf3ff;padding:10px 6%;font:600 15px Overpass,sans-serif"><a href="../../index.html" style="color:inherit">All designs</a><a href="../../index.html#Memorandum" style="color:inherit">Edit templates</a></div><header class="top" id="home">
+ <div class="container row">
+  <a class="row home" href="#home"><img src="../../Images/AMP-Logo.png" alt="AMP+ Airfield Management Partners Plus"><h1>Resource library</h1></a>
+  <nav class="row" aria-label="Library">
+   <div class="row" id="navList"><button id="browse">Browse files <svg aria-hidden="true"><use href="#arrowdown"/></svg></button><button id="branding">Brand assets</button></div>
+   <button id="searchNav" aria-label="Search files"><svg aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
+   <button id="mobileMenu" aria-label="Menu" aria-controls="navList" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="poster" aria-roledescription="carousel" aria-label="Featured project documents">
+  <div class="posterText">
+   <div class="eyebrow"><span aria-hidden="true"></span>North apron renewal <small>Fictional project</small></div>
+   <div aria-live="polite" aria-atomic="true">
+    <h2 id="headline"></h2><p id="lede"></p>
+   </div>
+   <div class="storyControls">
+    <button id="feature" class="textButton"></button>
+    <div class="pager">
+     <button id="previousStory" aria-label="Previous feature"><svg aria-hidden="true"><use href="#previous"/></svg></button>
+     <span class="sequence" aria-hidden="true"><span id="current">01</span><span class="slash">/</span><span class="max">03</span></span>
+     <button id="nextStory" aria-label="Next feature"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+  </div>
+  <figure class="art">
+   <div class="surface">
+    <img src="../../Images/AMP-Field-Team.jpg" alt="Two field reviewers study an apron drawing. AI illustration.">
+    <img hidden src="../../Images/AMP-Apron.jpg" alt="A view from above an aircraft stand and boarding bridge. AI illustration.">
+    <img hidden src="../../Images/AMP-Tower.jpg" alt="A jet climbs beside the control tower at sunset. AI-edited panorama.">
+   </div>
+  </figure>
+ </section>
+ <section id="directory" class="container directory" aria-labelledby="listing" tabindex="-1">
+  <div class="dirhead row">
+   <h2 id="listing">Browse files</h2>
+   <div class="search row" role="search">
+    <svg aria-hidden="true"><use href="#lens"/></svg>
+    <input type="search" id="query" placeholder="Search by name, topic or format" aria-label="Search by name, topic or format" autocomplete="off">
+    <button id="clear" class="clear" hidden aria-label="Clear search"><svg aria-hidden="true"><use href="#x"/></svg></button>
+   </div>
+  </div>
+  <div class="tools row">
+   <div class="filters row" id="groups" role="group" aria-label="Categories"></div>
+   <label class="selector" id="categoryWrap"><span class="sr">Category</span><select id="category"></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+   <label class="selector"><span class="sr">File format</span><select id="format"><option value="">All formats</option></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+  </div>
+  <div class="status row"><div role="status" id="total"></div><button id="reset" class="reset" hidden>Clear filters</button></div>
+  <div id="entries"></div>
+  <div id="empty" hidden><h3>No matching files</h3><p>Try fewer words or clear the filters to browse the library.</p></div>
+ </section>
+</main>
+<footer><div class="container">
+ <img src="../../Images/AMP-Logo-Reverse.png" alt="Airfield Management Partners Plus">
+ <p>AMP+ template collection · Signal<br>North apron renewal is a fictional planning example. Images are illustrative.</p>
+ <a class="textButton" href="#home">Back to top <svg aria-hidden="true"><use href="#arrowup"/></svg></a>
+</div></footer>
+<dialog id="asset" aria-labelledby="title">
+ <button class="close" aria-label="Close preview"><svg aria-hidden="true"><use href="#x"/></svg></button>
+ <div class="details">
+  <div class="preview"><div id="view"><img id="paper" alt="" role="button" tabindex="0" aria-pressed="false"></div><button id="zoom"><svg aria-hidden="true"><use href="#lens"/></svg><span>Enlarge</span></button></div>
+  <div class="info">
+   <div aria-live="polite" aria-atomic="true"><div class="eyebrow"><span aria-hidden="true"></span><strong id="type"></strong></div>
+   <h2 id="title"></h2><p id="description"></p></div>
+   <h3>Use this template</h3><div id="files"></div>
+   <div class="browse row"><button id="back" class="step" aria-label="Previous resource"><svg aria-hidden="true"><use href="#previous"/></svg></button>
+   <span id="counter"></span><button id="next" class="step" aria-label="Next resource"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+  </div>
+ </div>
+</dialog>
+<script>const resources=[{"key":"Memorandum","title":"Memorandum","group":"Word","desc":"Prepare a one-page memo with a decision, supporting evidence and next steps.","preview":"../../web/previews/Signal-Word-AMP-Memorandum.jpg","files":[{"name":"AMP-Memorandum.docx","url":"../../Signal/Word/AMP-Memorandum.docx","label":"Worked example","ext":"DOCX"},{"name":"Memorandum","url":"../../edit.html?id=Signal-Memorandum&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Memorandum.dotx","url":"../../Signal/Word/AMP-Memorandum.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Memorandum.pdf","url":"../../Signal/Word/AMP-Memorandum.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Letterhead","title":"Project letterhead","group":"Word","desc":"A complete sample letter with five editable contact lines.","preview":"../../web/previews/Signal-Word-AMP-Letterhead.jpg","files":[{"name":"AMP-Letterhead.docx","url":"../../Signal/Word/AMP-Letterhead.docx","label":"Worked example","ext":"DOCX"},{"name":"Project letterhead","url":"../../edit.html?id=Signal-Letterhead&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Letterhead.dotx","url":"../../Signal/Word/AMP-Letterhead.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Letterhead.pdf","url":"../../Signal/Word/AMP-Letterhead.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Project-Brief","title":"Project brief","group":"Word","desc":"Compare three construction sequences for the north apron.","preview":"../../web/previews/Signal-Word-AMP-Project-Brief.jpg","files":[{"name":"AMP-Project-Brief.docx","url":"../../Signal/Word/AMP-Project-Brief.docx","label":"Worked example","ext":"DOCX"},{"name":"Project brief","url":"../../edit.html?id=Signal-Project-Brief&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Project-Brief.dotx","url":"../../Signal/Word/AMP-Project-Brief.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Project-Brief.pdf","url":"../../Signal/Word/AMP-Project-Brief.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Meeting-Agenda","title":"Meeting agenda","group":"Word","desc":"Plan the one-hour workshop and record who will lead each discussion.","preview":"../../web/previews/Signal-Word-AMP-Meeting-Agenda.jpg","files":[{"name":"AMP-Meeting-Agenda.docx","url":"../../Signal/Word/AMP-Meeting-Agenda.docx","label":"Worked example","ext":"DOCX"},{"name":"Meeting agenda","url":"../../edit.html?id=Signal-Meeting-Agenda&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Meeting-Agenda.dotx","url":"../../Signal/Word/AMP-Meeting-Agenda.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Meeting-Agenda.pdf","url":"../../Signal/Word/AMP-Meeting-Agenda.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Briefing","title":"Executive briefing","group":"PowerPoint","desc":"Five slides on stand availability, cost and the July 2 design decision.","preview":"../../web/previews/Signal-PowerPoint-AMP-Briefing.jpg","files":[{"name":"AMP-Briefing.pptx","url":"../../Signal/PowerPoint/AMP-Briefing.pptx","label":"Edit slides","ext":"PPTX"},{"name":"Executive briefing","url":"../../edit.html?id=Signal-Briefing&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Briefing.potx","url":"../../Signal/PowerPoint/AMP-Briefing.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Briefing.pdf","url":"../../Signal/PowerPoint/AMP-Briefing.pdf","label":"View all slides","ext":"PDF"}]},{"key":"Tabloid-Exhibit","title":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Edit the text and artwork on a native landscape tabloid sheet.","preview":"../../web/previews/Signal-Exhibits-AMP-Tabloid-Exhibit.jpg","files":[{"name":"AMP-Tabloid-Exhibit.pptx","url":"../../Signal/Exhibits/AMP-Tabloid-Exhibit.pptx","label":"Editable exhibit","ext":"PPTX"},{"name":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","url":"../../edit.html?id=Signal-Tabloid-Exhibit&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Tabloid-Exhibit.potx","url":"../../Signal/Exhibits/AMP-Tabloid-Exhibit.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Tabloid-Exhibit.pdf","url":"../../Signal/Exhibits/AMP-Tabloid-Exhibit.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Photo-Study","title":"Photo exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Show where a fifth arrival could create a conflict.","preview":"../../web/previews/Signal-Exhibits-AMP-Photo-Study.jpg","files":[{"name":"AMP-Photo-Study.html","url":"../../Signal/Exhibits/AMP-Photo-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Photo-Study.html","url":"../../Signal/Exhibits/AMP-Photo-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Photo-Study.pdf","url":"../../Signal/Exhibits/AMP-Photo-Study.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Decision","title":"Decision memo","group":"PDF","desc":"Record the cost of keeping four stands available and the decision requested.","preview":"../../web/previews/Signal-PDF-AMP-Decision.jpg","files":[{"name":"AMP-Decision.pdf","url":"../../Signal/PDF/AMP-Decision.pdf","label":"Worked example","ext":"PDF"},{"name":"Decision memo","url":"../../edit.html?id=Signal-Decision&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Decision-Form.pdf","url":"../../Signal/PDF/AMP-Decision-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Agenda","title":"Workshop agenda","group":"PDF","desc":"Schedule a one-hour review of demand, stand closures and next steps.","preview":"../../web/previews/Signal-PDF-AMP-Agenda.jpg","files":[{"name":"AMP-Agenda.pdf","url":"../../Signal/PDF/AMP-Agenda.pdf","label":"Worked example","ext":"PDF"},{"name":"Workshop agenda","url":"../../edit.html?id=Signal-Agenda&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Agenda-Form.pdf","url":"../../Signal/PDF/AMP-Agenda-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Workshop","title":"Workshop invitation","group":"Brand","desc":"A letter-size poster for June 25. Import the PDF into Adobe Express.","preview":"../../web/previews/Signal-Adobe-Express-AMP-Workshop.jpg","files":[{"name":"AMP-Workshop.pdf","url":"../../Signal/Adobe-Express/AMP-Workshop.pdf","label":"Import PDF","ext":"PDF"},{"name":"AMP-Workshop.png","url":"../../Signal/Adobe-Express/AMP-Workshop.png","label":"Image proof","ext":"PNG"}]},{"key":"Review-Request","title":"Review request","group":"Email","desc":"Ask operations to confirm peak demand before June 23.","preview":"../../web/previews/Signal-Email-AMP-Review-Request.jpg","files":[{"name":"AMP-Review-Request.html","url":"../../Signal/Email/AMP-Review-Request.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Review-Request.html","url":"../../Signal/Email/AMP-Review-Request.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Review-Request.txt","url":"../../Signal/Email/AMP-Review-Request.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Review-Request.pdf","url":"../../Signal/Email/AMP-Review-Request.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Workshop-Follow-Up","title":"Workshop follow-up","group":"Email","desc":"Send an action list after the June 25 workshop.","preview":"../../web/previews/Signal-Email-AMP-Workshop-Follow-Up.jpg","files":[{"name":"AMP-Workshop-Follow-Up.html","url":"../../Signal/Email/AMP-Workshop-Follow-Up.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Workshop-Follow-Up.html","url":"../../Signal/Email/AMP-Workshop-Follow-Up.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Workshop-Follow-Up.txt","url":"../../Signal/Email/AMP-Workshop-Follow-Up.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Workshop-Follow-Up.pdf","url":"../../Signal/Email/AMP-Workshop-Follow-Up.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Brand-Guide","title":"Design notes","group":"Brand","desc":"Color, typography, examples from airports and SharePoint guidance.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"AMP-Design-Notes.pdf","url":"../../Guide/AMP-Design-Notes.pdf","label":"Read guide","ext":"PDF"}]},{"key":"Logo","title":"AMP+ logo","group":"Brand","desc":"Transparent full-color mark with aircraft and tagline for light backgrounds.","preview":"../../Images/AMP-Logo.png","files":[{"name":"AMP-Logo.png","url":"../../Images/AMP-Logo.png","label":"Compact logo","ext":"PNG"},{"name":"AMP-Logo-Original.png","url":"../../Images/AMP-Logo-Original.png","label":"Original artwork","ext":"PNG"}]},{"key":"Logo-Reverse","title":"AMP+ reverse logo","group":"Brand","desc":"White lettering and the orange plus for use on dark backgrounds.","preview":"../../Images/AMP-Logo-Reverse.png","files":[{"name":"AMP-Logo-Reverse.png","url":"../../Images/AMP-Logo-Reverse.png","label":"Reverse logo","ext":"PNG"}]},{"key":"Tower","title":"Runway at dusk","group":"Brand","desc":"A jet climbs past the control tower above a reflective airfield.","preview":"../../Images/AMP-Tower.jpg","files":[{"name":"AMP-Tower.jpg","url":"../../Images/AMP-Tower.jpg","label":"Download image","ext":"JPG"},{"name":"AMP-Tower-Previous.jpg","url":"../../Guide/Reference/AMP-Tower-Previous.jpg","label":"Earlier panorama","ext":"JPG"}]},{"key":"Apron","title":"Apron from above","group":"Brand","desc":"Overhead view of the aircraft and stand markings.","preview":"../../Images/AMP-Apron.jpg","files":[{"name":"AMP-Apron.jpg","url":"../../Images/AMP-Apron.jpg","label":"Download image","ext":"JPG"}]},{"key":"Field-Team","title":"Field team","group":"Brand","desc":"A project team reviews a drawing on the apron.","preview":"../../Images/AMP-Field-Team.jpg","files":[{"name":"AMP-Field-Team.jpg","url":"../../Images/AMP-Field-Team.jpg","label":"Download image","ext":"JPG"}]},{"key":"Aircraft","title":"Aircraft at twilight","group":"Brand","desc":"A close view of a parked aircraft at sunset.","preview":"../../Images/AMP-Aircraft.jpg","files":[{"name":"AMP-Aircraft.jpg","url":"../../Images/AMP-Aircraft.jpg","label":"Download image","ext":"JPG"}]},{"key":"Brand-Folder","title":"Presentation folder","group":"Brand","desc":"Stationery and the AMP+ brand in use.","preview":"../../Images/AMP-Brand-Folder.jpg","files":[{"name":"AMP-Brand-Folder.jpg","url":"../../Images/AMP-Brand-Folder.jpg","label":"Download image","ext":"JPG"}]},{"key":"Phasing-Study","title":"Apron phasing study","group":"Library","desc":"Explore stand closures and compare capacity across the three sequences.","preview":"../../web/previews/Library-Planning-AMP-Phasing-Study-Example.jpg","files":[{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Phasing-Study-Example.pdf","url":"../../Library/Planning/AMP-Phasing-Study-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Apron phasing study","url":"../../edit.html?id=Shared-Phasing-Study&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Phasing-Study.pdf","url":"../../Library/Planning/AMP-Phasing-Study.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Project-Intake","title":"Project intake","group":"Library","desc":"Define the problem, the desired result and the constraints.","preview":"../../web/previews/Library-Planning-AMP-Project-Intake-Example.jpg","files":[{"name":"AMP-Project-Intake-Example.pdf","url":"../../Library/Planning/AMP-Project-Intake-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Project intake","url":"../../edit.html?id=Shared-Project-Intake&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Intake.pdf","url":"../../Library/Planning/AMP-Project-Intake.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Exhibit-Register","title":"Exhibit register","group":"Library","desc":"Track drawings, revisions and issue dates in one record.","preview":"../../web/previews/Library-Planning-AMP-Exhibit-Register-Example.jpg","files":[{"name":"AMP-Exhibit-Register-Example.pdf","url":"../../Library/Planning/AMP-Exhibit-Register-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Exhibit register","url":"../../edit.html?id=Shared-Exhibit-Register&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Exhibit-Register.pdf","url":"../../Library/Planning/AMP-Exhibit-Register.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Fillable-Letterhead","title":"Fillable letterhead","group":"Library","desc":"Enter contact details and the letter directly in a PDF.","preview":"../../web/previews/Library-Planning-AMP-Letterhead.jpg","files":[{"name":"Fillable letterhead","url":"../../edit.html?id=Shared-Fillable-Letterhead&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Fillable-Letterhead.pdf","url":"../../Library/Planning/AMP-Letterhead.pdf","label":"Fillable letter","ext":"PDF"}]},{"key":"Decision-Record","title":"Decision record","group":"Library","desc":"Document a design decision and its conditions.","preview":"../../web/previews/Library-Word-AMP-Decision-Record.jpg","files":[{"name":"AMP-Decision-Record.docx","url":"../../Library/Word/AMP-Decision-Record.docx","label":"Word example","ext":"DOCX"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Decision-Record.dotx","url":"../../Library/Word/AMP-Decision-Record.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Decision-Record.pdf","url":"../../Library/Word/AMP-Decision-Record.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Decision-Record-Example.pdf","url":"../../Library/Forms/AMP-Decision-Record-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Decision-Record-Form.pdf","url":"../../Library/Forms/AMP-Decision-Record.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Executive-Memo","title":"Executive memo","group":"Library","desc":"Summarize the cost and impact for the sponsor.","preview":"../../web/previews/Library-Word-AMP-Executive-Memo.jpg","files":[{"name":"AMP-Executive-Memo.docx","url":"../../Library/Word/AMP-Executive-Memo.docx","label":"Word example","ext":"DOCX"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Executive-Memo.dotx","url":"../../Library/Word/AMP-Executive-Memo.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Executive-Memo.pdf","url":"../../Library/Word/AMP-Executive-Memo.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Executive-Memo-Example.pdf","url":"../../Library/Forms/AMP-Executive-Memo-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Executive-Memo-Form.pdf","url":"../../Library/Forms/AMP-Executive-Memo.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Meeting-Minutes","title":"Meeting minutes","group":"Library","desc":"Keep the record of a project discussion and follow-up actions.","preview":"../../web/previews/Library-Word-AMP-Meeting-Minutes.jpg","files":[{"name":"AMP-Meeting-Minutes.docx","url":"../../Library/Word/AMP-Meeting-Minutes.docx","label":"Word example","ext":"DOCX"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Meeting-Minutes.dotx","url":"../../Library/Word/AMP-Meeting-Minutes.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Meeting-Minutes.pdf","url":"../../Library/Word/AMP-Meeting-Minutes.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Meeting-Minutes-Example.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Meeting-Minutes-Form.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Site-Visit","title":"Site visit","group":"Library","desc":"Log observations and requests for field verification.","preview":"../../web/previews/Library-Word-AMP-Site-Visit.jpg","files":[{"name":"AMP-Site-Visit.docx","url":"../../Library/Word/AMP-Site-Visit.docx","label":"Word example","ext":"DOCX"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Site-Visit.dotx","url":"../../Library/Word/AMP-Site-Visit.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Site-Visit.pdf","url":"../../Library/Word/AMP-Site-Visit.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Site-Visit-Example.pdf","url":"../../Library/Forms/AMP-Site-Visit-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Site-Visit-Form.pdf","url":"../../Library/Forms/AMP-Site-Visit.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Status-Report","title":"Status report","group":"Library","desc":"Summarize progress, outstanding risks and upcoming decisions.","preview":"../../web/previews/Library-Word-AMP-Status-Report.jpg","files":[{"name":"AMP-Status-Report.docx","url":"../../Library/Word/AMP-Status-Report.docx","label":"Word example","ext":"DOCX"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Status-Report.dotx","url":"../../Library/Word/AMP-Status-Report.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Status-Report.pdf","url":"../../Library/Word/AMP-Status-Report.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Status-Report-Example.pdf","url":"../../Library/Forms/AMP-Status-Report-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Status-Report-Form.pdf","url":"../../Library/Forms/AMP-Status-Report.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Transmittal","title":"Transmittal","group":"Library","desc":"Identify documents issued for review and the requested response.","preview":"../../web/previews/Library-Word-AMP-Transmittal.jpg","files":[{"name":"AMP-Transmittal.docx","url":"../../Library/Word/AMP-Transmittal.docx","label":"Word example","ext":"DOCX"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Transmittal.dotx","url":"../../Library/Word/AMP-Transmittal.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Transmittal.pdf","url":"../../Library/Word/AMP-Transmittal.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Transmittal-Example.pdf","url":"../../Library/Forms/AMP-Transmittal-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Transmittal-Form.pdf","url":"../../Library/Forms/AMP-Transmittal.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Brief-Form","title":"Project brief form","group":"Library","desc":"Set scope, constraints and project outcomes.","preview":"../../web/previews/Library-Forms-AMP-Project-Brief-Example.jpg","files":[{"name":"AMP-Project-Brief-Example.pdf","url":"../../Library/Forms/AMP-Project-Brief-Example.pdf","label":"Filled example","ext":"PDF"},{"name":"Project brief form","url":"../../edit.html?id=Shared-Brief-Form&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Brief-Form.pdf","url":"../../Library/Forms/AMP-Project-Brief.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Express-Letterhead","title":"Adobe Express letterhead","group":"Brand","desc":"View the original letterhead with the full logo and five contact lines.","preview":"../../web/previews/Guide-Reference-AMP-Express-Letterhead.jpg","files":[{"name":"AMP-Express-Letterhead.pdf","url":"../../Guide/Reference/AMP-Express-Letterhead.pdf","label":"Letterhead proof","ext":"PDF"}]},{"key":"Compare","title":"Design comparison","group":"Brand","desc":"Compare the three design directions side by side in the original 17-page walkthrough.","preview":"../../web/previews/AMP-Compare.jpg","files":[{"name":"AMP-Compare.pdf","url":"../../AMP-Compare.pdf","label":"Comparison PDF","ext":"PDF"}]},{"key":"Fonts","title":"Newsreader and Overpass","group":"Brand","desc":"Original typefaces and their licenses.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"Newsreader.ttf","url":"../../Guide/Fonts/Newsreader.ttf","label":"Newsreader","ext":"TTF"},{"name":"NewsreaderItalic.ttf","url":"../../Guide/Fonts/NewsreaderItalic.ttf","label":"Newsreader Italic","ext":"TTF"},{"name":"Overpass.ttf","url":"../../Guide/Fonts/Overpass.ttf","label":"Overpass","ext":"TTF"},{"name":"newsreader-OFL.txt","url":"../../Guide/Fonts/newsreader-OFL.txt","label":"Newsreader license","ext":"TXT"},{"name":"overpass-OFL.txt","url":"../../Guide/Fonts/overpass-OFL.txt","label":"Overpass license","ext":"TXT"}]}];</script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
+const el=(tag,cls,label)=>{const node=document.createElement(tag);node.className=cls;if(label!=null)node.textContent=label;return node};
+const normalized=s=>String(s||'').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const groups=['',...new Set(resources.map(x=>x.group))];
+const display=g=>g===''?'All':g==='Library'?'Library':g;
+const two=n=>String(n).padStart(2,'0');
+const q=$('#query'),cat=$('#category'),fmt=$('#format'),dialog=$('#asset'),panel=$('#navList');
+const ext=f=>String(f.ext||f.name.split('.').pop()).toUpperCase();
+const unique=l=>Array.from(new Set(l));
+const matches=new Map(resources.map(r=>[r,normalized([r.key,r.title,r.desc,r.group,'AMP Airfield Management Partners Plus',r.group==='PowerPoint'?'slides presentation deck':'',r.group==='Word'?'document':'',r.group==='Exhibits'?'photo image':'',r.group==='Brand'?'brand assets':'north apron renewal lakeview',...r.files.flatMap(f=>[ext(f),f.name,f.label])].join(' '))]));
+const stories=[
+ ['Field','notes','At Lakeview Regional Airport, the field team checks pavement joints against the apron plan.','Open photo study','Photo-Study','Exhibits'],
+ ['Six','stands','Three phases would keep four of six stands open during the work. Compare the options.','Read decision memo','Decision','PDF'],
+ ['Next','steps','On July 2, the sponsor will decide whether to advance the three-phase plan to design.','Open briefing','Briefing','PowerPoint']
+];
+let gesture;
+$('.poster').addEventListener('touchstart',e=>{gesture=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null},{passive:true});
+$('.poster').addEventListener('touchend',e=>{if(!gesture||!e.changedTouches.length)return;const p=e.changedTouches[0],x=p.clientX-gesture.clientX,y=p.clientY-gesture.clientY;gesture=null;if(Math.abs(x)>55&&Math.abs(x)>2*Math.abs(y)) setStory(x<0?1:-1)},{passive:true});
+let story=0,featured=null,shown=[],selection=[],active=0,opener;
+function setStory(change){
+ story=(story+change+stories.length)%stories.length;
+ const [a,b,lede,label,key,group]=stories[story];
+ featured=resources.find(r=>r.key===key)||resources.find(r=>normalized(r.key)===normalized(key))||resources.find(r=>r.group===group)||resources[0];
+ $('#headline').replaceChildren(el('span','',a),el('span','',b));
+ $('#headline').setAttribute('aria-label',a+' '+b);
+ $('#lede').textContent=lede;
+ $('#feature').textContent=featured.key===key?label:'Open '+featured.title;
+ $('#feature').insertAdjacentHTML('beforeend',icon('diagonal'));
+ $('#current').textContent=two(story+1);
+ all('.surface img').forEach((img,i)=>img.hidden=i!==story);
+}
+setStory(0);
+$('#previousStory').onclick=()=>setStory(-1);
+$('#nextStory').onclick=()=>setStory(1);
+$('.poster').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();setStory(e.key==='ArrowRight'?1:-1)}};
+$('#feature').onclick=e=>open(featured,stories.map(s=>resources.find(r=>r.key===s[4])).filter(Boolean),e.currentTarget);
+function menu(visible){panel.classList.toggle('open',visible);$('#mobileMenu').setAttribute('aria-expanded',String(visible));$('#mobileMenu use').setAttribute('href',visible?'#x':'#menu')}
+$('#mobileMenu').onclick=()=>{menu(!panel.classList.contains('open'));if(panel.classList.contains('open'))$('#browse').focus()};
+document.addEventListener('click',e=>{if(!e.target.closest('nav'))menu(false)});
+$('nav').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget)&&e.relatedTarget)menu(false)});
+for(const g of groups){
+ cat.add(new Option(display(g),g));
+ const button=el('button','',display(g));button.dataset.group=g;
+ button.onclick=()=>{cat.value=g;render()};
+ $('#groups').append(button);
+}
+for(const f of unique(resources.flatMap(r=>r.files.map(ext))).sort())fmt.add(new Option(f,f));
+function render(){
+ const words=normalized(q.value).split(' ').filter(Boolean);
+ const fmtMatch=f=>!fmt.value||ext(f)===fmt.value;
+ shown=resources.filter(r=>(!cat.value||cat.value===r.group)&&r.files.some(fmtMatch)&&words.every(word=>matches.get(r).includes(word)));
+ const count=shown.reduce((n,r)=>n+r.files.filter(fmtMatch).length,0);
+ all('#groups button').forEach(btn=>btn.setAttribute('aria-pressed',String(cat.value===btn.dataset.group)));
+ $('#total').textContent=shown.length+' resource'+(shown.length===1?'':'s')+'  /  '+count+' file'+(count===1?'':'s');
+ $('#clear').hidden=!q.value;
+ $('#reset').hidden=!cat.value&&!q.value&&!fmt.value;
+ $('#empty').hidden=!!shown.length;
+ const list=document.createDocumentFragment();
+ shown.forEach((r,i)=>{
+  const row=el('button','entry');row.dataset.key=r.key;
+  row.setAttribute('aria-label','Preview '+r.title+', '+r.group);
+  const stamp=el('span','thumb'+(/reverse/i.test(r.key+' '+r.title)?' reversed':''));
+  const img=el('img','');img.alt='';img.loading='lazy';img.src=r.preview;stamp.append(img);
+  const title=el('span','caption');title.append(el('span','group',r.group),r.title);
+  const formats=unique(r.files.map(ext)).join(' · ');
+  row.append(el('span','number',two(i+1)),stamp,title,el('span','description',r.desc),el('span','extensions',formats));
+  row.insertAdjacentHTML('beforeend',icon('diagonal'));
+  row.onclick=()=>open(r,shown,row);
+  list.append(row);
+ });
+ $('#entries').replaceChildren(list);
+}
+function reset(group=''){cat.value=group;q.value='';fmt.value='';render()}
+function go(group='',search=false){menu(false);reset(group);const target=search?q:$('#directory');target.focus({preventScroll:true});$('#directory').scrollIntoView({behavior:'instant',block:'start'})}
+$('#browse').onclick=()=>go();
+$('#branding').onclick=()=>go('Brand');
+$('#searchNav').onclick=()=>go('',true);
+$('#clear').onclick=()=>{q.value='';render();q.focus()};
+$('#reset').onclick=()=>{reset();q.focus()};
+q.oninput=render;cat.onchange=render;fmt.onchange=render;
+render();
+function zoom(state){
+ $('.preview').classList.toggle('zoomed',state);
+ $('#paper').setAttribute('aria-pressed',String(state));$('#paper').setAttribute('aria-label',state?'Fit preview':'Enlarge preview');
+ $('#zoom span').textContent=state?'Fit preview':'Enlarge';
+ $('#view').scrollTo(0,0);
+}
+$('#paper').onclick=$('#zoom').onclick=()=>zoom(!$('.preview').classList.contains('zoomed'));
+$('#paper').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();$('#paper').click()}};
+function show(delta=0){
+ active=(active+delta+selection.length)%selection.length;
+ const r=selection[active];
+ $('#title').textContent=r.title;$('#type').textContent=r.group;$('#description').textContent=r.desc;
+ $('#paper').alt=r.title+' preview';$('#paper').src=r.preview;
+ $('.preview').classList.toggle('isReverse',/reverse/i.test(r.key+' '+r.title));zoom(false);
+ const links=r.files.slice().sort((a,b)=>Number(ext(b)===fmt.value)-Number(ext(a)===fmt.value));
+ $('#files').replaceChildren(...links.map(f=>{
+  const link=el('a','download');if(!f.live)link.download=f.name;link.href=f.url;
+  const text=el('span','',f.label||ext(f));text.append(el('small','',f.name));link.append(text);link.insertAdjacentHTML('beforeend',icon('download'));return link
+ }));
+ $('.browse').hidden=selection.length<2;
+ $('#counter').textContent=(active+1)+' of '+selection.length;
+ dialog.scrollTop=0;
+}
+function open(r,list,from){
+ opener=from;selection=list.includes(r)?list:resources;active=selection.indexOf(r);
+ show();dialog.showModal();dialog.scrollTop=0;$('.close').focus({preventScroll:true});
+}
+$('#back').onclick=()=>show(-1);$('#next').onclick=()=>show(1);
+$('.close').onclick=()=>dialog.close();
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+dialog.onclose=()=>opener?.focus({preventScroll:true});
+document.addEventListener('keydown',e=>{
+ if(dialog.open){
+  if(!$('.preview').classList.contains('zoomed')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();show(e.key==='ArrowRight'?1:-1)}
+  return;
+ }
+ if(e.key==='Escape'&&panel.classList.contains('open')){menu(false);$('#mobileMenu').focus()}
+ if(e.key==='/'&&!['INPUT','SELECT'].includes(e.target.tagName)&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();go('',true)}
+});
+})();
+</script>
+</body>
+</html>

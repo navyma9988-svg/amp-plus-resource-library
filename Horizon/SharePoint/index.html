@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline' 'self'; font-src data: 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>AMP+  /  Resource library  /  Horizon</title>
+<link rel="stylesheet" href="../../web/fonts.css">
+<style>
+:root{--navy:#162950;--blue:#485da3;--indigo:#6274bb;--sky:#b7e7ff;--ice:#eaf3ff;--ember:#f04d23;--grey:#4c607d;--line:#cbd8e8;--serif:Newsreader,Georgia,serif;--sans:Overpass,Arial,sans-serif;--g:clamp(24px,6vw,144px);--wide:1540px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--navy);font:400 16px/1.52 var(--sans);-webkit-font-smoothing:antialiased}
+button,a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;border:0;background:none;padding:0;border-radius:0}
+button{cursor:pointer}
+button,input,a{outline-offset:4px;min-width:0}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor}
+button:hover,a:hover{color:var(--blue)}
+p,h1,h2,h3{margin:0;font-weight:400}
+h1,h2,h3{font-family:var(--serif);line-height:1.03;letter-spacing:-.033em}
+img{display:block;max-width:100%}
+svg{display:block;width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{margin:auto;width:calc(100% - 2*var(--g));max-width:var(--wide)}
+.flex{display:flex;align-items:center}
+.skip{position:absolute;z-index:5;top:-100px;background:white;padding:12px}
+.skip:focus{top:8px}
+header{position:relative;z-index:3;background:#fff}
+header .wrap{height:91px;justify-content:space-between;gap:20px}
+.brand img{width:132px}
+nav{gap:clamp(20px,3vw,58px)}
+nav button,header .save{position:relative;font-weight:600;padding:13px 0;white-space:nowrap}
+nav button:after{content:"";position:absolute;bottom:4px;left:0;width:0;height:2px;background:var(--ember);transition:width .23s ease}
+nav button:hover:after,nav button.current:after{width:100%}
+header .save{gap:9px}header .save svg{width:19px}header .save[aria-pressed=true] svg,.bookmark[aria-pressed=true] svg{fill:#5169b2;stroke:#5169b2}
+#menu{display:none}
+.hero{position:relative;background:#1a3961;color:white;isolation:isolate;overflow:hidden}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:100% 44%}
+.hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#051b43a1 0%,#122d5a49 41%,transparent 67%),linear-gradient(0deg,#071839d9,transparent 23%)}
+.hero .wrap{min-height:clamp(442px,35vw,689px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;padding:68px 0 94px}
+.kicker,.caption,.meta{font:800 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.16em}
+.kicker{display:flex;gap:14px;align-items:center;color:var(--blue)}
+.kicker:before{content:"";height:2px;width:38px;background:var(--ember);flex:none}
+.hero .kicker{color:#fff}
+h1{font-size:clamp(74px,7.8vw,148px);letter-spacing:-.042em;line-height:1;margin:32px 0 36px -.03em}
+h1 em{color:#cdf0ff}
+.search{border-bottom:1px solid currentColor;gap:14px;width:min(100%,555px)}
+.search button{padding:10px 2px}
+.search input{width:100%;padding:13px 0;line-height:1.25;outline:0;background:transparent}
+.search input::placeholder{color:inherit;opacity:.94}
+.search input::-webkit-search-cancel-button{display:none}
+.search:focus-within{box-shadow:0 2px currentColor}
+.hero .search{font-size:18px}.hero input,.gallery{ text-shadow:0 1px 5px #06112f99}.hero.extra:after{background:linear-gradient(94deg,#061a42dc,#071e4a80 48%,transparent 72%),linear-gradient(0deg,#091c41c9,transparent 25%)}
+.hero .search button svg{width:30px;height:27px}
+.hero button:hover{color:#b7e7ff}
+.gallery{position:absolute;bottom:23px;left:0;right:0;gap:18px}
+.gallery .caption{font-weight:600;letter-spacing:.13em;font-size:11px}
+.gallery .dial{gap:14px;margin-left:auto;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.dial i{height:1px;background:#ffffff87;width:76px;position:relative}
+.dial i:after{background:#ff794e;content:"";position:absolute;left:0;top:-1px;height:3px;width:var(--pct,33.3%);transition:width .23s ease}
+.gallery button{padding:10px 2px}
+.gallery button svg{width:27px;height:24px}
+.feature{position:relative;overflow:hidden;background:linear-gradient(102deg,#fff 4%,#f5faff 45%,#d9e8fd)}
+.feature>.wrap{display:grid;grid-template-columns:44fr 56fr;align-items:center}
+.copy{padding:clamp(53px,5vw,97px) 0}
+h2{font-size:clamp(52px,4.7vw,92px)}
+h2 em{color:var(--blue)}
+.copy h2{margin:28px 0 17px}
+.copy h2 em{display:block}
+.copy p:not(.kicker){color:#374f72;font-size:clamp(16px,1.26vw,22px);max-width:25em}
+.link{display:inline-flex;gap:13px;align-items:center;padding:12px 0 7px;font-weight:600;color:#374f9a;border-bottom:1px solid var(--indigo)}
+.link svg{transition:transform .23s}
+.link:hover svg{transform:translate(3px,-3px)}
+.copy .link{margin-top:17px}
+.poster{width:100%;align-self:stretch;position:relative;isolation:isolate}
+.poster .scene{position:absolute;display:block;top:0;bottom:0;left:18%;right:calc(50% - 50vw);clip-path:polygon(29% 0,100% 0,100% 100%,0 100%)}
+.scene img{width:100%;height:100%;object-fit:cover;object-position:38% 46%}
+.orbit{position:absolute;inset:-5% 0 -4% -3%;width:60%;z-index:-1;transform:skew(-25deg);border-left:1.8px solid #6784c2;box-shadow:-14px 0 0 transparent;left:23%}
+.orbit:before,.orbit:after{content:"";position:absolute;top:0;bottom:0;left:13px;border-left:1px solid #769ada}
+.orbit:after{left:26px;border-left:8px solid var(--ember)}
+.poster .sheet{position:absolute;width:46%;left:5%;top:13%;transform:rotate(-6deg);box-shadow:0 10px 25px #091d4745,0 2px 5px #091d4720;background:#fff;transition:transform .3s ease}
+.poster:hover .sheet{transform:rotate(-3deg) translateY(-7px)}
+.poster.wide .sheet{width:70%;top:21%}
+.poster:focus-visible{outline-offset:-7px}
+#collection{min-height:93svh;padding:76px 0 85px;scroll-margin-top:-32px}
+.head{justify-content:space-between;align-items:baseline;gap:25px}
+.head h2{font-size:clamp(40px,4.4vw,74px)}
+.head .search{width:min(38%,440px);color:#43577c}
+#clear{width:44px;height:44px;padding:8px}
+#groups{gap:12px 30px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:25px}
+#groups button{padding:12px 0 11px;color:var(--grey);border-bottom:2px solid transparent;position:relative;top:1px}
+#groups button[aria-pressed=true]{color:var(--navy);font-weight:800;border-color:var(--ember)}
+#groups button:hover{text-decoration:underline;text-underline-offset:5px}
+#summary{justify-content:space-between;padding:18px 0;font-size:14px;color:var(--grey)}
+#reset{font-weight:600;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+#rows{display:block}
+.row{display:flex;align-items:center;gap:34px;border-bottom:1px solid var(--line);padding:24px 0}
+.select{flex:1;display:grid;align-items:center;grid-template-columns:108px minmax(0,1fr) auto;gap:5px 30px;text-align:left}
+.thumb{width:108px;height:112px;display:grid;place-items:center;grid-row:span 3}
+.thumb img{max-width:108px;max-height:109px;box-shadow:0 2px 11px #15295022}
+.reversed{background:#183052!important}
+.reversed img{padding:10px}
+.meta{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--blue)}
+.resource-title{font:400 clamp(25px,2vw,36px)/1.2 var(--serif);letter-spacing:-.022em}
+.desc{color:var(--grey);font-size:15px}
+.formats{grid-column:3;grid-row:1/4;align-self:center;font-size:13px;font-weight:600;color:#475f8c;display:flex;align-items:center;gap:16px}
+.formats svg{width:19px}
+.bookmark{padding:10px}
+#nothing{margin-top:30px;max-width:600px}
+#nothing h3{font-size:34px;margin-bottom:15px}
+footer{background:#132853;color:white}
+footer>.wrap{justify-content:space-between;gap:26px;min-height:150px}
+footer img{width:132px}
+footer span{font-size:14px;color:#e6edff}
+footer button{gap:12px}
+footer button:hover{color:var(--sky)}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;width:min(1110px,95vw);max-width:none;max-height:94dvh;color:var(--navy);background:#fff}
+dialog::backdrop{background:#0a193bb3}
+.detail{display:grid;grid-template-columns:58fr 42fr;min-height:580px}
+#close{position:absolute;right:15px;top:14px;padding:12px;z-index:1;background:white}
+.paper{background:linear-gradient(143deg,#eff6ff,#d5e5fa);padding:38px;display:flex;position:relative;align-items:center;justify-content:center;min-width:0}
+#zoom{display:block;max-width:100%;cursor:zoom-in}
+#zoom img{max-height:74vh;box-shadow:0 6px 22px #172a4a2b;object-fit:contain}
+.paper.big{display:block;overflow:auto;max-height:84dvh;padding:0}
+.paper.big #zoom{max-width:none;cursor:zoom-out}
+.paper.big img{max-height:none;max-width:none;width:max(980px,103%)}
+.info{align-self:center;padding:75px clamp(32px,3.7vw,58px) 58px;min-width:0}
+.info h2{font-size:clamp(34px,3.2vw,49px);margin:22px 0 14px}
+.info p{color:var(--grey)}
+#downloads{margin:29px 0 16px;border-top:1px solid var(--line)}
+#downloads a{gap:14px;justify-content:space-between;color:#334d96;font-weight:600;padding:16px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#downloads a:hover{text-decoration:underline}
+#saveDoc{gap:8px;margin-left:-10px;font-size:14px}
+#saveDoc svg{width:18px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden}
+@media(min-width:1800px){.hero .wrap{min-height:655px}.poster .sheet{max-width:430px}}
+@media(max-width:1050px){.hero .wrap{min-height:415px}.brand img{width:116px}nav{gap:24px}.hero .search{width:45vw}.copy p:not(.kicker){max-width:95%}.poster .sheet{width:56%;top:17%}.row{gap:18px}#groups{gap:8px 20px}}
+@media(max-width:840px){
+header .wrap{height:74px}.brand img{width:107px}
+header .save{margin-left:auto}
+#menu{display:block;padding:11px 2px}
+nav{display:none!important;padding:10px var(--g) 22px;position:absolute;left:0;right:0;top:100%;background:white;box-shadow:0 9px 12px #18295219}
+nav.open{display:flex!important;flex-direction:column;align-items:stretch;gap:0}
+nav button{text-align:left;border-top:1px solid var(--line)}
+nav button:after{display:none}
+.hero .wrap{min-height:387px}.hero .kicker{font-size:10px}h1{font-size:clamp(57px,7.7vw,74px)}.hero .search{width:47vw;font-size:15px}
+.feature .wrap{grid-template-columns:48fr 52fr}.copy h2{font-size:46px}.copy .kicker{font-size:10px;letter-spacing:.1em}.poster .sheet{width:65%;left:4%;top:19%}
+.head .search{width:43%}
+.select{grid-template-columns:88px minmax(0,1fr);gap:7px 20px}.thumb{width:88px;height:100px;grid-row:span 4}.thumb img{max-width:88px;max-height:98px}.formats{grid-column:2;grid-row:4;justify-content:space-between}
+.detail{display:block}.paper{min-height:240px;padding:36px 25px}#zoom img{max-height:43vh}.paper.big{max-height:51vh}.paper.big img{max-height:none!important}
+.info{padding:30px}#close{position:sticky;float:right;right:0;top:0;margin-bottom:-46px;margin-left:-46px}.info h2{margin-top:16px}#downloads{margin-top:20px}
+}
+@media(max-width:670px){
+:root{--g:22px}
+header .wrap{height:68px;gap:18px}.brand img{width:96px}header .save{font-size:14px;gap:5px}
+.hero img{object-position:98% center}
+.hero .wrap{justify-content:flex-start;padding:31px 0 0;min-height:clamp(424px,108vw,521px)}
+.hero:after{background:linear-gradient(153deg,#061e4dbf,transparent 52%),linear-gradient(0deg,#091c41f2,#0b1d45c7 22%,transparent 46%)}
+.hero.extra:after{background:linear-gradient(153deg,#051840ec,transparent 58%),linear-gradient(0deg,#091c41f2,#0b1d45c7 22%,transparent 46%)}
+.hero .kicker{font-size:9px;letter-spacing:.13em;gap:9px}
+.kicker:before{width:23px}
+h1{font-size:clamp(42px,11vw,68px);margin-top:22px;line-height:.98}
+.hero .search{position:absolute;bottom:73px;width:100%;font-size:16px;gap:10px}
+.hero .search button svg{width:23px}
+.gallery{bottom:12px;gap:14px}
+.gallery .caption{font-size:9px;letter-spacing:.08em}
+.gallery .dial{gap:8px;font-size:12px}
+.dial i{width:38px}
+.gallery button svg{width:21px}
+.feature>.wrap{display:block}
+.copy{padding:40px 0 30px}
+.copy h2{margin:20px 0 12px;font-size:clamp(40px,9.5vw,58px)}
+.copy h2 em{display:inline}
+.copy p:not(.kicker){max-width:98%;line-height:1.45}
+.copy .link{margin-top:9px}
+.poster{display:block;height:clamp(252px,70vw,406px)}
+.poster .scene{left:17%;right:calc(-1 * var(--g))}
+.poster .sheet{width:53%;max-width:285px;left:5%;top:8%}
+#collection{padding:45px 0;scroll-margin-top:-15px}
+.head{display:block}.head .search{width:100%;margin-top:16px}
+#groups{column-gap:20px;row-gap:0;font-size:14px;margin-top:13px}
+.row{gap:5px;padding:20px 0}
+.select{grid-template-columns:57px minmax(0,1fr);gap:4px 13px}
+.thumb{width:57px;height:86px}.thumb img{max-width:57px;max-height:76px}
+.row .bookmark{padding:9px 5px 9px 12px}.row .bookmark svg{width:19px}
+.desc{font-size:14px}.resource-title{font-size:23px}
+.formats{font-size:12px}
+footer>.wrap{padding:32px 0;flex-wrap:wrap;gap:20px}footer span{width:100%;order:3;font-size:13px}
+.info{padding:24px}
+}
+@media(max-width:373px){
+:root{--g:17px}
+.hero .kicker{letter-spacing:.08em;font-size:8.6px}.gallery{gap:9px}.gallery .caption{max-width:123px}.dial i{width:26px}
+.hero .search{font-size:15px}.hero .search button svg{width:20px}
+.copy h2{font-size:36px}
+.thumb,.thumb img{max-width:47px}.select{grid-template-columns:47px minmax(0,1fr);gap:5px 12px}
+#groups{column-gap:15px}
+}
+@media(max-width:374px){
+ .copy .kicker{font-size:9px;gap:7px;letter-spacing:.08em}
+ .hero h1{font-size:clamp(38px,11.65vw,42px)}
+ .hero .wrap{padding-top:25px}
+ .gallery .caption{font-size:8px;letter-spacing:.05em;max-width:none}
+}
+@media(min-width:671px) and (max-width:780px){
+ .hero .search{width:49vw}
+}
+@media(max-width:840px){
+ .paper{padding-top:53px}.paper.big{padding-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* Keep the first photograph at its original aspect ratio. */
+.hero:not(.extra){background:linear-gradient(146deg,#102645,#223e65 60%,#203554)}
+.hero:not(.extra) img{left:auto;right:0;width:100%;object-position:57% 28%}
+@media(min-width:1051px){
+ .hero:not(.extra) img{width:auto;height:122%;max-width:100%;top:-6%;object-fit:cover;object-position:58% 25%;mask-image:linear-gradient(to right,transparent,#000 30%)}
+ .hero:not(.extra):after{background:linear-gradient(90deg,#06193891,#1026494f 43%,transparent 67%),linear-gradient(0deg,#071738e6,transparent 23%)}
+}
+@media(max-width:1050px) and (min-width:671px){
+ .hero:not(.extra) img{object-position:56% 32%}
+ .hero:not(.extra):after{background:linear-gradient(90deg,#071937b0,#15264768 43%,transparent 67%),linear-gradient(0deg,#071738d9,transparent 28%)}
+}
+@media(max-width:670px){
+ .hero:not(.extra) img{object-position:59% center}
+ .hero:not(.extra):after{background:linear-gradient(160deg,#051a3bbc,transparent 44%),linear-gradient(0deg,#05152ff5,#0d2147be 21%,transparent 35%)}
+}
+@media(min-width:671px){
+ .hero h1,.hero .kicker{transform:translateY(clamp(-48px,-3vw,-25px))}
+ .hero .search{width:min(42vw,555px)}
+}
+@media(max-width:670px){.hero h1{margin-top:16px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#collection">Skip to resources</a>
+<div style="display:flex;justify-content:space-between;align-items:center;color:#17346b;background:#eaf3ff;padding:10px 6%;font:600 15px Overpass,sans-serif"><a href="../../index.html" style="color:inherit">All designs</a><a href="../../index.html#Memorandum" style="color:inherit">Edit templates</a></div><header><div class="wrap flex">
+<a href="#top" class="brand" data-home><img src="../../Images/AMP-Logo.png" alt="AMP+ Airfield Management Partners Plus"></a>
+<nav id="nav" class="flex" aria-label="Library navigation"><button data-home class="current">Home</button><button data-group="All">Browse all</button><button data-group="PowerPoint">Presentations</button><button data-group="Brand">Brand assets</button></nav>
+<button class="save flex" data-group="Saved" aria-label="View saved resources"><i data-icon="save"></i><span id="saved">Saved</span></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i data-icon="menu"></i></button>
+</div></header>
+<main id="top">
+<section class="hero" aria-label="Resource library">
+<img id="heroImg" src="../../Images/AMP-Aircraft.jpg" alt="A passenger plane on wet pavement at sunset, with its landing lights reflected on the ground.">
+<div class="wrap">
+<p class="kicker">Airfield Management Partners Plus</p>
+<h1>Resource <em>library</em></h1>
+<form id="heroSearch" role="search" class="flex search"><i data-icon="search"></i><input type="search" autocomplete="off" id="term" aria-label="Search all resources" placeholder="Search templates and exhibits"><button aria-label="Search" type="submit"><i data-icon="right"></i></button></form>
+<div class="gallery flex" aria-label="Photograph selection"><span id="photoLabel" class="caption">Aircraft at sunset</span><span class="dial flex" aria-live="polite"><span id="photoNum">01</span><i></i>03</span><button id="prev" aria-label="Previous photo"><i data-icon="left"></i></button><button id="next" aria-label="Next photo"><i data-icon="right"></i></button></div>
+</div>
+</section>
+<section class="feature" aria-label="Featured resource"><div class="wrap">
+<div class="copy"><div class="kicker">Featured project &nbsp;/&nbsp; Fictional example</div>
+<h2>North apron <em>renewal</em></h2>
+<p>Six aircraft stands need new pavement. Explore a plan to renew two at a time and keep four available.</p>
+<button id="featureLink" class="link"><span>Open the project brief</span><i data-icon="diag"></i></button></div>
+<button class="poster" aria-label="Preview the project brief"><span aria-hidden="true" class="orbit"></span><span class="scene"><img src="../../Images/AMP-Apron.jpg" alt=""></span><img alt="" class="sheet"></button>
+</div></section>
+<section class="wrap" id="collection" aria-labelledby="listTitle">
+<div class="head flex"><h2 id="listTitle">The <em>collection</em></h2><div class="search flex"><i data-icon="search"></i><input type="search" autocomplete="off" id="q" aria-label="Filter resources" placeholder="Search the collection"><button aria-label="Clear search" id="clear" hidden><i data-icon="close"></i></button></div></div>
+<div id="groups" class="flex" aria-label="Resource categories"></div>
+<div class="flex" id="summary"><span role="status" id="result"></span><button id="reset" hidden>Clear filters</button></div>
+<div id="rows"></div><div id="nothing" hidden><h3>No matching resources</h3><p></p></div>
+</section>
+</main>
+<footer><div class="wrap flex"><img src="../../Images/AMP-Logo-Reverse.png" alt="AMP+"><span>Airfield Management Partners Plus · AMP+ template collection</span><button class="flex" data-home>Back to top <i data-icon="up"></i></button></div></footer>
+<dialog id="preview" aria-labelledby="previewTitle"><button id="close" aria-label="Close preview"><i data-icon="close"></i></button><div class="detail">
+<div class="paper"><button id="zoom" aria-label="Zoom preview" aria-pressed="false"><img id="page" alt=""></button></div>
+<div class="info"><div id="kind" class="kicker"></div><h2 id="previewTitle"></h2><p id="description"></p><div id="downloads"></div><button id="saveDoc" class="flex bookmark"><i data-icon="save"></i><span>Save for later</span></button></div>
+</div></dialog>
+<noscript>Enable JavaScript to search, preview and download the documents.</noscript>
+<script>const resources=[{"key":"Memorandum","title":"Memorandum","group":"Word","desc":"Prepare a one-page memo with a decision, supporting evidence and next steps.","preview":"../../web/previews/Horizon-Word-AMP-Memorandum.jpg","files":[{"name":"AMP-Memorandum.docx","url":"../../Horizon/Word/AMP-Memorandum.docx","label":"Worked example","ext":"DOCX"},{"name":"Memorandum","url":"../../edit.html?id=Horizon-Memorandum&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Memorandum.dotx","url":"../../Horizon/Word/AMP-Memorandum.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Memorandum.pdf","url":"../../Horizon/Word/AMP-Memorandum.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Letterhead","title":"Project letterhead","group":"Word","desc":"A complete sample letter with five editable contact lines.","preview":"../../web/previews/Horizon-Word-AMP-Letterhead.jpg","files":[{"name":"AMP-Letterhead.docx","url":"../../Horizon/Word/AMP-Letterhead.docx","label":"Worked example","ext":"DOCX"},{"name":"Project letterhead","url":"../../edit.html?id=Horizon-Letterhead&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Letterhead.dotx","url":"../../Horizon/Word/AMP-Letterhead.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Letterhead.pdf","url":"../../Horizon/Word/AMP-Letterhead.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Project-Brief","title":"Project brief","group":"Word","desc":"Compare three construction sequences for the north apron.","preview":"../../web/previews/Horizon-Word-AMP-Project-Brief.jpg","files":[{"name":"AMP-Project-Brief.docx","url":"../../Horizon/Word/AMP-Project-Brief.docx","label":"Worked example","ext":"DOCX"},{"name":"Project brief","url":"../../edit.html?id=Horizon-Project-Brief&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Project-Brief.dotx","url":"../../Horizon/Word/AMP-Project-Brief.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Project-Brief.pdf","url":"../../Horizon/Word/AMP-Project-Brief.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Meeting-Agenda","title":"Meeting agenda","group":"Word","desc":"Plan the one-hour workshop and record who will lead each discussion.","preview":"../../web/previews/Horizon-Word-AMP-Meeting-Agenda.jpg","files":[{"name":"AMP-Meeting-Agenda.docx","url":"../../Horizon/Word/AMP-Meeting-Agenda.docx","label":"Worked example","ext":"DOCX"},{"name":"Meeting agenda","url":"../../edit.html?id=Horizon-Meeting-Agenda&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Meeting-Agenda.dotx","url":"../../Horizon/Word/AMP-Meeting-Agenda.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Meeting-Agenda.pdf","url":"../../Horizon/Word/AMP-Meeting-Agenda.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Briefing","title":"Executive briefing","group":"PowerPoint","desc":"Five slides on stand availability, cost and the July 2 design decision.","preview":"../../web/previews/Horizon-PowerPoint-AMP-Briefing.jpg","files":[{"name":"AMP-Briefing.pptx","url":"../../Horizon/PowerPoint/AMP-Briefing.pptx","label":"Edit slides","ext":"PPTX"},{"name":"Executive briefing","url":"../../edit.html?id=Horizon-Briefing&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Briefing.potx","url":"../../Horizon/PowerPoint/AMP-Briefing.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Briefing.pdf","url":"../../Horizon/PowerPoint/AMP-Briefing.pdf","label":"View all slides","ext":"PDF"}]},{"key":"Tabloid-Exhibit","title":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Edit the text and artwork on a native landscape tabloid sheet.","preview":"../../web/previews/Horizon-Exhibits-AMP-Tabloid-Exhibit.jpg","files":[{"name":"AMP-Tabloid-Exhibit.pptx","url":"../../Horizon/Exhibits/AMP-Tabloid-Exhibit.pptx","label":"Editable exhibit","ext":"PPTX"},{"name":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","url":"../../edit.html?id=Horizon-Tabloid-Exhibit&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Tabloid-Exhibit.potx","url":"../../Horizon/Exhibits/AMP-Tabloid-Exhibit.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Tabloid-Exhibit.pdf","url":"../../Horizon/Exhibits/AMP-Tabloid-Exhibit.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Photo-Study","title":"Photo exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Two views of the apron at dusk with space for field observations.","preview":"../../web/previews/Horizon-Exhibits-AMP-Photo-Study.jpg","files":[{"name":"AMP-Photo-Study.html","url":"../../Horizon/Exhibits/AMP-Photo-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Photo-Study.html","url":"../../Horizon/Exhibits/AMP-Photo-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Photo-Study.pdf","url":"../../Horizon/Exhibits/AMP-Photo-Study.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Decision","title":"Decision memo","group":"PDF","desc":"Record the cost of keeping four stands available and the decision requested.","preview":"../../web/previews/Horizon-PDF-AMP-Decision.jpg","files":[{"name":"AMP-Decision.pdf","url":"../../Horizon/PDF/AMP-Decision.pdf","label":"Worked example","ext":"PDF"},{"name":"Decision memo","url":"../../edit.html?id=Horizon-Decision&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Decision-Form.pdf","url":"../../Horizon/PDF/AMP-Decision-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Agenda","title":"Workshop agenda","group":"PDF","desc":"Schedule a one-hour review of demand, stand closures and next steps.","preview":"../../web/previews/Horizon-PDF-AMP-Agenda.jpg","files":[{"name":"AMP-Agenda.pdf","url":"../../Horizon/PDF/AMP-Agenda.pdf","label":"Worked example","ext":"PDF"},{"name":"Workshop agenda","url":"../../edit.html?id=Horizon-Agenda&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Agenda-Form.pdf","url":"../../Horizon/PDF/AMP-Agenda-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Workshop","title":"Workshop invitation","group":"Brand","desc":"A letter-size poster for June 25. Import the PDF into Adobe Express.","preview":"../../web/previews/Horizon-Adobe-Express-AMP-Workshop.jpg","files":[{"name":"AMP-Workshop.pdf","url":"../../Horizon/Adobe-Express/AMP-Workshop.pdf","label":"Import PDF","ext":"PDF"},{"name":"AMP-Workshop.png","url":"../../Horizon/Adobe-Express/AMP-Workshop.png","label":"Image proof","ext":"PNG"}]},{"key":"Review-Request","title":"Review request","group":"Email","desc":"Ask operations to confirm peak demand before June 23.","preview":"../../web/previews/Horizon-Email-AMP-Review-Request.jpg","files":[{"name":"AMP-Review-Request.html","url":"../../Horizon/Email/AMP-Review-Request.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Review-Request.html","url":"../../Horizon/Email/AMP-Review-Request.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Review-Request.txt","url":"../../Horizon/Email/AMP-Review-Request.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Review-Request.pdf","url":"../../Horizon/Email/AMP-Review-Request.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Workshop-Follow-Up","title":"Workshop follow-up","group":"Email","desc":"Send an action list after the June 25 workshop.","preview":"../../web/previews/Horizon-Email-AMP-Workshop-Follow-Up.jpg","files":[{"name":"AMP-Workshop-Follow-Up.html","url":"../../Horizon/Email/AMP-Workshop-Follow-Up.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Workshop-Follow-Up.html","url":"../../Horizon/Email/AMP-Workshop-Follow-Up.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Workshop-Follow-Up.txt","url":"../../Horizon/Email/AMP-Workshop-Follow-Up.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Workshop-Follow-Up.pdf","url":"../../Horizon/Email/AMP-Workshop-Follow-Up.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Brand-Guide","title":"Design notes","group":"Brand","desc":"Color, typography, examples from airports and SharePoint guidance.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"AMP-Design-Notes.pdf","url":"../../Guide/AMP-Design-Notes.pdf","label":"Read guide","ext":"PDF"}]},{"key":"Logo","title":"AMP+ logo","group":"Brand","desc":"Transparent full-color mark with aircraft and tagline for light backgrounds.","preview":"../../Images/AMP-Logo.png","files":[{"name":"AMP-Logo.png","url":"../../Images/AMP-Logo.png","label":"Compact logo","ext":"PNG"},{"name":"AMP-Logo-Original.png","url":"../../Images/AMP-Logo-Original.png","label":"Original artwork","ext":"PNG"}]},{"key":"Logo-Reverse","title":"AMP+ reverse logo","group":"Brand","desc":"White lettering and the orange plus for use on dark backgrounds.","preview":"../../Images/AMP-Logo-Reverse.png","files":[{"name":"AMP-Logo-Reverse.png","url":"../../Images/AMP-Logo-Reverse.png","label":"Reverse logo","ext":"PNG"}]},{"key":"Tower","title":"Runway at dusk","group":"Brand","desc":"A jet climbs past the control tower above a reflective airfield.","preview":"../../Images/AMP-Tower.jpg","files":[{"name":"AMP-Tower.jpg","url":"../../Images/AMP-Tower.jpg","label":"Download image","ext":"JPG"},{"name":"AMP-Tower-Previous.jpg","url":"../../Guide/Reference/AMP-Tower-Previous.jpg","label":"Earlier panorama","ext":"JPG"}]},{"key":"Apron","title":"Apron from above","group":"Brand","desc":"Overhead view of the aircraft and stand markings.","preview":"../../Images/AMP-Apron.jpg","files":[{"name":"AMP-Apron.jpg","url":"../../Images/AMP-Apron.jpg","label":"Download image","ext":"JPG"}]},{"key":"Field-Team","title":"Field team","group":"Brand","desc":"A project team reviews a drawing on the apron.","preview":"../../Images/AMP-Field-Team.jpg","files":[{"name":"AMP-Field-Team.jpg","url":"../../Images/AMP-Field-Team.jpg","label":"Download image","ext":"JPG"}]},{"key":"Aircraft","title":"Aircraft at twilight","group":"Brand","desc":"A close view of a parked aircraft at sunset.","preview":"../../Images/AMP-Aircraft.jpg","files":[{"name":"AMP-Aircraft.jpg","url":"../../Images/AMP-Aircraft.jpg","label":"Download image","ext":"JPG"}]},{"key":"Brand-Folder","title":"Presentation folder","group":"Brand","desc":"Stationery and the AMP+ brand in use.","preview":"../../Images/AMP-Brand-Folder.jpg","files":[{"name":"AMP-Brand-Folder.jpg","url":"../../Images/AMP-Brand-Folder.jpg","label":"Download image","ext":"JPG"}]},{"key":"Phasing-Study","title":"Apron phasing study","group":"Library","desc":"Explore stand closures and compare capacity across the three sequences.","preview":"../../web/previews/Library-Planning-AMP-Phasing-Study-Example.jpg","files":[{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Phasing-Study-Example.pdf","url":"../../Library/Planning/AMP-Phasing-Study-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Apron phasing study","url":"../../edit.html?id=Shared-Phasing-Study&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Phasing-Study.pdf","url":"../../Library/Planning/AMP-Phasing-Study.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Project-Intake","title":"Project intake","group":"Library","desc":"Define the problem, the desired result and the constraints.","preview":"../../web/previews/Library-Planning-AMP-Project-Intake-Example.jpg","files":[{"name":"AMP-Project-Intake-Example.pdf","url":"../../Library/Planning/AMP-Project-Intake-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Project intake","url":"../../edit.html?id=Shared-Project-Intake&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Intake.pdf","url":"../../Library/Planning/AMP-Project-Intake.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Exhibit-Register","title":"Exhibit register","group":"Library","desc":"Track drawings, revisions and issue dates in one record.","preview":"../../web/previews/Library-Planning-AMP-Exhibit-Register-Example.jpg","files":[{"name":"AMP-Exhibit-Register-Example.pdf","url":"../../Library/Planning/AMP-Exhibit-Register-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Exhibit register","url":"../../edit.html?id=Shared-Exhibit-Register&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Exhibit-Register.pdf","url":"../../Library/Planning/AMP-Exhibit-Register.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Fillable-Letterhead","title":"Fillable letterhead","group":"Library","desc":"Enter contact details and the letter directly in a PDF.","preview":"../../web/previews/Library-Planning-AMP-Letterhead.jpg","files":[{"name":"Fillable letterhead","url":"../../edit.html?id=Shared-Fillable-Letterhead&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Fillable-Letterhead.pdf","url":"../../Library/Planning/AMP-Letterhead.pdf","label":"Fillable letter","ext":"PDF"}]},{"key":"Decision-Record","title":"Decision record","group":"Library","desc":"Document a design decision and its conditions.","preview":"../../web/previews/Library-Word-AMP-Decision-Record.jpg","files":[{"name":"AMP-Decision-Record.docx","url":"../../Library/Word/AMP-Decision-Record.docx","label":"Word example","ext":"DOCX"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Decision-Record.dotx","url":"../../Library/Word/AMP-Decision-Record.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Decision-Record.pdf","url":"../../Library/Word/AMP-Decision-Record.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Decision-Record-Example.pdf","url":"../../Library/Forms/AMP-Decision-Record-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Decision-Record-Form.pdf","url":"../../Library/Forms/AMP-Decision-Record.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Executive-Memo","title":"Executive memo","group":"Library","desc":"Summarize the cost and impact for the sponsor.","preview":"../../web/previews/Library-Word-AMP-Executive-Memo.jpg","files":[{"name":"AMP-Executive-Memo.docx","url":"../../Library/Word/AMP-Executive-Memo.docx","label":"Word example","ext":"DOCX"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Executive-Memo.dotx","url":"../../Library/Word/AMP-Executive-Memo.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Executive-Memo.pdf","url":"../../Library/Word/AMP-Executive-Memo.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Executive-Memo-Example.pdf","url":"../../Library/Forms/AMP-Executive-Memo-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Executive-Memo-Form.pdf","url":"../../Library/Forms/AMP-Executive-Memo.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Meeting-Minutes","title":"Meeting minutes","group":"Library","desc":"Keep the record of a project discussion and follow-up actions.","preview":"../../web/previews/Library-Word-AMP-Meeting-Minutes.jpg","files":[{"name":"AMP-Meeting-Minutes.docx","url":"../../Library/Word/AMP-Meeting-Minutes.docx","label":"Word example","ext":"DOCX"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Meeting-Minutes.dotx","url":"../../Library/Word/AMP-Meeting-Minutes.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Meeting-Minutes.pdf","url":"../../Library/Word/AMP-Meeting-Minutes.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Meeting-Minutes-Example.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Meeting-Minutes-Form.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Site-Visit","title":"Site visit","group":"Library","desc":"Log observations and requests for field verification.","preview":"../../web/previews/Library-Word-AMP-Site-Visit.jpg","files":[{"name":"AMP-Site-Visit.docx","url":"../../Library/Word/AMP-Site-Visit.docx","label":"Word example","ext":"DOCX"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Site-Visit.dotx","url":"../../Library/Word/AMP-Site-Visit.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Site-Visit.pdf","url":"../../Library/Word/AMP-Site-Visit.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Site-Visit-Example.pdf","url":"../../Library/Forms/AMP-Site-Visit-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Site-Visit-Form.pdf","url":"../../Library/Forms/AMP-Site-Visit.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Status-Report","title":"Status report","group":"Library","desc":"Summarize progress, outstanding risks and upcoming decisions.","preview":"../../web/previews/Library-Word-AMP-Status-Report.jpg","files":[{"name":"AMP-Status-Report.docx","url":"../../Library/Word/AMP-Status-Report.docx","label":"Word example","ext":"DOCX"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Status-Report.dotx","url":"../../Library/Word/AMP-Status-Report.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Status-Report.pdf","url":"../../Library/Word/AMP-Status-Report.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Status-Report-Example.pdf","url":"../../Library/Forms/AMP-Status-Report-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Status-Report-Form.pdf","url":"../../Library/Forms/AMP-Status-Report.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Transmittal","title":"Transmittal","group":"Library","desc":"Identify documents issued for review and the requested response.","preview":"../../web/previews/Library-Word-AMP-Transmittal.jpg","files":[{"name":"AMP-Transmittal.docx","url":"../../Library/Word/AMP-Transmittal.docx","label":"Word example","ext":"DOCX"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Transmittal.dotx","url":"../../Library/Word/AMP-Transmittal.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Transmittal.pdf","url":"../../Library/Word/AMP-Transmittal.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Transmittal-Example.pdf","url":"../../Library/Forms/AMP-Transmittal-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Transmittal-Form.pdf","url":"../../Library/Forms/AMP-Transmittal.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Brief-Form","title":"Project brief form","group":"Library","desc":"Set scope, constraints and project outcomes.","preview":"../../web/previews/Library-Forms-AMP-Project-Brief-Example.jpg","files":[{"name":"AMP-Project-Brief-Example.pdf","url":"../../Library/Forms/AMP-Project-Brief-Example.pdf","label":"Filled example","ext":"PDF"},{"name":"Project brief form","url":"../../edit.html?id=Shared-Brief-Form&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Brief-Form.pdf","url":"../../Library/Forms/AMP-Project-Brief.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Express-Letterhead","title":"Adobe Express letterhead","group":"Brand","desc":"View the original letterhead with the full logo and five contact lines.","preview":"../../web/previews/Guide-Reference-AMP-Express-Letterhead.jpg","files":[{"name":"AMP-Express-Letterhead.pdf","url":"../../Guide/Reference/AMP-Express-Letterhead.pdf","label":"Letterhead proof","ext":"PDF"}]},{"key":"Compare","title":"Design comparison","group":"Brand","desc":"Compare the three design directions side by side in the original 17-page walkthrough.","preview":"../../web/previews/AMP-Compare.jpg","files":[{"name":"AMP-Compare.pdf","url":"../../AMP-Compare.pdf","label":"Comparison PDF","ext":"PDF"}]},{"key":"Fonts","title":"Newsreader and Overpass","group":"Brand","desc":"Original typefaces and their licenses.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"Newsreader.ttf","url":"../../Guide/Fonts/Newsreader.ttf","label":"Newsreader","ext":"TTF"},{"name":"NewsreaderItalic.ttf","url":"../../Guide/Fonts/NewsreaderItalic.ttf","label":"Newsreader Italic","ext":"TTF"},{"name":"Overpass.ttf","url":"../../Guide/Fonts/Overpass.ttf","label":"Overpass","ext":"TTF"},{"name":"newsreader-OFL.txt","url":"../../Guide/Fonts/newsreader-OFL.txt","label":"Newsreader license","ext":"TXT"},{"name":"overpass-OFL.txt","url":"../../Guide/Fonts/overpass-OFL.txt","label":"Overpass license","ext":"TXT"}]}];</script>
+<script>
+;(()=>{
+'use strict'
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const paths={search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0ZM15.5 15.5l5.7 5.7',save:'M5.5 3h13v18L12 16.2 5.5 21Z',right:'M2 12h19m-7-7 7 7-7 7',left:'M22 12H3m7-7-7 7 7 7',diag:'M5 19 19 5M5 5h14v14',up:'M12 22V3m-7 7 7-7 7 7',close:'M5 5 19 19M5 19 19 5',menu:'M3 5h18M3 12h18M3 19h18',download:'M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5'}
+const icon=key=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
+all('i[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
+const query=$('#q'),term=$('#term'),dlg=$('#preview')
+const photos=[
+ [$('#heroImg').src,'Aircraft at sunset',$('#heroImg').alt,''],
+ ['../../Images/AMP-Tower.jpg','Control tower at dusk','A jet climbs across the sunset sky beside an airport tower. AI-edited panorama.','100% 44%'],
+ ['../../Images/AMP-Field-Team.jpg','Pavement review','Two members of a field team review an airfield drawing. AI illustration.','70% 44%']
+]
+let slide=0
+function photo(delta){
+ slide=(slide+delta+photos.length)%photos.length
+ const [src,label,alt,pos]=photos[slide]
+ $('#heroImg').src=src;$('#heroImg').alt=alt;$('#heroImg').style.objectPosition=pos
+ $('#photoLabel').textContent=label;$('#photoNum').textContent='0'+(slide+1)
+ $('.dial i').style.setProperty('--pct',(100*(slide+1)/photos.length)+'%')
+ $('.hero').classList.toggle('extra',slide!==0)
+}
+$('#next').onclick=()=>photo(1);$('#prev').onclick=()=>photo(-1)
+const storeKey='amp.horizon.saved.v1'
+let stored=[]
+try{stored=JSON.parse(localStorage.getItem(storeKey)||'[]')}catch{}
+const saved=new Set(Array.isArray(stored)?stored.filter(key=>resources.some(r=>r.key===key)):[])
+const groups=['All',...new Set(resources.map(r=>r.group)),'Saved']
+let group='All',active,opener,restoreIndex=0
+const create=(type,cls,txt)=>{const e=document.createElement(type);e.className=cls||'';if(txt)e.textContent=txt;return e}
+const fold=s=>String(s).normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+for(const g of groups){
+ const button=create('button','',g);button.dataset.filter=g;$('#groups').append(button)
+ button.onclick=()=>{group=g;render()}
+}
+function displaySaved(){
+ $('#saved').textContent='Saved'+(saved.size?' ('+saved.size+')':'')
+ $('.save').setAttribute('aria-label','View saved resources ('+saved.size+')')
+ $('.save').setAttribute('aria-pressed',String(group==='Saved'))
+ if(active){
+  const yes=saved.has(active.key)
+  $('#saveDoc').setAttribute('aria-pressed',String(yes))
+  $('#saveDoc span').textContent=yes?'Remove from saved':'Save for later'
+ }
+}
+function toggle(item,focus){
+ if(saved.has(item.key))saved.delete(item.key);else saved.add(item.key)
+ try{localStorage.setItem(storeKey,JSON.stringify([...saved]))}catch{}
+ const index=all('.row').findIndex(e=>e.dataset.key===item.key)
+ render()
+ if(focus){
+  const buttons=all('.row .bookmark')
+  ;(buttons[Math.min(index,buttons.length-1)]||$('#reset')).focus({preventScroll:true})
+ }
+}
+function render(){
+ const terms=fold(query.value).split(/\s+/).filter(Boolean)
+ const matches=resources.filter(r=>{
+  if(group==='Saved'?!saved.has(r.key):(group!=='All'&&group!==r.group))return false
+  const text=fold([r.title,r.desc,r.key,r.group,...r.files.flatMap(f=>[f.name,f.label,f.ext])].join(' '))
+  return terms.every(word=>text.includes(word))
+ })
+ all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.filter)))
+ $('#clear').hidden=!query.value;$('#reset').hidden=group==='All'&&!query.value
+ $('#result').textContent=matches.length+' resource'+(matches.length===1?'':'s')
+ $('#nothing').hidden=!!matches.length
+ const unsaved=group==='Saved'&&!saved.size
+ $('#nothing h3').textContent=unsaved?'No saved resources yet':'No matches found'
+ $('#nothing p').textContent=unsaved?'Choose the bookmark beside a resource to keep it here.':'Try a shorter search or clear the filters to see every file.'
+ $('#rows').replaceChildren()
+ for(const r of matches){
+  const row=create('div','row'),open=create('button','select'),mark=create('button','bookmark')
+  row.dataset.key=r.key
+  const thumb=create('span','thumb'+(/reverse/i.test(r.key)?' reversed':''))
+  const img=create('img');img.alt='';img.src=r.preview;img.loading='lazy';thumb.append(img)
+  const forms=create('span','formats',[...new Set(r.files.map(f=>f.ext.toUpperCase()))].join(' · '))
+  forms.insertAdjacentHTML('beforeend',icon('diag'))
+  open.append(thumb,create('span','meta',r.group),create('span','resource-title',r.title),create('span','desc',r.desc),forms)
+  open.setAttribute('aria-label','Preview '+r.title)
+  open.onclick=()=>preview(r,open)
+  mark.setAttribute('aria-pressed',String(saved.has(r.key)))
+  mark.setAttribute('aria-label',(saved.has(r.key)?'Remove from saved · ':'Save · ')+r.title)
+  mark.title=mark.getAttribute('aria-label');mark.innerHTML=icon('save')
+  mark.onclick=()=>toggle(r,true)
+  row.append(open,mark);$('#rows').append(row)
+ }
+ displaySaved()
+}
+function collection(g='All',q=''){
+ group=g;query.value=q;term.value=q;render();menu(false)
+ $('#collection').scrollIntoView({behavior:'instant'});query.focus({preventScroll:true})
+}
+$('#heroSearch').onsubmit=e=>{e.preventDefault();collection('All',term.value.trim())}
+query.oninput=()=>{term.value=query.value;render()}
+$('#clear').onclick=()=>{query.value='';query.oninput();query.focus()}
+$('#reset').onclick=()=>collection()
+function menu(open){
+ $('#nav').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',String(open));$('#menu').innerHTML=icon(open?'close':'menu')
+}
+$('#menu').onclick=()=>{const open=!$('#nav').classList.contains('open');menu(open);if(open)$('nav button').focus()}
+all('[data-home]').forEach(b=>b.onclick=e=>{
+ e.preventDefault();menu(false);group='All';term.value=query.value='';render();window.scrollTo(0,0);$('.brand').focus({preventScroll:true})
+})
+all('[data-group]').forEach(b=>b.onclick=()=>collection(b.dataset.group))
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('header'))&&$('#nav').classList.contains('open'))menu(false)})
+function zoom(big){
+ $('.paper').classList.toggle('big',big);$('#zoom').setAttribute('aria-pressed',String(big));$('.paper').scrollTo(0,0)
+}
+$('#zoom').onclick=()=>zoom(!$('.paper').classList.contains('big'))
+function preview(r,button){
+ active=r;opener=button;restoreIndex=all('.select').indexOf(button)
+ $('#previewTitle').textContent=r.title;$('#kind').textContent=r.group;$('#description').textContent=r.desc
+ $('#page').src=r.preview;$('#page').alt=r.title+' preview'
+ $('.paper').classList.toggle('reversed',/reverse/i.test(r.key));zoom(false)
+ $('#downloads').replaceChildren()
+ for(const f of r.files){
+  const link=create('a','flex',f.label)
+  link.href=f.url;if(!f.live)link.download=f.name;link.setAttribute('aria-label',f.label+' · '+f.name)
+  link.insertAdjacentHTML('beforeend',icon('download'));$('#downloads').append(link)
+ }
+ displaySaved()
+ dlg.showModal();dlg.scrollTop=0;$('#close').focus({preventScroll:true})
+}
+$('#saveDoc').onclick=()=>toggle(active,false)
+$('#close').onclick=()=>dlg.close()
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()}
+dlg.onclose=()=>{
+ let row=all('.row').find(el=>el.dataset.key===active.key)
+ const fallback=row?.querySelector('.select')||all('.select')[Math.max(0,restoreIndex-1)]||$('#reset')
+ ;(opener?.isConnected?opener:fallback).focus({preventScroll:true});active=null
+}
+const featured=resources.find(r=>r.key==='Project-Brief')||resources.find(r=>/project brief/i.test(r.title))||resources[0]
+if(featured){
+ $('.sheet').onload=()=>$('.poster').classList.toggle('wide',$('.sheet').naturalWidth>$('.sheet').naturalHeight)
+ $('.sheet').src=featured.preview
+ $('#featureLink span').textContent='Open the '+featured.title.toLowerCase()
+ $('.poster').setAttribute('aria-label','Preview '+featured.title)
+ for(const b of [$('.poster'),$('#featureLink')])b.onclick=()=>preview(featured,b)
+}
+document.onkeydown=e=>{
+ if(dlg.open)return
+ if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.matches('input')){e.preventDefault();collection()}
+}
+render()
+})()
+</script>
+</body>
+</html>

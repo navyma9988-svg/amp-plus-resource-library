@@ -1,0 +1,10 @@
+.hero{position:relative;isolation:isolate;background:linear-gradient(148deg,#0d2245,#244674);color:white;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-2;top:-6%;right:0;height:122%;aspect-ratio:1521 / 724;max-width:100%;background:url("../Images/AMP-Aircraft.jpg") right 43% / cover no-repeat;mask-image:linear-gradient(to right,transparent 0%,black 29%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,#0c20487a,transparent 69%)}
+@media(max-width:730px){.hero:before{height:100%;top:0;width:100%;background-position:6% center;mask-image:none}.hero:after{background:linear-gradient(105deg,#091b3cc9,#0e214458 46%,transparent 72%)}}
+.hero .wrap{min-height:clamp(258px,24vw,430px);display:flex;flex-direction:column;justify-content:center}
+.eye{letter-spacing:.16em;font-size:clamp(11px,.94vw,17px);font-weight:800;text-transform:uppercase;display:flex;align-items:center;gap:15px}
+.eye:before{content:"";width:32px;height:3px;background:var(--orange)}
+h1,h2{font:400 clamp(62px,6.6vw,126px)/1 Newsreader,Georgia,serif;letter-spacing:-.045em;margin-top:.33em}
+h1{padding-bottom:.08em;text-shadow:0 2px 26px #0b2255a1}
+h2{font-size:clamp(41px,4.5vw,78px)}

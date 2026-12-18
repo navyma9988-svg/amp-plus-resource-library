@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Airside library · Airfield Management Partners Plus</title>
+<link rel="stylesheet" href="../../web/fonts.css">
+<style>
+:root{--ink:#112858;--blue:#304fbf;--sky:#e2f4ff;--brand:#2d255c;--red:#f04d23;--mist:#f4f8ff;--muted:#475b79;--line:#cad8e9;--edge:clamp(22px,6vw,122px);--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--sans:Overpass,Arial,sans-serif;--max:1610px}
+*{box-sizing:border-box}
+html{color:var(--ink);background:#fff;font:16px/1.45 var(--sans);scroll-behavior:smooth}
+body,h1,h2,h3,p,figure{margin:0}
+button,input,select,a{font:inherit;color:inherit}button,select{cursor:pointer;padding:0;background:transparent;border:none}button{text-align:left}a{text-decoration:none}
+a:hover,button:hover{color:var(--blue)}
+button:active{opacity:.78}
+:focus-visible{outline:3px solid #065fd2;outline-offset:4px}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.lineicon{display:inline-block;vertical-align:middle;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.bound{max-width:var(--max);width:calc(100% - 2*var(--edge));margin-inline:auto}
+.flex{display:flex;align-items:center;justify-content:space-between}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;top:-120px;left:20px;padding:9px 14px;background:#fff;z-index:10}.skip:focus{top:12px}
+.topbar{position:relative;z-index:5;border-bottom:1px solid #cfddf1;background:white}
+.topbar>.bound{min-height:86px;gap:clamp(28px,4.2vw,80px)}
+.logo{width:121px}
+nav{display:flex;gap:clamp(22px,3.25vw,62px);align-items:center;margin-left:auto}
+.topbar button{padding:12px 0;display:flex;align-items:center;gap:9px;font-weight:600}
+.topbar button:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--red);text-underline-offset:7px}
+.topbar .study .lineicon{height:14px;width:14px}
+.topbar .searchLink{position:relative;gap:12px}
+.searchLink:before{content:"";position:absolute;left:calc(-1*clamp(14px,2.1vw,40px));top:calc(50% - 13px);height:26px;width:1px;background:var(--line)}
+.topbar #menu{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#effaff 5%,#d5ecff 90%)}
+.heroBody{position:relative;display:flex;align-items:center;min-height:clamp(487px,36.7vw,683px);padding-block:clamp(44px,4.4vw,80px)}
+.copy{position:relative;width:39%;z-index:2;pointer-events:none}
+.copy>*{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:13px;font-size:clamp(10px,.81vw,13px);font-weight:800;letter-spacing:.125em;line-height:1.45;text-transform:uppercase;color:var(--blue)}
+.stripes{display:block;width:35px;height:13px;background:repeating-linear-gradient(90deg,var(--red) 0 5px,transparent 5px 9px);transform:skewX(-24deg);flex:none;margin-left:3px}
+h1{font-size:clamp(83px,8.02vw,146px);font-weight:800;letter-spacing:-.053em;line-height:.84;margin:clamp(34px,2.4vw,48px) 0 17px -.045em}
+h1 span{color:var(--blue);display:block;letter-spacing:-.047em}
+.lede{font-size:clamp(17px,1.37vw,23px);line-height:1.45;color:#314772;max-width:21em;letter-spacing:-.008em}
+.go{display:inline-flex;align-items:center;gap:22px;background:var(--blue);color:white;font-weight:600;padding:14px 21px 13px;margin-top:29px;transition:background .2s}
+.go:hover{color:white;background:#163890}
+.go .lineicon{width:19px}
+.go:focus-visible{outline-color:#163890}
+.art{position:absolute;width:71%;height:100%;top:0;right:-4.3%;display:grid;align-items:center;z-index:0;pointer-events:none;mask-image:linear-gradient(to right,transparent 0,#000 13%)}
+.plan{display:block;width:100%;height:auto;overflow:visible;transform:translateY(-6%);font-family:var(--mono)}
+.plan .pier{font-family:var(--sans)}
+.plan .standID{font-weight:700;font-size:17px;letter-spacing:1px}
+.plan .closed .active,.plan .open .shut{display:none}
+.plan .open .standID{fill:#204298}
+.plan .closed .standID{fill:#ad3813}
+.plan .open .fillCap{fill:#ecf8ff}.plan .closed .fillCap{fill:#ffd3a9}
+.art:after{content:"";position:absolute;inset:auto -30% -2px -5%;height:26%;background:transparent;z-index:3}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#e1f2ff 0%,#e1f2ffef 10%,#e1f2ff00 31%);z-index:1;pointer-events:none}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:linear-gradient(104deg,var(--blue) 0 16%,var(--red) 16% 22%,#bed6ee 22%);z-index:4}
+.caption{position:absolute;right:0;bottom:34px;z-index:3;display:flex;gap:24px;align-items:center;line-height:1.2}
+.note{min-width:250px}
+.note .eyebrow{display:block;color:#35528e;font:600 11px/1.3 var(--mono);letter-spacing:.12em}
+.note strong{display:block;margin:7px 0 4px;font-size:21px;letter-spacing:-.026em;line-height:1.2}
+.note .phaseText{font-size:15px;color:#263d69}
+.stepper{display:flex;align-items:center;gap:13px}
+.stepper button,.exit{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #728fbe;background:#e5f5ff99}
+.stepper button:hover,.exit:hover{color:#fff;background:var(--blue);border-color:var(--blue)}
+.count{font-family:var(--mono);font-size:12px;letter-spacing:.045em}
+#files{padding-top:55px;padding-bottom:80px;min-height:72vh}
+.indexTop{gap:35px;margin-bottom:26px;align-items:center}
+h2{font-size:clamp(36px,3vw,52px);letter-spacing:-.053em;font-weight:800;line-height:1.1}
+.countItems{color:var(--blue);font:500 .42em var(--mono);vertical-align:super;letter-spacing:0;margin-left:12px}
+.search{display:flex;align-items:center;gap:13px;width:min(42%,485px);padding-bottom:4px;border-bottom:1.5px solid var(--blue)}
+.search:focus-within{box-shadow:0 2px 0 var(--blue)}
+.search input{color:var(--ink);padding:8px 0;appearance:none;min-width:0;flex-grow:1;font-size:17px;background:transparent;border:none;outline:none}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#53657f}
+#clear{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0}
+kbd{font:16px var(--mono);padding:3px 8px 2px;color:#476083;background:#eef4fc;border:1px solid #c8d5e7;border-radius:3px}
+.filters{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:0 24px;flex-wrap:wrap}
+.tabs{display:flex;align-items:center;gap:0 clamp(18px,2.3vw,40px);flex-wrap:wrap;justify-content:flex-start}
+.tabs button,.format select{font-weight:600;position:relative;font-size:16px;color:var(--muted);padding:12px 0 15px;white-space:nowrap}
+.tabs button:hover,.tabs [aria-pressed=true]{color:var(--blue)}
+.tabs [aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--red)}
+.format{position:relative;display:flex;align-items:center;gap:10px;color:var(--blue)}
+.format select{appearance:none;background:transparent;color:var(--blue);padding-right:28px}
+.format svg{width:16px;height:16px;position:absolute;right:0;pointer-events:none}
+.format .filtericon{left:0}
+#empty{padding:50px 0 65px}
+#empty p{margin:10px 0 0;color:var(--muted)}
+#empty h3{font-size:26px}
+.row{position:relative;display:grid;width:100%;grid-template-columns:33px 98px minmax(0,1fr) auto 40px;gap:16px 28px;align-items:center;padding:23px 0;border-bottom:1px solid var(--line)}
+.row .id{color:#527099;font:13px var(--mono);letter-spacing:.06em;text-align:left}
+.thumb{width:98px;height:78px;display:flex;align-items:center;justify-content:center;background:#f0f6ff}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.thumb.reversed{background:#19336a}
+.row .name{font-weight:800;font-size:clamp(20px,1.7vw,29px);letter-spacing:-.03em;display:block}
+.row .summary{display:block;color:var(--muted);font-size:15px;max-width:57em;margin-top:3px}
+.row .types{font:13px/1.55 var(--mono);color:#3556a4;letter-spacing:.02em;white-space:nowrap}
+.row .goicon{display:flex;color:var(--blue);justify-content:flex-end}
+.row:hover .name{color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.row:hover .goicon{color:var(--red)}
+#bottom{position:relative;isolation:isolate;color:white;background:#102454;overflow:hidden}
+#bottom>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:76% 40%;z-index:-2}
+#bottom:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(93deg,#0b1e50e8,transparent 71%)}
+#bottom>.bound{padding:53px 0}
+#bottom .logo{width:143px}
+#bottom p{font-size:14px;line-height:1.3;margin:12px 0 23px;color:#ecf7ff}
+#bottom a{display:inline-flex;align-items:center;gap:14px}
+#bottom a:hover{color:#fff;text-decoration:underline}
+body:has(dialog[open]){overflow:hidden}
+dialog{padding:0;margin:auto;max-width:none;width:min(95vw,1170px);max-height:95vh;max-height:95dvh;border:none;background:#fff;color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#06173bbf}
+.exit{position:absolute;right:18px;top:17px;background:white;z-index:4;border:1px solid #d4e1f0}
+.content{display:grid;grid-template-columns:1.3fr 1fr}
+.visual{display:grid;place-items:center;background:#e4f2ff;min-height:min(670px,75vh);padding:44px 32px;min-width:0}
+.visual.dark{background:var(--ink)}
+.zoom{display:grid;place-items:center;width:100%;max-height:71vh;overflow:auto;cursor:zoom-in}
+.zoom img{max-height:70vh;display:block;max-width:100%;object-fit:contain}
+.zoom.full{display:block;cursor:zoom-out}
+.zoom.full img{width:max(800px,155%);max-height:none;max-width:none}
+.side{padding:87px clamp(27px,3.8vw,68px) 55px;align-self:center}
+.side h2{font-size:clamp(31px,3vw,45px);margin:18px 0 14px}
+.side>p:not(.eyebrow){color:var(--muted);font-size:16px}
+#links{margin:27px 0 16px;border-top:1px solid var(--line)}
+.download{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:16px 0;color:var(--blue);border-bottom:1px solid var(--line);font-weight:600;line-height:1.3}
+.download small{font:12px var(--mono);color:var(--muted);margin-left:auto}
+.download:hover{text-decoration:underline}
+.next{display:inline-flex;gap:14px;align-items:center;font-size:14px;color:var(--ink);padding:10px 0}
+#study{width:min(910px,94vw);padding:clamp(28px,5vw,80px);background:#eff8ff}
+#study .eyebrow{padding-right:46px}
+#study h2{margin:18px 0}
+#study .studyText{font-size:17px;max-width:39em;line-height:1.5}
+#study .steps{margin:25px 0 20px;border-top:1px solid #a9c2e0}
+#study .steps button{position:relative;display:grid;width:100%;grid-template-columns:.5fr 1fr 1.7fr auto;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid #a9c2e0}
+#study .steps strong{font:600 28px var(--mono);color:var(--blue)}
+#study .steps button[aria-pressed=true] strong{color:#bc3f13}
+#study .steps span{font-size:19px;font-weight:600}
+#study .steps button:hover span{text-decoration:underline}
+#study .steps .review{font-size:14px;color:var(--muted)}
+#study .footnote{font-size:14px;color:#415675}
+@media(min-width:1850px){.art{width:74%}}
+@media(max-width:1190px){.tabs{gap:0 20px}.copy{width:39%}.eyebrow{font-size:9.5px;letter-spacing:.1em}.lede{font-size:17px;max-width:19em}.art{width:72%;right:-6.1%}.caption{bottom:34px}.note{min-width:227px}.note strong{font-size:20px}}
+@media(max-width:990px){.heroBody{min-height:445px}.copy{width:41%}.eyebrow{font-size:9.3px;gap:9px}.stripes{width:25px}h1{font-size:77px;margin-top:27px}.lede{font-size:15.6px;max-width:17em}.art{width:72%;right:-7%}.caption{gap:15px;bottom:26px}.note{min-width:unset}.note strong{font-size:19px}.note .phaseText{font-size:14px}.note .eyebrow{font-size:10px}.stepper{gap:7px}.row{grid-template-columns:24px 80px minmax(0,1fr) auto 28px;gap:15px}.thumb{width:80px;height:68px}.tabs button,.format select{font-size:15px}.filters{gap:0 12px}.tabs{gap:0 16px}}
+@media(max-width:865px){.format{width:100%;border-top:1px solid var(--line)}.format select{width:100%;padding-block:11px}.filters{display:block}.tabs{justify-content:flex-start;gap:0 24px}.row{grid-template-columns:19px 70px minmax(0,1fr) 32px;gap:5px 15px}.row .id,.thumb,.row .goicon{grid-row:span 2}.thumb{width:70px}.row .types{grid-area:2/3;font-size:12px}.row .summary{font-size:14px}.copy{width:43%}.caption{right:-2%}.stepper .count{display:none}.art{width:73%;right:-8%}}
+@media(max-width:780px){
+.topbar>.bound{min-height:70px;gap:20px}.topbar .logo{width:103px}.topbar #menu{display:flex;padding:8px 2px}.topbar #menu .lineicon{width:26px;height:26px}
+nav{position:absolute;display:none;top:100%;padding:5px var(--edge) 15px;left:0;right:0;background:white;box-shadow:0 14px 20px #061b451a}
+nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}nav button{border-top:1px solid var(--line);padding:15px 0!important}
+.topbar .searchLink{margin-left:auto;padding:8px}.searchLink span,.searchLink:before{display:none}
+.content{display:block}.exit{position:sticky;right:10px;top:10px;float:right;margin:10px 10px -54px -54px}.visual{padding:24px 32px;min-height:265px}.zoom,.zoom img{max-height:42vh}.side{padding:28px 26px 32px}.side .eyebrow{font-size:11px}#study .exit{position:absolute;margin:0;right:12px;top:12px}#study .steps span{font-size:16px}#study .steps strong{font-size:22px}.search{width:50%}
+}
+@media(max-width:745px){
+.heroBody{display:block;min-height:0;padding:39px 0 28px}
+.copy{width:100%}.eyebrow{font-size:10px;letter-spacing:.12em}.copy .stripes{width:26px}.copy .lede{max-width:30em;margin-top:9px}
+h1{font-size:clamp(42px,11.9vw,79px);margin:22px 0 7px}h1 span{display:inline;letter-spacing:-.052em}
+.copy .go{display:none}
+.art{position:relative;width:112%;margin:22px -6% -12px;right:auto;height:auto;mask-image:linear-gradient(to bottom,transparent,#000 17% 82%, transparent)}
+.plan{width:100%;transform:translateY(0)}
+.hero:before{background:linear-gradient(0deg,#e1f2ff 0%,#e1f2ffe8 12%,#e1f2ff00 31%)}
+.caption{position:relative;bottom:auto;right:auto;width:100%;justify-content:space-between;gap:9px}
+.note .eyebrow{font-size:10px}.note strong{font-size:20px}.stepper .count{display:block}.note .phaseText{font-size:14px}
+#files{padding:36px 0 55px}.tabs{gap:0 16px;flex-wrap:wrap;padding:3px 0 8px}.tabs button{font-size:15px;padding-bottom:9px}.tabs [aria-pressed=true]:after{bottom:0}.indexTop{flex-wrap:wrap;gap:17px;margin-bottom:10px}.indexTop h2{font-size:34px}.search{width:100%}.search input{font-size:16px}.row{grid-template-columns:64px minmax(0,1fr) 20px;gap:7px 12px;padding-block:18px}.row .id{display:none}.row .types{grid-area:2/2}.thumb{width:64px}.row .name{font-size:20px}.row .summary{line-height:1.4}.row .goicon .lineicon{height:18px;width:18px}
+#study .steps button{grid-template-columns:37px 1fr auto;gap:2px 10px}#study .steps strong,#study .steps .lineicon{grid-row:span 2}#study .steps .review{grid-area:2/2}#study .studyText{font-size:16px}.go{margin-top:20px}
+#bottom>img{object-position:95% center}#bottom>.bound{padding:36px 0}#bottom .logo{width:102px}#bottom p{max-width:145px;font-size:13px}
+}
+@media(max-width:485px){.topbar>.bound{min-height:67px}.topbar .logo{width:94px}.heroBody{padding:31px 0 24px}.copy .lede{max-width:23em}.stepper .count{display:none}.note .eyebrow{font-size:9.5px}.note strong{font-size:18px}.note .phaseText{font-size:13px}.stepper{gap:8px}.eyebrow{font-size:9.3px;letter-spacing:.11em}.art{margin-top:16px}.visual{padding:32px 20px 22px}.exit{width:39px;height:39px}.side h2{font-size:31px}kbd{display:none}}
+@media(max-width:365px){:root{--edge:16px}.stepper button{width:39px;height:39px}.note strong{font-size:17px}.note .phaseText{font-size:12.3px}.copy .eyebrow{font-size:8.8px}.art{margin-bottom:0}.row .summary{font-size:13.5px}.row{grid-template-columns:54px minmax(0,1fr) 18px;column-gap:10px}.thumb{width:54px}.copy .lede{font-size:15px}}
+@media(max-width:550px){.tabs{gap:0 17px}.tabs button{font-size:14px;padding:10px 0 7px}.copy .lede{font-size:15.7px}}
+@media(max-width:400px){.tabs{gap:0 14px}}
+@media(min-width:746px){.caption:before{content:"";position:absolute;pointer-events:none;inset:-18px -20px -18px -31px;background:radial-gradient(ellipse at 39% 64%,#e2f3ff 30%,#e2f3ffee 57%,#e2f3ff00 80%);z-index:-1}}
+@media(min-width:1090px) and (max-width:1280px){.caption{bottom:22px}}
+@media(min-width:746px) and (max-width:838px){.copy .eyebrow{max-width:240px}.eyebrow{letter-spacing:.05em}}
+@media(min-width:746px){.art{box-sizing:content-box;padding-right:20vw;margin-right:-20vw;grid-template-columns:minmax(0,1fr);mask-image:linear-gradient(to right,transparent 0,#000 9%)}}
+@media(max-width:745px){.art{mask-image:linear-gradient(to bottom,transparent,#000 18% 80%,transparent);width:116%;margin-inline:-8%}}
+.row .summary,.row .name,.download span,.side h2,.side p{overflow-wrap:anywhere}
+.row .types{white-space:normal}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a href="#files" class="skip">Skip to the file index</a>
+<div style="display:flex;justify-content:space-between;align-items:center;color:#17346b;background:#eaf3ff;padding:10px 6%;font:600 15px Overpass,sans-serif"><a href="../../index.html" style="color:inherit">All designs</a><a href="../../index.html#Memorandum" style="color:inherit">Edit templates</a></div><header class="topbar">
+  <div class="bound flex">
+    <a href="#top" id="home" aria-label="AMP+ home"><img class="logo" src="../../Images/AMP-Logo.png" alt="AMP+ Airfield Management Partners Plus"></a>
+    <nav id="nav" aria-label="Site navigation">
+      <button id="indexLink">File index</button><button class="study" id="studyLink">Phasing study <i data-icon="out"></i></button><button id="brandLink">Brand assets</button>
+    </nav>
+    <button class="searchLink" id="searchLink" aria-label="Search files"><i data-icon="search"></i><span>Search</span></button>
+    <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><i data-icon="menu"></i></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="airTitle">
+  <div class="bound heroBody">
+    <div class="copy">
+      <p class="eyebrow"><span class="stripes" aria-hidden="true"></span>Airfield Management Partners Plus</p>
+      <h1 id="airTitle">Airside <span>library</span></h1>
+      <p class="lede">Templates, exhibits and brand files for airfield planning teams.</p>
+      <button class="go" id="browse">Browse files <i data-icon="down"></i></button>
+    </div>
+    <div class="art"><svg class="plan" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" role="img" aria-labelledby="planeLabel planeDesc" focusable="false">
+<title id="planeLabel">North apron stand plan</title>
+<desc id="planeDesc">Six aircraft stands along a terminal. The orange hatching shows two closed stands, with four still available.</desc>
+<defs>
+  <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 36V0H36" fill="none" stroke="#5ea4e0" stroke-width="1.1" opacity=".4"/></pattern>
+  <pattern id="hatched" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><rect width="10" height="10" fill="#ffe5ca"/><path d="M0 0V10" stroke="#ff9b57" stroke-width="4"/></pattern>
+  <pattern id="wall" width="9" height="6" patternUnits="userSpaceOnUse"><rect width="9" height="6" fill="#2544a5"/><path d="M1 3h6" stroke="#94f2ff" stroke-width="3"/></pattern>
+  <pattern id="terrace" width="72" height="27" patternUnits="userSpaceOnUse"><path d="M0 27V0H72" fill="none" stroke="#abc6ff" opacity=".5"/><path d="M6 7h59M6 10h59M6 13h59M6 16h59M6 19h59" stroke="#a9c8fa" opacity=".28"/></pattern>
+  <pattern id="lane" width="65" height="27" patternUnits="userSpaceOnUse"><path d="M0 14h32" stroke="#648cce" stroke-width="1.5"/></pattern>
+  <pattern id="zebra" width="18" height="4" patternUnits="userSpaceOnUse"><rect width="18" height="2" fill="#d8f4ff"/></pattern>
+  <pattern id="tick" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0v4m6-4v2" stroke="#184ba3"/></pattern>
+  <pattern id="seams" width="71" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H71" stroke="#73b5d7" fill="none" stroke-width=".7"/></pattern>
+  <path id="cross" d="M-8 0H8M0 -8V8" stroke="#3058ab" stroke-width="1"/>
+  <g id="bridge">
+    <path d="M0 111V158L33 200" stroke="#1b3d99" fill="none" stroke-width="11"/>
+    <path d="M0 111V158L33 200" stroke="#90c9fc" fill="none" stroke-width="8.5"/>
+    <path d="M0 114V155M2 160L32 198" stroke="#e8f7ff" fill="none" stroke-width="7" stroke-dasharray="2 2"/>
+    <circle cy="157" r="8" fill="#4d80cd" stroke="#244eaa"/><circle cy="157" r="4" fill="#feffff"/>
+    <path d="m26 194v13h15v-13Z" fill="#4371cf" stroke="#244eaa"/>
+    <path d="M26 198h12m-12 4h12" stroke="#b5e8ff"/>
+  </g>
+  <g id="wing">
+    <path fill="#2047aa" d="M-21 -7V-18q0-2 3-2h6q3 0 3 2v15l-2 5h-8zM-17 -18h6v-2h-6z"/>
+    <path d="M-19 -17h8m-4 3v9" fill="none" stroke="#8cd0f8" stroke-width=".8"/>
+    <path fill="#345dd0" stroke="#224db0" stroke-width=".85" d="M-5 -17L-57 9l-6-3 2.2 7 38-4L-5 12Z"/>
+    <path fill="#1c47a8" d="M-8 -8L-50 9l-7 1 35-4 14 3z"/>
+    <path d="M-9 -14l-44 23m44-2L-22 5l-33 6m34-12v10m-13-5v6m-12-2v4" fill="none" stroke="#9fdbff" stroke-width=".8"/>
+    <path d="M-20 8l2 6m-13-5 1 6m-13-5 1 5M-51 11l.5 4" stroke="#1c46a1" stroke-width="2"/>
+    <path fill="#2d58ba" stroke="#213d8e" stroke-width=".8" d="M-3 43l-20 11-1 4.7L-2 54Z"/>
+    <path d="M-5 51l-16 5" fill="none" stroke="#a0daff"/>
+  </g>
+  <g id="aircraft">
+    <use href="#wing"/><use href="#wing" transform="scale(-1 1)"/>
+    <path d="M0 -69C-4 -69-7 -61-7 -52V20Q-7 45 0 68Q7 45 7 20V-52C7-61 4-69 0-69Z" fill="#325fd0" stroke="#1941a7" stroke-width="1.2"/>
+    <path d="M-5 -57Q0 -62 5 -57M-5 -54h10M-5 36h10M-5 -45h10" fill="none" stroke="#c8ebff" stroke-width="1.3"/>
+    <path d="M-5 -41v74M5 -41v74" stroke="#b5e8ff" stroke-width="1" stroke-dasharray="1 1.7"/>
+    <path d="M0 -50V21" stroke="#82c3ff" stroke-width=".7"/>
+    <path d="M0 24L-2 58l2 12 2-12z" fill="#142f80"/>
+    <path d="M-1 50v13" stroke="#a3dcff" stroke-width=".8"/>
+  </g>
+  <g id="ramp">
+    <rect x="-71" y="155" width="142" height="192" fill="#f3fcff" stroke="#8db7e0" stroke-width="1"/>
+    <path d="M-71 346v-92l18-11v-41l16-34h74l16 34v41l18 11v92" fill="#b5defa" fill-opacity=".5" stroke="#85b6dc"/>
+    <path d="M-64 340h41m46 0h41M-70 241v-61l15-19h25M70 241v-61l-15-19H30" fill="none" stroke="#6195cc" stroke-width="1.3"/>
+    <path d="M0 171v231m-8-215h16m-8-8v-6" fill="none" stroke="#e49536" stroke-width="1.9"/>
+    <path d="M-62 235v-22l9-15M62 235v-22l-9-15" fill="none" stroke="#8db4d2" stroke-width="1" stroke-dasharray="4 4"/>
+    <path d="M-68 320h20m-20-4h14m106 0h15m-15 4h15" stroke="#6ba0cf" stroke-width="1.1"/>
+    <path d="M-71 352v14m142-14v14m-142-8H71" fill="none" stroke="#4676b7" stroke-width=".85"/>
+    <rect x="-67" y="165" width="16" height="13" fill="#abc9eb" stroke="#7c9dd6"/>
+    <rect x="47" y="165" width="17" height="8" fill="#e3f8ff" stroke="#638ec6"/>
+    <path d="M-61 170h6m-6 3h6m110 2h7m-7 3h7m-60-2h10" fill="none" stroke="#4e85b5"/>
+  </g>
+  <g id="active">
+    <use href="#bridge" x="-43"/>
+    <use href="#aircraft" x="0" y="254"/>
+  </g>
+  <g id="shut">
+    <rect x="-70" y="155" width="140" height="192" fill="url(#hatched)" stroke="#e8490d" stroke-width="2"/>
+    <path d="M-28 221l56 56m0-56l-56 56" stroke="#fff6ed" stroke-width="16" fill="none"/>
+    <path d="M-28 221l56 56m0-56l-56 56" stroke="#f04d23" stroke-width="11" fill="none"/>
+    <path d="M-43 110v38l18 12h28" fill="none" stroke="#204ba8" stroke-width="11"/>
+    <path d="M-43 110v38l18 12h28" fill="none" stroke="#85b6dd" stroke-width="8"/>
+    <circle cx="-43" cy="147" r="7" fill="#dbefff" stroke="#204ba8"/>
+    <path d="M-45 337h90" stroke="#dd3c08" stroke-width="3.2" stroke-dasharray="5 3"/>
+  </g>
+  <g id="jetdock">
+    <rect x="-56" y="67" width="28" height="49" fill="#4678d6" stroke="#abd7ff" stroke-width="1.2"/>
+    <path d="M-50 79h16m-16 5h16m-16 5h16m-16 5h16m-16 5h16" stroke="#8cc3f4" stroke-width="2"/>
+    <path d="M-62 66h40m-40-4h40" stroke="#fff" stroke-width="1.5"/>
+    <path d="M-70 106v-32h5v32m86 0V74h18v32m7 0V74h18v32" fill="none" stroke="#80b6ff" stroke-width=".75"/>
+    <path d="M-70 141h15m119 0h-10m-120-7l5 4-5 4" fill="none" stroke="#3d68c0" stroke-width="1"/>
+  </g>
+</defs>
+<g transform="rotate(-15 520 268)">
+  <rect x="-160" y="-250" width="1600" height="1100" fill="url(#grid)"/>
+  <!-- Main terminal and roof -->
+  <path d="M84 113v-89l40-45h157v-160h205V-21h255V-276h209v255h179v134Z" fill="#3c64d3" stroke="#2042ac" stroke-width="2.5"/>
+  <path d="M108 21l22-26h174v-180h161V-5h291v-218h169V-5h209v57H108Z" fill="url(#terrace)" stroke="#91d8ff"/>
+  <path d="M123 15h739M278 14v38m201-38v38m234-38v38M84 109h1060M84 65h1060" fill="none" stroke="#a1c9ff" stroke-width="1"/>
+  <path d="M130 55h910m-915 6h920" stroke="#244bae" stroke-width="2"/>
+  <rect x="328" y="-888" width="117" height="913" fill="#5d8aee" stroke="#c7eeff"/>
+  <rect x="780" y="-888" width="117" height="913" fill="#5d8aee" stroke="#c7eeff"/>
+  <path d="M339 -860v875h94v-875M791 -860v875h94v-875" stroke="#b4d8fd" stroke-width="1" fill="url(#terrace)"/>
+  <rect x="84" y="108" width="1045" height="7" fill="url(#wall)"/>
+  <path d="M40 149V12q0-40 40-53h152v-790M51 149V12q0-32 32-42h160v-790" stroke="#6b96cc" stroke-width="1.2" fill="none"/>
+  <path d="M261 -100v87H83L67 6v111M528 -25v-820M536 -25v-820M706 -25v-820" stroke="#6895cb" stroke-width="1.1" fill="none" stroke-dasharray="6 6"/>
+  <text class="pier" x="182" y="41" fill="#fff" font-size="15" letter-spacing="3.5" font-weight="600">NORTH PIER</text>
+  <path d="M517 35h118m-4-4 4 4-4 4" stroke="#d7f2ff" stroke-width="1.3" fill="none"/>
+  <rect x="111" y="116" height="37" width="1104" fill="#d6e8fb" stroke="#639bdc"/>
+  <rect x="111" y="118" height="29" width="1024" fill="url(#lane)"/>
+  <rect x="91" y="118" width="17" height="34" fill="url(#zebra)"/>
+  <rect x="948" y="118" width="17" height="34" fill="url(#zebra)"/>
+  <!-- Apron, pavements and service lanes -->
+  <path d="M84 154h1100v372H284A200 200 0 0 1 84 326Z" fill="#cae3fa" fill-opacity=".85" stroke="#649bd0" stroke-width="1.2"/>
+  <rect x="86" y="154" height="369" width="1130" fill="url(#seams)"/>
+  <path d="M-123 124V315A207 207 0 0 0 84 522H1200M56 165v153a143 143 0 0 0 143 143h1065M72 163v151a133 133 0 0 0 133 133h1162" fill="none" stroke="#548ed1" stroke-width="1.4"/>
+  <path d="M-85 136V294A212 212 0 0 0 127 506H1234M-41 146V307A179 179 0 0 0 138 486H1226" stroke="#689ad4" stroke-width="1" fill="none" stroke-dasharray="8 7"/>
+  <path d="M-20 159V315A163 163 0 0 0 143 478H1346" stroke="#ffc05b" stroke-width="5" fill="none"/>
+  <path d="M-20 159V315A163 163 0 0 0 143 478H1346" stroke="#e86524" stroke-width="1.7" fill="none"/>
+  <path d="M90 155v138a145 145 0 0 0 145 145h835m-963-233v98a115 115 0 0 0 115 115h907" fill="none" stroke="#6296cf" stroke-width="1.1"/>
+  <path d="M911 -199v47m5 715h390m-419 0h17v-18m12 23v376m12-381v392m82-392v244" fill="none" stroke="#6389b9" stroke-width="1.1"/>
+  <path d="M978 124v226a128 128 0 0 1-128 128m209-355v229a126 126 0 0 0 126 126" fill="none" stroke="#e28731" stroke-width="2.1"/>
+  <path d="M954 151v181a106 106 0 0 1-106 106m236-295v183a108 108 0 0 0 108 108M958 383L1135 205" fill="none" stroke="#558dcf" stroke-width="1.3"/>
+  <rect x="111" y="375" width="793" height="14" fill="url(#tick)"/>
+  <rect x="203" y="504" width="700" height="14" fill="url(#tick)"/>
+  <g class="stand" transform="translate(174 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">01</text>
+</g><g class="stand" transform="translate(316 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">02</text>
+</g><g class="stand" transform="translate(458 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">03</text>
+</g><g class="stand" transform="translate(600 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">04</text>
+</g><g class="stand" transform="translate(742 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">05</text>
+</g><g class="stand" transform="translate(884 0)">
+ <use href="#ramp"/><use href="#jetdock"/>
+ <path d="M0 393v12a73 73 0 0 0 73 73" fill="none" stroke="#e77b26" stroke-width="2"/>
+ <use class="active" href="#active"/><use class="shut" href="#shut"/>
+ <rect class="fillCap" x="-23" y="341" width="46" height="28" rx="3"/>
+ <text class="standID" y="361" text-anchor="middle">06</text>
+</g>
+  <path d="M-27 201l7 8 7-8m45 227 10 1-2-9m196 65 9-7-9-7m294 14 9-7-9-7m314 14 9-7-9-7" stroke="#e5701d" stroke-width="3" fill="none"/>
+  <g fill="#1e528d" font-size="13" letter-spacing="2"><text x="318" y="469">APRON TAXILANE</text><text x="627" y="469">T1</text></g>
+  <use href="#cross" x="18" y="29"/><use href="#cross" x="19" y="338"/><use href="#cross" x="1067" y="535"/><use href="#cross" x="929" y="550"/>
+</g>
+</svg>
+</div>
+    <div class="caption">
+      <div class="note">
+        <p class="eyebrow">Illustrative project</p>
+        <strong>North apron renewal</strong>
+        <p id="phaseText" class="phaseText" role="status"></p>
+      </div>
+      <div class="stepper">
+        <button id="phasePrev" aria-label="Show previous phase"><i data-icon="left"></i></button>
+        <span class="count" id="phaseCount"></span>
+        <button id="phaseNext" aria-label="Show next phase"><i data-icon="right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="files" class="bound" aria-labelledby="fileTitle">
+  <div class="indexTop flex">
+    <h2 id="fileTitle" tabindex="-1">File index<span class="countItems" id="qty"></span></h2>
+    <div class="search"><i data-icon="search"></i><input id="q" type="search" aria-label="Search the file index" placeholder="Search by title, topic or format" autocomplete="off"><kbd id="key" aria-hidden="true">/</kbd><button hidden id="clear" aria-label="Clear search"><i data-icon="x"></i></button></div>
+  </div>
+  <div class="filters">
+    <div id="tabs" class="tabs" role="group" aria-label="Filter by collection"></div>
+    <label class="format"><span class="sr">Filter by file type</span><select id="format"><option value="">All formats</option></select><i data-icon="chevron"></i></label>
+  </div>
+  <span class="sr" role="status" id="result"></span>
+  <div id="rows"></div>
+  <div id="empty" hidden><h3>No matching files</h3><p>Try another word or clear the filters.</p><button class="go" id="reset">Clear all filters <i data-icon="right"></i></button></div>
+</section>
+</main>
+<footer id="bottom">
+  <img alt="" src="../../Images/AMP-Tower.jpg">
+  <div class="bound">
+    <img class="logo" alt="AMP+ Airfield Management Partners Plus" src="../../Images/AMP-Logo-Reverse.png">
+    <p>AMP+ template collection</p>
+    <a href="#top">Back to top <i data-icon="up"></i></a>
+  </div>
+</footer>
+<dialog id="study" aria-labelledby="studyTitle">
+  <button class="exit" aria-label="Close study"><i data-icon="x"></i></button>
+  <p class="eyebrow"><span class="stripes"></span>Fictional project</p>
+  <h2 id="studyTitle">North apron renewal</h2>
+  <p class="studyText">Lakeview Regional Airport is comparing ways to renew six aircraft stands. The proposed six-week plan closes one pair at a time. Four stands stay available, enough for the assumed peak demand with no spare capacity.</p>
+  <div class="steps" id="steps" role="group" aria-label="Select a phase to view on the apron plan"></div>
+  <p class="footnote">Select a phase to see its closure limits. This illustration is for discussion only. Do not use it for airfield operations or construction.</p>
+  <button class="go" id="briefing">Open the project briefing <i data-icon="out"></i></button>
+</dialog>
+<dialog id="preview" aria-labelledby="docTitle">
+  <button class="exit" aria-label="Close preview"><i data-icon="x"></i></button>
+  <div class="content">
+    <div class="visual"><button class="zoom" aria-label="Zoom preview" aria-pressed="false"><img alt="" id="photo"></button></div>
+    <div class="side">
+      <p class="eyebrow"><span class="stripes"></span><span id="kind"></span></p>
+      <h2 id="docTitle"></h2>
+      <p id="summary"></p>
+      <div id="links"></div>
+      <p class="sr" id="position" role="status"></p>
+      <button class="next" id="nextFile">Next resource <i data-icon="right"></i></button>
+    </div>
+  </div>
+</dialog>
+<noscript>Enable JavaScript to browse and preview these resources.</noscript>
+<script>const resources=[{"key":"Memorandum","title":"Memorandum","group":"Word","desc":"Prepare a one-page memo with a decision, supporting evidence and next steps.","preview":"../../web/previews/Airside-Word-AMP-Memorandum.jpg","files":[{"name":"AMP-Memorandum.docx","url":"../../Airside/Word/AMP-Memorandum.docx","label":"Worked example","ext":"DOCX"},{"name":"Memorandum","url":"../../edit.html?id=Airside-Memorandum&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Memorandum.dotx","url":"../../Airside/Word/AMP-Memorandum.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Memorandum.pdf","url":"../../Airside/Word/AMP-Memorandum.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Letterhead","title":"Project letterhead","group":"Word","desc":"A complete sample letter with five editable contact lines.","preview":"../../web/previews/Airside-Word-AMP-Letterhead.jpg","files":[{"name":"AMP-Letterhead.docx","url":"../../Airside/Word/AMP-Letterhead.docx","label":"Worked example","ext":"DOCX"},{"name":"Project letterhead","url":"../../edit.html?id=Airside-Letterhead&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Letterhead.dotx","url":"../../Airside/Word/AMP-Letterhead.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Letterhead.pdf","url":"../../Airside/Word/AMP-Letterhead.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Project-Brief","title":"Project brief","group":"Word","desc":"Compare three construction sequences for the north apron.","preview":"../../web/previews/Airside-Word-AMP-Project-Brief.jpg","files":[{"name":"AMP-Project-Brief.docx","url":"../../Airside/Word/AMP-Project-Brief.docx","label":"Worked example","ext":"DOCX"},{"name":"Project brief","url":"../../edit.html?id=Airside-Project-Brief&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Project-Brief.dotx","url":"../../Airside/Word/AMP-Project-Brief.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Project-Brief.pdf","url":"../../Airside/Word/AMP-Project-Brief.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Meeting-Agenda","title":"Meeting agenda","group":"Word","desc":"Plan the one-hour workshop and record who will lead each discussion.","preview":"../../web/previews/Airside-Word-AMP-Meeting-Agenda.jpg","files":[{"name":"AMP-Meeting-Agenda.docx","url":"../../Airside/Word/AMP-Meeting-Agenda.docx","label":"Worked example","ext":"DOCX"},{"name":"Meeting agenda","url":"../../edit.html?id=Airside-Meeting-Agenda&kind=dotx","label":"Edit a copy","ext":"DOTX","live":true},{"name":"AMP-Meeting-Agenda.dotx","url":"../../Airside/Word/AMP-Meeting-Agenda.dotx","label":"Word template","ext":"DOTX"},{"name":"AMP-Meeting-Agenda.pdf","url":"../../Airside/Word/AMP-Meeting-Agenda.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Briefing","title":"Executive briefing","group":"PowerPoint","desc":"Five slides on stand availability, cost and the July 2 design decision.","preview":"../../web/previews/Airside-PowerPoint-AMP-Briefing.jpg","files":[{"name":"AMP-Briefing.pptx","url":"../../Airside/PowerPoint/AMP-Briefing.pptx","label":"Edit slides","ext":"PPTX"},{"name":"Executive briefing","url":"../../edit.html?id=Airside-Briefing&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Briefing.potx","url":"../../Airside/PowerPoint/AMP-Briefing.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Briefing.pdf","url":"../../Airside/PowerPoint/AMP-Briefing.pdf","label":"View all slides","ext":"PDF"}]},{"key":"Tabloid-Exhibit","title":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Edit the text and artwork on a native landscape tabloid sheet.","preview":"../../web/previews/Airside-Exhibits-AMP-Tabloid-Exhibit.jpg","files":[{"name":"AMP-Tabloid-Exhibit.pptx","url":"../../Airside/Exhibits/AMP-Tabloid-Exhibit.pptx","label":"Editable exhibit","ext":"PPTX"},{"name":"PowerPoint exhibit \u00b7 11 \u00d7 17 in","url":"../../edit.html?id=Airside-Tabloid-Exhibit&kind=potx","label":"Edit a copy","ext":"POTX","live":true},{"name":"AMP-Tabloid-Exhibit.potx","url":"../../Airside/Exhibits/AMP-Tabloid-Exhibit.potx","label":"Slide template","ext":"POTX"},{"name":"AMP-Tabloid-Exhibit.pdf","url":"../../Airside/Exhibits/AMP-Tabloid-Exhibit.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Photo-Study","title":"Photo exhibit \u00b7 11 \u00d7 17 in","group":"Exhibits","desc":"Match each closed pair of stands to the apron photographs.","preview":"../../web/previews/Airside-Exhibits-AMP-Photo-Study.jpg","files":[{"name":"AMP-Photo-Study.html","url":"../../Airside/Exhibits/AMP-Photo-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Photo-Study.html","url":"../../Airside/Exhibits/AMP-Photo-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Photo-Study.pdf","url":"../../Airside/Exhibits/AMP-Photo-Study.pdf","label":"Tabloid proof","ext":"PDF"}]},{"key":"Decision","title":"Decision memo","group":"PDF","desc":"Record the cost of keeping four stands available and the decision requested.","preview":"../../web/previews/Airside-PDF-AMP-Decision.jpg","files":[{"name":"AMP-Decision.pdf","url":"../../Airside/PDF/AMP-Decision.pdf","label":"Worked example","ext":"PDF"},{"name":"Decision memo","url":"../../edit.html?id=Airside-Decision&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Decision-Form.pdf","url":"../../Airside/PDF/AMP-Decision-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Agenda","title":"Workshop agenda","group":"PDF","desc":"Schedule a one-hour review of demand, stand closures and next steps.","preview":"../../web/previews/Airside-PDF-AMP-Agenda.jpg","files":[{"name":"AMP-Agenda.pdf","url":"../../Airside/PDF/AMP-Agenda.pdf","label":"Worked example","ext":"PDF"},{"name":"Workshop agenda","url":"../../edit.html?id=Airside-Agenda&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Agenda-Form.pdf","url":"../../Airside/PDF/AMP-Agenda-Form.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Workshop","title":"Workshop invitation","group":"Brand","desc":"A letter-size poster for June 25. Import the PDF into Adobe Express.","preview":"../../web/previews/Airside-Adobe-Express-AMP-Workshop.jpg","files":[{"name":"AMP-Workshop.pdf","url":"../../Airside/Adobe-Express/AMP-Workshop.pdf","label":"Import PDF","ext":"PDF"},{"name":"AMP-Workshop.png","url":"../../Airside/Adobe-Express/AMP-Workshop.png","label":"Image proof","ext":"PNG"}]},{"key":"Review-Request","title":"Review request","group":"Email","desc":"Ask operations to confirm peak demand before June 23.","preview":"../../web/previews/Airside-Email-AMP-Review-Request.jpg","files":[{"name":"AMP-Review-Request.html","url":"../../Airside/Email/AMP-Review-Request.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Review-Request.html","url":"../../Airside/Email/AMP-Review-Request.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Review-Request.txt","url":"../../Airside/Email/AMP-Review-Request.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Review-Request.pdf","url":"../../Airside/Email/AMP-Review-Request.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Workshop-Follow-Up","title":"Workshop follow-up","group":"Email","desc":"Send an action list after the June 25 workshop.","preview":"../../web/previews/Airside-Email-AMP-Workshop-Follow-Up.jpg","files":[{"name":"AMP-Workshop-Follow-Up.html","url":"../../Airside/Email/AMP-Workshop-Follow-Up.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Workshop-Follow-Up.html","url":"../../Airside/Email/AMP-Workshop-Follow-Up.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Workshop-Follow-Up.txt","url":"../../Airside/Email/AMP-Workshop-Follow-Up.txt","label":"Plain text","ext":"TXT"},{"name":"AMP-Workshop-Follow-Up.pdf","url":"../../Airside/Email/AMP-Workshop-Follow-Up.pdf","label":"Print proof","ext":"PDF"}]},{"key":"Brand-Guide","title":"Design notes","group":"Brand","desc":"Color, typography, examples from airports and SharePoint guidance.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"AMP-Design-Notes.pdf","url":"../../Guide/AMP-Design-Notes.pdf","label":"Read guide","ext":"PDF"}]},{"key":"Logo","title":"AMP+ logo","group":"Brand","desc":"Transparent full-color mark with aircraft and tagline for light backgrounds.","preview":"../../Images/AMP-Logo.png","files":[{"name":"AMP-Logo.png","url":"../../Images/AMP-Logo.png","label":"Compact logo","ext":"PNG"},{"name":"AMP-Logo-Original.png","url":"../../Images/AMP-Logo-Original.png","label":"Original artwork","ext":"PNG"}]},{"key":"Logo-Reverse","title":"AMP+ reverse logo","group":"Brand","desc":"White lettering and the orange plus for use on dark backgrounds.","preview":"../../Images/AMP-Logo-Reverse.png","files":[{"name":"AMP-Logo-Reverse.png","url":"../../Images/AMP-Logo-Reverse.png","label":"Reverse logo","ext":"PNG"}]},{"key":"Tower","title":"Runway at dusk","group":"Brand","desc":"A jet climbs past the control tower above a reflective airfield.","preview":"../../Images/AMP-Tower.jpg","files":[{"name":"AMP-Tower.jpg","url":"../../Images/AMP-Tower.jpg","label":"Download image","ext":"JPG"},{"name":"AMP-Tower-Previous.jpg","url":"../../Guide/Reference/AMP-Tower-Previous.jpg","label":"Earlier panorama","ext":"JPG"}]},{"key":"Apron","title":"Apron from above","group":"Brand","desc":"Overhead view of the aircraft and stand markings.","preview":"../../Images/AMP-Apron.jpg","files":[{"name":"AMP-Apron.jpg","url":"../../Images/AMP-Apron.jpg","label":"Download image","ext":"JPG"}]},{"key":"Field-Team","title":"Field team","group":"Brand","desc":"A project team reviews a drawing on the apron.","preview":"../../Images/AMP-Field-Team.jpg","files":[{"name":"AMP-Field-Team.jpg","url":"../../Images/AMP-Field-Team.jpg","label":"Download image","ext":"JPG"}]},{"key":"Aircraft","title":"Aircraft at twilight","group":"Brand","desc":"A close view of a parked aircraft at sunset.","preview":"../../Images/AMP-Aircraft.jpg","files":[{"name":"AMP-Aircraft.jpg","url":"../../Images/AMP-Aircraft.jpg","label":"Download image","ext":"JPG"}]},{"key":"Brand-Folder","title":"Presentation folder","group":"Brand","desc":"Stationery and the AMP+ brand in use.","preview":"../../Images/AMP-Brand-Folder.jpg","files":[{"name":"AMP-Brand-Folder.jpg","url":"../../Images/AMP-Brand-Folder.jpg","label":"Download image","ext":"JPG"}]},{"key":"Phasing-Study","title":"Apron phasing study","group":"Library","desc":"Explore stand closures and compare capacity across the three sequences.","preview":"../../web/previews/Library-Planning-AMP-Phasing-Study-Example.jpg","files":[{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Open interactive tool","ext":"HTML","live":true},{"name":"AMP-Phasing-Study.html","url":"../../Library/Planning/AMP-Phasing-Study.html","label":"Save HTML","ext":"HTML"},{"name":"AMP-Phasing-Study-Example.pdf","url":"../../Library/Planning/AMP-Phasing-Study-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Apron phasing study","url":"../../edit.html?id=Shared-Phasing-Study&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Phasing-Study.pdf","url":"../../Library/Planning/AMP-Phasing-Study.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Project-Intake","title":"Project intake","group":"Library","desc":"Define the problem, the desired result and the constraints.","preview":"../../web/previews/Library-Planning-AMP-Project-Intake-Example.jpg","files":[{"name":"AMP-Project-Intake-Example.pdf","url":"../../Library/Planning/AMP-Project-Intake-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Project intake","url":"../../edit.html?id=Shared-Project-Intake&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Intake.pdf","url":"../../Library/Planning/AMP-Project-Intake.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Exhibit-Register","title":"Exhibit register","group":"Library","desc":"Track drawings, revisions and issue dates in one record.","preview":"../../web/previews/Library-Planning-AMP-Exhibit-Register-Example.jpg","files":[{"name":"AMP-Exhibit-Register-Example.pdf","url":"../../Library/Planning/AMP-Exhibit-Register-Example.pdf","label":"Worked example","ext":"PDF"},{"name":"Exhibit register","url":"../../edit.html?id=Shared-Exhibit-Register&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Exhibit-Register.pdf","url":"../../Library/Planning/AMP-Exhibit-Register.pdf","label":"Blank fillable form","ext":"PDF"}]},{"key":"Fillable-Letterhead","title":"Fillable letterhead","group":"Library","desc":"Enter contact details and the letter directly in a PDF.","preview":"../../web/previews/Library-Planning-AMP-Letterhead.jpg","files":[{"name":"Fillable letterhead","url":"../../edit.html?id=Shared-Fillable-Letterhead&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Fillable-Letterhead.pdf","url":"../../Library/Planning/AMP-Letterhead.pdf","label":"Fillable letter","ext":"PDF"}]},{"key":"Decision-Record","title":"Decision record","group":"Library","desc":"Document a design decision and its conditions.","preview":"../../web/previews/Library-Word-AMP-Decision-Record.jpg","files":[{"name":"AMP-Decision-Record.docx","url":"../../Library/Word/AMP-Decision-Record.docx","label":"Word example","ext":"DOCX"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Decision-Record.dotx","url":"../../Library/Word/AMP-Decision-Record.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Decision-Record.pdf","url":"../../Library/Word/AMP-Decision-Record.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Decision-Record-Example.pdf","url":"../../Library/Forms/AMP-Decision-Record-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Decision record","url":"../../edit.html?id=Shared-Decision-Record&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Decision-Record-Form.pdf","url":"../../Library/Forms/AMP-Decision-Record.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Executive-Memo","title":"Executive memo","group":"Library","desc":"Summarize the cost and impact for the sponsor.","preview":"../../web/previews/Library-Word-AMP-Executive-Memo.jpg","files":[{"name":"AMP-Executive-Memo.docx","url":"../../Library/Word/AMP-Executive-Memo.docx","label":"Word example","ext":"DOCX"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Executive-Memo.dotx","url":"../../Library/Word/AMP-Executive-Memo.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Executive-Memo.pdf","url":"../../Library/Word/AMP-Executive-Memo.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Executive-Memo-Example.pdf","url":"../../Library/Forms/AMP-Executive-Memo-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Executive memo","url":"../../edit.html?id=Shared-Executive-Memo&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Executive-Memo-Form.pdf","url":"../../Library/Forms/AMP-Executive-Memo.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Meeting-Minutes","title":"Meeting minutes","group":"Library","desc":"Keep the record of a project discussion and follow-up actions.","preview":"../../web/previews/Library-Word-AMP-Meeting-Minutes.jpg","files":[{"name":"AMP-Meeting-Minutes.docx","url":"../../Library/Word/AMP-Meeting-Minutes.docx","label":"Word example","ext":"DOCX"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Meeting-Minutes.dotx","url":"../../Library/Word/AMP-Meeting-Minutes.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Meeting-Minutes.pdf","url":"../../Library/Word/AMP-Meeting-Minutes.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Meeting-Minutes-Example.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Meeting minutes","url":"../../edit.html?id=Shared-Meeting-Minutes&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Meeting-Minutes-Form.pdf","url":"../../Library/Forms/AMP-Meeting-Minutes.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Site-Visit","title":"Site visit","group":"Library","desc":"Log observations and requests for field verification.","preview":"../../web/previews/Library-Word-AMP-Site-Visit.jpg","files":[{"name":"AMP-Site-Visit.docx","url":"../../Library/Word/AMP-Site-Visit.docx","label":"Word example","ext":"DOCX"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Site-Visit.dotx","url":"../../Library/Word/AMP-Site-Visit.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Site-Visit.pdf","url":"../../Library/Word/AMP-Site-Visit.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Site-Visit-Example.pdf","url":"../../Library/Forms/AMP-Site-Visit-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Site visit","url":"../../edit.html?id=Shared-Site-Visit&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Site-Visit-Form.pdf","url":"../../Library/Forms/AMP-Site-Visit.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Status-Report","title":"Status report","group":"Library","desc":"Summarize progress, outstanding risks and upcoming decisions.","preview":"../../web/previews/Library-Word-AMP-Status-Report.jpg","files":[{"name":"AMP-Status-Report.docx","url":"../../Library/Word/AMP-Status-Report.docx","label":"Word example","ext":"DOCX"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Status-Report.dotx","url":"../../Library/Word/AMP-Status-Report.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Status-Report.pdf","url":"../../Library/Word/AMP-Status-Report.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Status-Report-Example.pdf","url":"../../Library/Forms/AMP-Status-Report-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Status report","url":"../../edit.html?id=Shared-Status-Report&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Status-Report-Form.pdf","url":"../../Library/Forms/AMP-Status-Report.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Transmittal","title":"Transmittal","group":"Library","desc":"Identify documents issued for review and the requested response.","preview":"../../web/previews/Library-Word-AMP-Transmittal.jpg","files":[{"name":"AMP-Transmittal.docx","url":"../../Library/Word/AMP-Transmittal.docx","label":"Word example","ext":"DOCX"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=dotx","label":"Edit Word","ext":"DOTX","live":true},{"name":"AMP-Transmittal.dotx","url":"../../Library/Word/AMP-Transmittal.dotx","label":"Reusable template","ext":"DOTX"},{"name":"AMP-Transmittal.pdf","url":"../../Library/Word/AMP-Transmittal.pdf","label":"Print proof","ext":"PDF"},{"name":"AMP-Transmittal-Example.pdf","url":"../../Library/Forms/AMP-Transmittal-Example.pdf","label":"Filled form","ext":"PDF"},{"name":"Transmittal","url":"../../edit.html?id=Shared-Transmittal&kind=pdf","label":"Fill PDF","ext":"PDF","live":true},{"name":"AMP-Transmittal-Form.pdf","url":"../../Library/Forms/AMP-Transmittal.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Brief-Form","title":"Project brief form","group":"Library","desc":"Set scope, constraints and project outcomes.","preview":"../../web/previews/Library-Forms-AMP-Project-Brief-Example.jpg","files":[{"name":"AMP-Project-Brief-Example.pdf","url":"../../Library/Forms/AMP-Project-Brief-Example.pdf","label":"Filled example","ext":"PDF"},{"name":"Project brief form","url":"../../edit.html?id=Shared-Brief-Form&kind=pdf","label":"Edit a copy","ext":"PDF","live":true},{"name":"AMP-Project-Brief-Form.pdf","url":"../../Library/Forms/AMP-Project-Brief.pdf","label":"Blank form","ext":"PDF"}]},{"key":"Express-Letterhead","title":"Adobe Express letterhead","group":"Brand","desc":"View the original letterhead with the full logo and five contact lines.","preview":"../../web/previews/Guide-Reference-AMP-Express-Letterhead.jpg","files":[{"name":"AMP-Express-Letterhead.pdf","url":"../../Guide/Reference/AMP-Express-Letterhead.pdf","label":"Letterhead proof","ext":"PDF"}]},{"key":"Compare","title":"Design comparison","group":"Brand","desc":"Compare the three design directions side by side in the original 17-page walkthrough.","preview":"../../web/previews/AMP-Compare.jpg","files":[{"name":"AMP-Compare.pdf","url":"../../AMP-Compare.pdf","label":"Comparison PDF","ext":"PDF"}]},{"key":"Fonts","title":"Newsreader and Overpass","group":"Brand","desc":"Original typefaces and their licenses.","preview":"../../web/previews/Guide-AMP-Design-Notes.jpg","files":[{"name":"Newsreader.ttf","url":"../../Guide/Fonts/Newsreader.ttf","label":"Newsreader","ext":"TTF"},{"name":"NewsreaderItalic.ttf","url":"../../Guide/Fonts/NewsreaderItalic.ttf","label":"Newsreader Italic","ext":"TTF"},{"name":"Overpass.ttf","url":"../../Guide/Fonts/Overpass.ttf","label":"Overpass","ext":"TTF"},{"name":"newsreader-OFL.txt","url":"../../Guide/Fonts/newsreader-OFL.txt","label":"Newsreader license","ext":"TXT"},{"name":"overpass-OFL.txt","url":"../../Guide/Fonts/overpass-OFL.txt","label":"Overpass license","ext":"TXT"}]}];</script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
+const paths={search:"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6",menu:"M3 5h18M3 12h18M3 19h18",x:"M5 5l14 14M5 19L19 5",up:"M12 21V3m-7 7 7-7 7 7",down:"M12 3v18m-7-7 7 7 7-7",right:"M3 12h18m-7-7 7 7-7 7",left:"M21 12H3m7-7-7 7 7 7",out:"M5 19 19 5M6 5h13v13",chevron:"m5 9 7 7 7-7",download:"M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"}
+const icon=k=>'<svg class="lineicon" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+$$('[data-icon]').forEach(el=>el.outerHTML=icon(el.dataset.icon))
+const two=n=>String(n).padStart(2,'0')
+const phases=[0,1,2].map(i=>({label:'Weeks '+(2*i+1)+'–'+(2*i+2),stands:'Stands '+two(i*2+1)+'–'+two(i*2+2)+' closed'}))
+const study=$('#study'), dlg=$('#preview'), q=$('#q'), format=$('#format'), nav=$('#nav')
+let phase=1,group='All',shown=[],active,opener
+$('#steps').innerHTML=phases.map((p,i)=>'<button><strong>'+two(i+1)+'</strong><span>'+p.label+'</span><span class="review">'+p.stands+'</span>'+icon('out')+'</button>').join('')
+function stage(i){
+ phase=(i+3)%3
+ let p=phases[phase],description=p.label+' · '+p.stands
+ $('#phaseCount').textContent=two(phase+1)+' / 03'
+ $('#phaseText').textContent=description
+ $('#planeDesc').textContent=description+'. The four other stands are available.'
+ $$('.stand').forEach((s,i)=>s.setAttribute('class','stand '+(Math.floor(i/2)===phase?'closed':'open')))
+ $$('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===phase)))
+}
+stage(phase)
+$('#phaseNext').onclick=()=>stage(phase+1)
+$('#phasePrev').onclick=()=>stage(phase-1)
+$$('#steps button').forEach((b,i)=>b.onclick=()=>{stage(i);study.close();$('#phaseNext').focus({preventScroll:true});$('.hero').scrollIntoView({block:'center'})})
+function menu(v){
+ nav.classList.toggle('open',v)
+ $('#menu').setAttribute('aria-expanded',String(v))
+ $('#menu').innerHTML=icon(v?'x':'menu')
+}
+$('#menu').onclick=()=>{menu(!nav.classList.contains('open'));if(nav.classList.contains('open'))$('#indexLink').focus()}
+document.addEventListener('click',e=>{if(!e.composedPath().includes($('.topbar')))menu(false)})
+const names=['All',...new Set(['PowerPoint','Word','PDF','Email','Exhibits','Brand','Library',...resources.map(r=>r.group)].filter(x=>resources.some(r=>r.group===x)))]
+for(let name of names){
+ const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{group=name;draw()};$('#tabs').append(btn)
+}
+const ext=f=>String(f.ext).toUpperCase().replace(/^\./,'')
+for(let fmt of Array.from(new Set(resources.flatMap(r=>r.files.map(ext)))).sort()){
+ format.add(new Option(fmt,fmt))
+}
+const norm=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,' ').trim()
+const formats=r=>Array.from(new Set(r.files.map(ext))).join(' · ')
+const reverse=r=>/reverse/i.test(r.title+' '+r.key)
+function draw(){
+ const tokens=norm(q.value).split(' ')
+ shown=resources.filter(r=>{
+  if(group!=='All'&&group!==r.group)return false
+  if(format.value&&!r.files.some(f=>ext(f)===format.value))return false
+  const text=norm([r.title,r.group,r.desc,r.key,...r.files.flatMap(f=>[f.label,f.name,ext(f)])].join(' '))
+  return tokens.every(t=>text.includes(t))
+ })
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===group)))
+ $('#qty').textContent=two(shown.length)
+ $('#result').textContent=shown.length+' matching resources'
+ $('#empty').hidden=shown.length!==0
+ $('#clear').hidden=!q.value;$('#key').hidden=!!q.value
+ $('#rows').replaceChildren()
+ for(let r of shown){
+  const b=document.createElement('button')
+  b.className='row';b.dataset.key=r.key
+  b.setAttribute('aria-label','Preview '+r.title+' and download files')
+  b.innerHTML='<span class="id">'+two(resources.indexOf(r)+1)+'</span><span class="thumb'+(reverse(r)?' reversed':'')+'"><img loading="lazy" alt=""></span><span><span class="name"></span><span class="summary"></span></span><span class="types"></span><span class="goicon">'+icon('out')+'</span>'
+  b.querySelector('.name').textContent=r.title
+  b.querySelector('.summary').textContent=r.desc
+  b.querySelector('img').src=r.preview
+  b.querySelector('.types').textContent=formats(r)
+  b.onclick=()=>openFile(r,b)
+  $('#rows').append(b)
+ }
+}
+function reset(to='All'){group=to;q.value='';format.value='';draw()}
+function jump(to='All',focus=false){
+ menu(false);reset(to)
+ const btn=$$('#tabs button').find(b=>b.textContent===to)
+ if(btn)$('#tabs').scrollLeft=Math.max(0,btn.offsetLeft-$('#tabs').offsetLeft-10)
+ $('#files').scrollIntoView()
+ if(focus)q.focus({preventScroll:true})
+ else $('#fileTitle').focus({preventScroll:true})
+}
+q.oninput=draw;format.onchange=draw
+$('#clear').onclick=()=>{q.value='';draw();q.focus()}
+$('#reset').onclick=()=>jump('All',true)
+$('#indexLink').onclick=$('#browse').onclick=()=>jump()
+$('#brandLink').onclick=()=>jump('Brand')
+$('#searchLink').onclick=()=>jump('All',true)
+$('#home').onclick=()=>{reset();menu(false)}
+$('#studyLink').onclick=()=>{menu(false);if(window.innerWidth<=780)$('#menu').focus();study.showModal();study.scrollTop=0}
+
+const deck=resources.find(r=>r.key==='Briefing')||resources.find(r=>r.group==='PowerPoint')
+$('#briefing').hidden=!deck
+$('#briefing').onclick=()=>{study.close();reset();openFile(deck,window.innerWidth<=780?$('#menu'):$('#studyLink'))}
+function setZoom(v){
+ const b=$('.zoom');b.classList.toggle('full',v)
+ b.setAttribute('aria-pressed',String(v));b.scrollTo(0,0)
+}
+$('.zoom').onclick=()=>setZoom(!$('.zoom').classList.contains('full'))
+function showFile(r){
+ active=r;setZoom(false)
+ $('#docTitle').textContent=r.title
+ $('#summary').textContent=r.desc
+ $('#kind').textContent=r.group+'   /   '+two(resources.indexOf(r)+1)
+ $('#photo').src=r.preview;$('#photo').alt=r.title+' preview'
+ $('.visual').classList.toggle('dark',reverse(r))
+ $('.zoom').setAttribute('aria-label','Zoom '+r.title+' preview')
+ $('#links').replaceChildren()
+ for(let f of r.files){
+  const a=document.createElement('a');a.className='download';a.href=f.url;if(!f.live)a.download=f.name
+  a.setAttribute('aria-label',f.label+' '+f.name)
+  a.innerHTML='<span></span><small></small>'+icon('download')
+  a.querySelector('span').textContent=f.label;a.querySelector('small').textContent=ext(f)
+  $('#links').append(a)
+ }
+ $('#position').textContent=r.title+' · '+(shown.indexOf(r)+1)+' of '+shown.length
+ $('#nextFile').hidden=shown.length<2
+ dlg.scrollTop=0
+}
+function openFile(r,b){
+ opener=b;showFile(r);dlg.showModal();dlg.scrollTop=0
+}
+function move(d){showFile(shown[(shown.indexOf(active)+d+shown.length)%shown.length])}
+$('#nextFile').onclick=()=>move(1)
+for(let m of [study,dlg]){
+ m.querySelector('.exit').onclick=()=>m.close()
+ m.addEventListener('click',e=>{
+  const b=m.getBoundingClientRect()
+  if(e.target===m&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))m.close()
+ })
+}
+dlg.onclose=()=>opener?.focus({preventScroll:true})
+document.addEventListener('keydown',e=>{
+ if(dlg.open){if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1);return}
+ if(study.open)return
+ if(e.key==='Escape'&&nav.classList.contains('open')){menu(false);$('#menu').focus()}
+ if(e.key==='/'&&e.target!==q&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();jump('All',true)}
+})
+draw()
+
+</script>
+</body></html>
